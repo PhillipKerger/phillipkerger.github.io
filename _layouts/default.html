@@ -1,9 +1,24 @@
 <!DOCTYPE html>
 	<html>
 		<head>
+			<meta charset="utf-8">
 			<title>{{ page.title }}</title>
 			<!-- link to main stylesheet -->
 			<link rel="stylesheet" type="text/css" href="/css/main.css">
+			{% if page.layout == "paper" or page.paper_index %}
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<link rel="stylesheet" href="/css/papers.css">
+			{% endif %}
+			{% if page.layout == "paper" %}
+			<meta name="description" content="{{ page.description | escape }}">
+			<meta name="citation_title" content="{{ page.title | escape }}">
+			{% for author in page.authors %}
+			<meta name="citation_author" content="{{ author | escape }}">
+			{% endfor %}
+			<meta name="citation_publication_date" content="{{ page.published_on }}">
+			<meta name="citation_technical_report_institution" content="Hexagon">
+			<meta name="citation_technical_report_number" content="hexagon:{{ page.hexagon }}">
+			{% endif %}
 		</head>
 		<body>
 			<nav>

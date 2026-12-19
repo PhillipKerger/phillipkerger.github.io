@@ -1,0 +1,99 @@
+---
+layout: paper
+title: "Strongly Polynomial Algorithms for Integer Programming beyond Total Unimodularity"
+authors: [Jonathan Bodine, Phillip Kerger]
+published_on: "2026/12/19"
+hexagon: "2612.04119v1"
+description: "Strongly polynomial algorithms for group-constrained totally unimodular optimization, strictly Δ-modular integer programming and matrices with a regular row matroid."
+---
+<h2 id="abstract">Abstract</h2>
+<p>Integer programs min {<i>c</i><sup>T</sup><i>x</i> : <i>Ax</i> ≤ <i>b</i>, <i>x</i> ∈
+ℤ<sup><i>n</i></sup>} whose constraint matrix <i>A</i> has maximal subdeterminants bounded in
+absolute value by a fixed Δ have long been conjectured to be solvable in polynomial time.
+Artmann, Weismantel, and Zenklusen resolved the bimodular case (Δ = 2), and subsequent work
+developed randomized algorithms for the feasibility problem of the <em>strictly Δ</em>-modular
+case, where the maximal subdeterminants are required to be exactly in {−Δ, 0, Δ}, for Δ = 3 and
+4. In this paper, we provide a <em>deterministic</em> strongly polynomial time algorithm for the
+strictly Δ-modular case for <em>every</em> fixed Δ, resolving a conjecture of Nägele, Nöbel,
+Santiago, and Zenklusen. More generally, we obtain a deterministic strongly polynomial algorithm
+for Δ-modular integer programs whose constraint matrix has a regular row matroid, even if
+regularity holds only after deleting a set of rows of bounded rank.</p>
+
+<p>Our main algorithmic result is a deterministic strongly polynomial algorithm for integer programs
+with a totally unimodular constraint matrix and one additional constraint expressed in a fixed
+finite abelian group. Each variable is assigned a group element, and we prescribe the sum of
+these elements weighted by the corresponding variables. This captures any fixed number of
+simultaneous linear congruences modulo arbitrary fixed integers.</p>
+
+<p>We also obtain a deterministic strongly polynomial algorithm for integer programs whose
+constraint matrix has bounded subdeterminants of all orders and can be made totally unimodular by
+deleting a bounded number of rows and columns.</p>
+
+<h2 id="main-results">Main results</h2>
+<p>Fix a finite abelian group <i>G</i>. Give each variable <i>x</i><sub><i>j</i></sub>
+a label γ<sub><i>j</i></sub> in <i>G</i> and prescribe a target <i>r</i> in <i>G</i>.
+The label constraint is ∑<sub><i>j</i></sub> <i>x</i><sub><i>j</i></sub> γ<sub><i>j</i></sub> = <i>r</i>.
+Taking the trivial group recovers ordinary integer programming.</p>
+
+<h3 id="theorem-1-1">Theorem 1.1. Totally unimodular optimization with a label constraint</h3>
+<p>Let <i>T</i> be totally unimodular (TU), meaning that every square minor is 0, 1 or −1.
+For integral <i>b</i> and rational <i>c</i>, a deterministic strongly polynomial algorithm
+minimizes <i>c</i><sup>T</sup><i>x</i> over integer vectors satisfying</p>
+<p class="formula"><i>Tx</i> = <i>b</i>, &nbsp; ℓ ≤ <i>x</i> ≤ <i>u</i>, &nbsp;
+∑<sub><i>j</i></sub> <i>x</i><sub><i>j</i></sub> γ<sub><i>j</i></sub> = <i>r</i>.</p>
+<p>The bounds are integral and may have infinite endpoints. The algorithm reports
+infeasibility, returns a minimizer, or certifies unboundedness by giving a feasible
+point and an integral improving direction of label zero.</p>
+
+<h3 id="corollary-1-2">Corollary 1.2. Additional constraints bounded on circuits</h3>
+<p>Fix nonnegative integers <i>k</i> and β. Theorem 1.1 still holds with up to <i>k</i>
+additional integral linear constraints, including equations, provided each additional
+row <i>w</i> satisfies |<i>wf</i>| ≤ β for every circuit <i>f</i> of the kernel of <i>T</i>.
+A circuit is a primitive integer vector in the kernel with inclusion-minimal nonempty support.</p>
+
+<h2 id="bounded-subdeterminants">Integer programming with bounded subdeterminants</h2>
+<p>Consider minimizing <i>c</i><sup>T</sup><i>x</i> over integer vectors satisfying
+<i>Ax</i> ≤ <i>b</i>, with <i>A</i> and <i>b</i> integral and <i>c</i> rational.
+Fix a positive integer Δ and a nonnegative integer <i>k</i>. Each of the
+following three cases admits a deterministic strongly polynomial algorithm, even with
+the label constraint above.</p>
+
+<h3 id="theorem-1-4">Theorem 1.4. Strictly Δ-modular integer programming</h3>
+<p>The matrix <i>A</i> has full column rank and every nonzero maximal minor has
+absolute value Δ. This resolves Conjecture 2 of Nägele, Nöbel, Santiago, and
+Zenklusen for every fixed Δ.</p>
+
+<h3 id="theorem-1-5">Theorem 1.5. Integer programming with a regular row matroid</h3>
+<p>Let <i>s</i> be the rank of <i>A</i>. Every <i>s</i> × <i>s</i> minor has absolute
+value at most Δ, and deleting a set of rows of rank at most <i>k</i> leaves a regular
+row matroid. This means that some TU matrix has exactly the same independent sets
+of rows over the rationals as the remaining matrix. The bound on the deleted rows concerns
+the dimension of their span, so their number can be arbitrarily large.
+Neither the deletion set nor a TU representation need be given.</p>
+
+<h3 id="corollary-1-7">Corollary 1.7. Matrices made TU by row and column deletions</h3>
+<p>Every square minor of <i>A</i>, of any order, has absolute value at most Δ, and
+deleting at most <i>k</i> rows and at most <i>k</i> columns leaves a TU matrix. The
+algorithm allows integral variable bounds and does not require the deletion sets as input.</p>
+
+<h2 id="theorem-1-8">Theorem 1.8. Integer programming over dilations</h2>
+<p>Now omit the label constraint. Suppose <i>A</i> has rank <i>s</i> and every <i>s</i> × <i>s</i> minor has
+absolute value at most three. For any integer <i>t</i> ≥ 2 given
+as part of the input, one can minimize <i>c</i><sup>T</sup><i>x</i> over integer
+vectors satisfying <i>Ax</i> ≤ <i>tb</i> in deterministic strongly polynomial time,
+without further structural assumptions on <i>A</i>.</p>
+
+<h2 id="structure">Two structural results</h2>
+<h3 id="theorem-1-3">Theorem 1.3. Directed cycle packings</h3>
+<p>Label the arcs of a finite directed multigraph by elements of <i>G</i>. Consider
+the total labels attainable by collections of vertex-disjoint simple directed cycles,
+including the empty collection. If some group element is unattainable, then after
+deleting a number of vertices bounded by an elementary computable function of
+|<i>G</i>|, the attainable labels form a proper subgroup of <i>G</i>.</p>
+
+<h3 id="theorem-1-6">Theorem 1.6. A TU matrix and an error of bounded rank</h3>
+<p>Suppose the integral matrix <i>A</i> has full column rank and a regular row matroid. Let θ count the
+distinct absolute values of its nonzero maximal minors. For any row basis <i>B</i>,
+form <i>T</i><sub>0</sub> from <i>AB</i><sup>−1</sup> by keeping entries of absolute
+value one and setting all others to zero. Then <i>T</i><sub>0</sub> is TU and
+rank(<i>AB</i><sup>−1</sup> − <i>T</i><sub>0</sub>) ≤ θ − 1.</p>

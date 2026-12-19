@@ -1,0 +1,18 @@
+---
+layout: default
+title: Abstracts and mini-overviews
+paper_index: true
+---
+<section class="paper">
+  <a href="/research/">Research</a>
+  <h1>{{ page.title }}</h1>
+  <ul>
+    {% assign papers = site.pages | where: "layout", "paper" | sort: "hexagon" %}
+    {% for paper in papers %}
+    <li>
+      <a href="{{ paper.url }}">{{ paper.title }}</a><br>
+      {{ paper.authors | join: " and " }} ({{ paper.published_on | date: "%Y" }})
+    </li>
+    {% endfor %}
+  </ul>
+</section>

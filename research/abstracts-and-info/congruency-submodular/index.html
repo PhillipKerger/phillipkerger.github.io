@@ -1,0 +1,72 @@
+---
+layout: paper
+title: "Submodular Minimization under Congruence Constraints for Every Fixed Modulus"
+authors: [Jonathan Bodine, Phillip Kerger]
+published_on: "2026/12/19"
+hexagon: "2612.04099v1"
+description: "Submodular minimization under congruency constraints for arbitrary fixed moduli, the positive-set transversal theorem, and applications to cuts and closures."
+---
+<h2 id="abstract">Abstract</h2>
+<p>Submodular function minimization is solvable in strongly polynomial time, but imposing an
+additional cardinality constraint already makes the problem NP-hard. A natural question is
+whether the problem remains polynomial-time solvable when the cardinality of the minimizing set
+is prescribed modulo a fixed integer <i>m</i>. Nägele, Sudakov, and Zenklusen gave a strongly
+polynomial algorithm for this problem when <i>m</i> is a prime power and left open the case of
+moduli with several distinct prime factors.</p>
+
+<p>In this paper, we resolve this question by giving a deterministic strongly polynomial algorithm
+for submodular minimization under a cardinality congruence for every fixed modulus. More
+generally, our algorithm handles any fixed number of simultaneous linear congruences with
+arbitrary integer coefficients and arbitrary fixed moduli. The submodular function is given by a
+value oracle on an explicitly represented ring family, that is, a family of sets closed under
+union and intersection.</p>
+
+<p>We establish a stronger result that allows the congruence constraints to be specified after the
+submodular minimization problems have been solved. Given a submodular function on a ground set of
+<i>n</i> elements and a fixed finite abelian group <i>G</i> of order <i>m</i>, we construct a
+list of <i>n</i><sup><i>O</i>(<i>m</i>)</sup> sets with the following property: For every
+assignment of group elements to the ground set and every attainable prescribed sum, the list
+contains a minimum-value set whose elements have that sum.</p>
+
+<p>As applications, we obtain deterministic strongly polynomial algorithms for minimum cuts and
+maximum-weight closures in directed graphs subject to congruence constraints on the total weight
+of the vertices on the selected side of the cut or in the closure.</p>
+
+<h2 id="main-results">Main results</h2>
+<p>Let <i>G</i> be a fixed finite abelian group of order <i>m</i>. Give each element
+<i>v</i> of a finite set <i>V</i> a label λ<sub><i>v</i></sub> in <i>G</i>, and write
+λ(<i>X</i>) for the sum of the labels of the elements of <i>X</i>. For a cardinality
+congruence modulo <i>m</i>, take <i>G</i> = ℤ/<i>m</i>ℤ and give every element label one.</p>
+
+<h3 id="theorem-1-1">Theorem 1.1. Congruence-constrained minimization</h3>
+<p>Let ℒ be a ring family on <i>V</i>, specified by required and excluded elements
+and a directed graph of implications with arc set <i>E</i>. An arc from <i>u</i> to <i>v</i>
+means that selecting <i>u</i> requires selecting <i>v</i>. Let <i>f</i> be a
+rational-valued submodular function given by a value oracle on ℒ.</p>
+
+<p>A deterministic strongly polynomial algorithm computes, simultaneously for all
+<i>r</i> ∈ <i>G</i>,</p>
+<p class="formula">min {<i>f</i>(<i>X</i>) : <i>X</i> ∈ ℒ, λ(<i>X</i>) = <i>r</i>}.</p>
+<p>It returns a minimizing set for every attainable label and reports +∞ for every
+other label. The algorithm queries only members of ℒ and has cost
+(2 + |<i>V</i>| + |<i>E</i>|)<sup><i>O</i>(<i>m</i>)</sup> in the paper’s oracle model.</p>
+
+<h3 id="theorem-1-2">Theorem 1.2. Positive-set transversal</h3>
+<p>Suppose ℒ contains the empty set and <i>F</i> is a real-valued supermodular
+function on ℒ with <i>F</i>(∅) = 0. If <i>F</i>(<i>X</i>) ≤ 0 for every member
+<i>X</i> of ℒ with λ(<i>X</i>) = 0, then some set of at most 12(<i>m</i> − 1)
+elements of <i>V</i> meets every member <i>X</i> with <i>F</i>(<i>X</i>) &gt; 0.</p>
+
+<p>This bound explains how to construct the list in the abstract. Try all ways to
+require at most 12(<i>m</i> − 1) elements and exclude at most 12(<i>m</i> − 1) others.
+For each nonempty family that remains, keep the least minimizer of <i>f</i> under
+inclusion. These choices are independent of the labels, yet the list contains every
+inclusion-minimal optimum for every labeling and target.</p>
+
+<h3 id="corollary-1-3">Corollary 1.3. Congruence-constrained cuts and closures</h3>
+<p>In a directed graph with nonnegative rational arc capacities and rational vertex
+weights, one can minimize the capacity leaving a vertex set <i>X</i> minus its total
+vertex weight subject to λ(<i>X</i>) = <i>r</i> in deterministic strongly polynomial
+time. One may also require or exclude vertices, impose implications, and require
+<i>X</i> to be nonempty and proper. Setting all capacities to zero and imposing the
+graph’s arcs as implications gives maximum-weight closure with a prescribed label.</p>
