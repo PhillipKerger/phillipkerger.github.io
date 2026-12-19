@@ -6,6 +6,46 @@ published_on: "2026/12/19"
 hexagon: "2612.04099v1"
 description: "Submodular minimization under congruency constraints for arbitrary fixed moduli, the positive-set transversal theorem, and applications to cuts and closures."
 ---
+<h2 id="what-is-this-paper-about">What is this paper about?</h2>
+
+<p>This paper grew out of a different question Jon Bodine and I were exploring in
+Δ-modular integer programming (<a href="https://hexagonmath.org/2612.04119v1">our paper on Hexagon</a>,
+<a href="/research/abstracts-and-info/group-constrained-ip/">mini-overview</a>).
+To get our algorithm to work, we needed a way to minimize submodular functions
+under congruence constraints.</p>
+
+<p>Submodular functions capture <em>diminishing returns</em>. As a set grows, the gain
+from adding a particular element can only stay the same or decrease. Minimizing
+such functions comes up surprisingly often.</p>
+<ul>
+  <li>In image segmentation, a <em>minimum cut</em> can separate a person from the
+    background in a photo. We mark a few pixels of each and find the cheapest way
+    to separate the two groups, assigning a high cost to separating similar
+    neighboring pixels.</li>
+  <li>A <em>maximum-weight closure</em> picks the most profitable set of projects
+    while respecting prerequisites. In open-pit mining, for example, getting to
+    a valuable block of ore may first require removing the rock above it.
+    Minimizing costs minus revenues tells us which blocks are worth extracting.</li>
+</ul>
+
+<p>We can minimize submodular functions in polynomial time, but even a simple
+constraint can make the problem NP-hard. For instance, requiring a cut to divide
+a network into <em>two equally sized groups</em> gives the NP-hard minimum
+bisection problem.</p>
+
+<p>What if we only ask that the number of vertices on one side be odd? Or that it
+leave a remainder of two when divided by six? These are <em>congruence constraints</em>.
+We show that submodular minimization remains solvable in strongly polynomial time
+with any fixed number of these constraints, each with its own
+<a href="#theorem-1-1">fixed modulus</a>.</p>
+
+<p>Why six? <a href="https://arxiv.org/pdf/1707.06212#page=23">Nägele, Sudakov, and Zenklusen</a>
+had solved the problem for prime powers. Six was the first open case, since it’s the
+smallest positive integer with two distinct prime factors. Our result answers their
+question for all fixed moduli. In Appendix E, we also disprove <a href="https://arxiv.org/pdf/1902.04740#page=25">Conjecture 3.33
+of Brakensiek, Gopi, and Guruswami</a>, which they proposed as a step toward proving
+that the problem is hard.</p>
+
 <h2 id="abstract">Abstract</h2>
 <p>Submodular function minimization is solvable in strongly polynomial time, but imposing an
 additional cardinality constraint already makes the problem NP-hard. A natural question is
