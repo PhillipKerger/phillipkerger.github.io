@@ -6,6 +6,56 @@ published_on: "2026/12/19"
 hexagon: "2612.04119v1"
 description: "Strongly polynomial algorithms for group-constrained totally unimodular optimization, strictly Δ-modular integer programming and matrices with a regular row matroid."
 ---
+<h2 id="delta-modular-integer-programming">What is Δ-modular integer programming?</h2>
+
+<p>Integer programs (IPs) are optimization problems in which the decision variables
+must take integer values. They’re extremely common in production planning, logistics,
+scheduling, transportation, network and system design, and even areas like
+computational genomics. In general, they can be extremely hard to solve.</p>
+
+<p>Some very practical IPs, though, are surprisingly easy to solve. Think about one
+part of the routing problem facing a carrier like USPS or FedEx. Suppose we know how many
+packages each connection between sorting centers can handle and how much it costs
+to send a package along it. How can we move a given number of packages from one
+center to another as cheaply as possible? If the packages are
+interchangeable, this is a <em>minimum-cost flow</em> problem.</p>
+
+<p>Here’s the neat part. We can allow fractional packages when we solve the problem
+and still get an optimal solution in whole packages! The reason is a property of the
+constraint matrix called <em>total unimodularity</em>. Every square submatrix has
+determinant −1, 0, or 1. When the right-hand sides of the constraints are integers,
+this guarantees that every vertex of the feasible region is an integer point. So we
+can solve the problem as a linear program and take an optimal vertex.</p>
+
+<p>So far, we’ve bounded the absolute value of every subdeterminant by 1.
+<strong>What if we allow a larger bound, say Δ? Can we still solve these IPs
+efficiently?</strong></p>
+
+<p>We can ask an even more general question by bounding the determinants of only
+the largest square submatrices. Suppose our integer constraint matrix has <i>n</i> columns and full
+column rank. The determinants of its <i>n</i> × <i>n</i> submatrices are called
+<em>maximal minors</em>. We call the matrix <em>Δ-modular</em> if every maximal
+minor has absolute value at most Δ.</p>
+
+<p>All the way back in 1996, <a href="https://doi.org/10.1090/mmono/156">V. N. Shevchenko</a>
+(not the soccer player, unfortunately) conjectured that for every fixed Δ, we can
+decide in polynomial time whether such a system has an integer solution. If it does,
+can we also minimize a linear cost over all integer solutions in polynomial time?</p>
+
+<p>In this paper, Jon Bodine and I give deterministic strongly polynomial algorithms
+for two closely related cases. Both results hold for every fixed Δ.</p>
+<ul>
+  <li>In the <a href="#theorem-1-4"><em>strictly</em> Δ-modular case</a>, every
+    maximal minor is −Δ, 0, or Δ.</li>
+  <li>More generally, we allow the nonzero maximal minors to have different
+    absolute values up to Δ, provided the matrix has a
+    <a href="#theorem-1-5">regular row matroid</a>. This means that some totally
+    unimodular matrix has exactly the same sets of linearly independent rows.</li>
+</ul>
+
+<p>The general question is still open! I think these results are a significant step
+toward resolving it for all Δ-modular integer programs.</p>
+
 <h2 id="abstract">Abstract</h2>
 <p>Integer programs min {<i>c</i><sup>T</sup><i>x</i> : <i>Ax</i> ≤ <i>b</i>, <i>x</i> ∈
 ℤ<sup><i>n</i></sup>} whose constraint matrix <i>A</i> has maximal subdeterminants bounded in
