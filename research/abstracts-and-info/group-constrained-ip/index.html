@@ -8,53 +8,35 @@ description: "Strongly polynomial algorithms for group-constrained totally unimo
 ---
 <h2 id="delta-modular-integer-programming">What is Δ-modular integer programming?</h2>
 
-<p>Integer programs (IPs) are optimization problems in which the decision variables
-must take integer values. They’re extremely common in production planning, logistics,
-scheduling, transportation, network and system design, and even areas like
-computational genomics. In general, they can be extremely hard to solve.</p>
+<p>Integer programs (IPs), i.e., optimization problems in which the decision variables need to
+be integers, are extremely common in applications like production planning, logistics,
+scheduling, transportation, network and system design, and even areas like computational
+genomics, but are generally extremely hard to solve.</p>
 
-<p>Some very practical IPs, though, are surprisingly easy to solve. Think about one
-part of the routing problem facing a carrier like USPS or FedEx. Suppose we know how many
-packages each connection between sorting centers can handle and how much it costs
-to send a package along it. How can we move a given number of packages from one
-center to another as cheaply as possible? If the packages are
-interchangeable, this is a <em>minimum-cost flow</em> problem.</p>
+<p>Certain types of IPs, on the other hand, can be very quick to solve — for example, when
+the constraint matrix of an IP has the property of <em>total unimodularity</em>, that is,
+every submatrix has determinant −1, 0, or 1, the problem is very fast to solve (it can just
+be solved as a linear program directly, since total unimodularity will guarantee that every
+vertex of the feasible region is an integer point!). And some very important optimization
+problems (like the ones USPS and FedEx need to solve to efficiently route their packages)
+fall under this class of problems — these are practical and important!</p>
 
-<p>Here’s the neat part. We can allow fractional packages when we solve the problem
-and still get an optimal solution in whole packages! The reason is a property of the
-constraint matrix called <em>total unimodularity</em>. Every square submatrix has
-determinant −1, 0, or 1. When the right-hand sides of the constraints are integers,
-this guarantees that every vertex of the feasible region is an integer point. So we
-can solve the problem as a linear program and take an optimal vertex.</p>
+<p>So the optimization story is, when subdeterminants are bounded in absolute value by 1,
+we can solve IPs quickly. <strong>What if they are instead bounded by some larger value,
+say Δ? Can we still solve such IPs efficiently?</strong></p>
 
-<p>So far, we’ve bounded the absolute value of every subdeterminant by 1.
-<strong>What if we allow a larger bound, say Δ? Can we still solve these IPs
-efficiently?</strong></p>
+<p><a href="https://doi.org/10.1090/mmono/156">Shevchenko</a> (not the soccer player,
+unfortunately) conjectured all the way back in 1996 that these should be efficiently
+solvable. In this paper, we make some significant progress towards resolving that question.</p>
 
-<p>We can ask an even more general question by bounding the determinants of only
-the largest square submatrices. Suppose our integer constraint matrix has <i>n</i> columns and full
-column rank. The determinants of its <i>n</i> × <i>n</i> submatrices are called
-<em>maximal minors</em>. We call the matrix <em>Δ-modular</em> if every maximal
-minor has absolute value at most Δ.</p>
+<p>For example, we prove that every IP whose constraint matrix has determinants −Δ, 0, Δ
+is polynomial-time solvable (this is called the
+<a href="#theorem-1-4"><em>strictly</em> Δ-modular case</a>). We also show that if the
+matrix has what is called a <a href="#theorem-1-5">regular row matroid</a> and is
+(weakly) Δ-modular, the IP is polytime solvable.</p>
 
-<p>All the way back in 1996, <a href="https://doi.org/10.1090/mmono/156">V. N. Shevchenko</a>
-(not the soccer player, unfortunately) conjectured that for every fixed Δ, we can
-decide in polynomial time whether such a system has an integer solution. If it does,
-can we also minimize a linear cost over all integer solutions in polynomial time?</p>
-
-<p>In this paper, Jon Bodine and I give deterministic strongly polynomial algorithms
-for two closely related cases. Both results hold for every fixed Δ.</p>
-<ul>
-  <li>In the <a href="#theorem-1-4"><em>strictly</em> Δ-modular case</a>, every
-    maximal minor is −Δ, 0, or Δ.</li>
-  <li>More generally, we allow the nonzero maximal minors to have different
-    absolute values up to Δ, provided the matrix has a
-    <a href="#theorem-1-5">regular row matroid</a>. This means that some totally
-    unimodular matrix has exactly the same sets of linearly independent rows.</li>
-</ul>
-
-<p>The general question is still open! I think these results are a significant step
-toward resolving it for all Δ-modular integer programs.</p>
+<p>The general question is still open! But I do think this is significant progress towards
+fully resolving the question on general Δ-modular integer programming.</p>
 
 <h2 id="abstract">Abstract</h2>
 <p>Integer programs min {<i>c</i><sup>T</sup><i>x</i> : <i>Ax</i> ≤ <i>b</i>, <i>x</i> ∈
