@@ -615,6 +615,86 @@
       '................',
       '................',
       '................'
+    ],
+
+    // Classic Retro Games Folder / Arcade Joystick ("Games")
+    games: [
+      '................',
+      '......KKKK......',
+      '.....KRRRRK.....',
+      '.....KRRWRK.....',
+      '.....KRRRRK.....',
+      '......KKKK......',
+      '.......KK.......',
+      '.......KK.......',
+      '..KKKKKKKKKKKK..',
+      '.KLLLLLLLLLLLLK.',
+      '.KLSSKSSSSRRSSK.',
+      '.KLSSKSSSSRRSSK.',
+      '.KSSSSSSSSSSSSK.',
+      '.KGGGGGGGGGGGGK.',
+      '..KKKKKKKKKKKK..',
+      '................'
+    ],
+
+    // Slay the CLI (Spire Sword & Flame Terminal)
+    slay: [
+      '................',
+      '.KKKKKKKKKKKKKK.',
+      '.KDDDDDDDDDDDDK.',
+      '.KDDWWWWDDYYDDK.',
+      '.KDDWCCWDDYFFDK.',
+      '.KDDWWWWDFRRFDK.',
+      '.KDDDDWWDFYYFDK.',
+      '.KDDWWWWDDFFDDK.',
+      '.KDDWDDDDDDDDDK.',
+      '.KDDWWWWDDKKDDK.',
+      '.KDDDDDDDKWWKDK.',
+      '.KDDDDDDKWWWWKK.',
+      '.KDDDDDDDKKKKDK.',
+      '.KDDDDDDDDDDDDK.',
+      '.KKKKKKKKKKKKKK.',
+      '................'
+    ],
+
+    // Snake 96 (Pixel Green Snake + Red Apple)
+    snake: [
+      '................',
+      '.KKKKKKKKKKKKKK.',
+      '.KDDDDDDDDDDDDK.',
+      '.KDDKKKKKDDDDDK.',
+      '.KDKMMMMMKDDDDK.',
+      '.KDKMWKMMKDDDDK.',
+      '.KDDKKKKMKDDDDK.',
+      '.KDDDDDKMKDRRDK.',
+      '.KDDDDDKMKDRRDK.',
+      '.KDDKKKKMKDDDDK.',
+      '.KDKMMMMMKDDDDK.',
+      '.KDKMKKKKDDDDDK.',
+      '.KDDKDDDDDDDDDK.',
+      '.KDDDDDDDDDDDDK.',
+      '.KKKKKKKKKKKKKK.',
+      '................'
+    ],
+
+    // Minesweeper 96 (Classic Win95 Naval Mine)
+    minesweeper: [
+      '................',
+      '.......KK.......',
+      '.......KK.......',
+      '...K..KKKK..K...',
+      '....KKKKKKKK....',
+      '...KKWWKKKKKK...',
+      '..KKWWKKKKKKKK..',
+      '.KKKKKKKRRKKKKK.',
+      '.KKKKKKKRRKKKKK.',
+      '..KKKKKKKKKKKK..',
+      '...KKKKKKKKKK...',
+      '....KKKKKKKK....',
+      '...K..KKKK..K...',
+      '.......KK.......',
+      '.......KK.......',
+      '................'
     ]
   };
 

@@ -81,6 +81,11 @@
           <span class="desktop-icon-label">Defragment</span>
         </button>
 
+        <button type="button" class="desktop-icon" data-desktop-app="games" title="Double-click to open Games">
+          <span class="desktop-icon-glyph" data-w95-icon="games" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Games</span>
+        </button>
+
         <button type="button" class="desktop-icon" data-desktop-app="notepad" title="Double-click to open Reviewer 2.txt">
           <span class="desktop-icon-glyph" data-w95-icon="notepad" data-w95-size="32"></span>
           <span class="desktop-icon-label">Reviewer 2.txt</span>
@@ -123,6 +128,31 @@
             <span class="win95-start-chevron">&#9654;</span>
           </button>
           <ul class="win95-start-submenu">
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="games">
+                <span data-w95-icon="games" data-w95-size="16"></span>
+                <span>Games Folder</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="slay">
+                <span data-w95-icon="slay" data-w95-size="16"></span>
+                <span>Slay the CLI</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="snake">
+                <span data-w95-icon="snake" data-w95-size="16"></span>
+                <span>Snake 96</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="minesweeper">
+                <span data-w95-icon="minesweeper" data-w95-size="16"></span>
+                <span>Minesweeper 96</span>
+              </button>
+            </li>
+            <li class="win95-start-sep" role="separator"></li>
             <li>
               <button type="button" class="win95-start-action" data-start-app="defrag">
                 <span data-w95-icon="defrag" data-w95-size="16"></span>
@@ -274,6 +304,12 @@
             <span>Defragment Drive C:...</span>
           </button>
         </li>
+        <li>
+          <button type="button" class="win95-start-action" data-start-app="games">
+            <span data-w95-icon="games" data-w95-size="20"></span>
+            <span><u>G</u>ames (Slay the CLI, Snake...)</span>
+          </button>
+        </li>
 
         <li class="win95-start-sep" role="separator"></li>
 
@@ -295,6 +331,7 @@
     <!-- Desktop Right-Click Context Menu -->
     <div id="desktop-context-menu" class="win95-context-menu" role="menu" hidden>
       <button type="button" class="win95-dropdown-btn" data-ctx="home">Open Home Window</button>
+      <button type="button" class="win95-dropdown-btn" data-ctx="games">Open Games Folder</button>
       <button type="button" class="win95-dropdown-btn" data-ctx="defrag">Run Disk Defragmenter</button>
       <div class="win95-dropdown-sep"></div>
       <button type="button" class="win95-dropdown-btn" data-ctx="refresh">Refresh Desktop</button>
@@ -347,6 +384,7 @@
 
     <script src="/assets/js/win95-icons.js"></script>
     <script src="/assets/js/win95-defrag.js"></script>
+    <script src="/assets/js/win95-games.js"></script>
     <script src="/assets/js/win95-desktop.js"></script>
   </body>
 </html>

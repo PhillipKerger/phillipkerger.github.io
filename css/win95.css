@@ -1743,6 +1743,328 @@ body {
   font-size: 14px;
 }
 
+/* ---------- Games Folder, Slay the CLI, Snake 96 & Minesweeper 96 ---------- */
+
+.w96-games-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.w96-game-card {
+  background: #f4f4f4;
+  border: 1px solid var(--w95-shadow);
+  box-shadow: inset 1px 1px 0 var(--w95-highlight);
+  padding: 12px 14px;
+  outline: none;
+}
+
+.w96-game-card:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -3px;
+}
+
+.w96-game-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.w96-game-card-title {
+  font-family: var(--w95-font-ui);
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--w95-navy);
+}
+
+.w96-game-exe {
+  font-family: var(--w95-font-mono);
+  font-size: 11px;
+  font-weight: normal;
+  color: #404040;
+  background: #ffffff;
+  padding: 1px 4px;
+  border: 1px solid #808080;
+  margin-left: 4px;
+}
+
+.w96-game-card-author {
+  font-size: 11px;
+  color: #404040;
+}
+
+.w96-game-card-desc {
+  margin: 0 0 8px !important;
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+
+.w96-legal-note {
+  margin-top: 12px;
+  padding: 7px 10px;
+  background: var(--w95-cream);
+  border: 1px solid #808080;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #202020;
+}
+
+/* Slay the CLI Terminal */
+.w96-slay-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--w95-bg);
+}
+
+.w96-slay-toolbar {
+  padding: 3px 4px;
+}
+
+.w96-slay-dims {
+  margin-left: auto;
+  font-family: var(--w95-font-mono);
+  font-size: 11px;
+  color: #303030;
+  padding: 2px 6px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w96-slay-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #12121b;
+  color: #c9d0e0;
+  padding: 6px 8px;
+  overflow: auto;
+  outline: none;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w96-slay-viewport:focus {
+  box-shadow:
+    inset 1px 1px 0 var(--w95-navy),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 #000000,
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w96-slay-screen {
+  margin: 0;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.24;
+  white-space: pre;
+  color: #c9d0e0;
+  user-select: text;
+}
+
+.w96-slay-ended {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 27, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f0e8d2;
+  padding: 16px;
+  text-align: center;
+}
+
+.w96-slay-quickkeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px 4px 2px;
+  background: var(--w95-bg);
+  flex-shrink: 0;
+}
+
+/* Snake 96 */
+.w96-snake-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.w96-game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.w96-led-box {
+  background: #000000;
+  color: #ff2a2a;
+  font-family: var(--w95-font-mono);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 3px 7px;
+  letter-spacing: 0.8px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w96-select {
+  height: 22px;
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #808080;
+}
+
+.w96-snake-stage {
+  background: #0b1e1e;
+  padding: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w96-snake-canvas {
+  display: block;
+  width: 100%;
+  max-width: 432px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.w96-snake-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+
+.w96-dpad {
+  display: inline-flex;
+  gap: 3px;
+}
+
+/* Minesweeper 96 */
+.w96-mine-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.w96-mine-panel {
+  background: var(--w95-bg);
+  padding: 8px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.w96-mine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w96-led-counter {
+  background: #000000;
+  color: #ff1e1e;
+  font-family: var(--w95-font-mono);
+  font-size: 18px;
+  font-weight: bold;
+  padding: 1px 6px;
+  letter-spacing: 1px;
+  min-width: 48px;
+  text-align: center;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w96-mine-face {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 6px;
+  font-family: var(--w95-font-mono);
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.w96-mine-grid {
+  display: grid;
+  gap: 0;
+  padding: 2px;
+  background: #808080;
+  box-shadow:
+    inset 2px 2px 0 var(--w95-shadow),
+    inset -2px -2px 0 var(--w95-highlight);
+}
+
+.w96-mine-cell {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: var(--w95-bg);
+  font-family: var(--w95-font-ui);
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+}
+
+.w96-mine-cell.is-open {
+  background: #c8c8c8;
+  box-shadow: inset 1px 1px 0 #808080;
+  cursor: default;
+}
+
+.w96-mine-cell.is-boom {
+  background: #ff2222;
+  color: #000000;
+}
+
+.w96-mine-cell.n-1 { color: #0000ff; }
+.w96-mine-cell.n-2 { color: #008000; }
+.w96-mine-cell.n-3 { color: #ff0000; }
+.w96-mine-cell.n-4 { color: #000080; }
+.w96-mine-cell.n-5 { color: #800000; }
+.w96-mine-cell.n-6 { color: #008080; }
+.w96-mine-cell.n-7 { color: #000000; }
+.w96-mine-cell.n-8 { color: #606060; }
+
 /* ---------- Responsive / Mobile Support ---------- */
 
 @media (max-width: 780px) {

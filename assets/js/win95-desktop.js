@@ -279,16 +279,17 @@
         return { left: 4, top: 4, width: Math.max(280, dw - 8), height: Math.max(240, dh - 8) };
       }
 
-      var w = Math.min(opts.width || 880, dw - 210);
-      var h = opts.height ? Math.min(opts.height, dh - 16) : Math.max(360, dh - 12);
+      var maxW = opts.centered ? (dw - 28) : (dw - 210);
+      var w = Math.min(opts.width || 880, maxW);
+      var h = opts.height ? Math.min(opts.height, dh - 14) : Math.max(360, dh - 12);
       if (w < 460) w = Math.min(opts.width || 740, dw - 24);
 
       var baseLeft = dw >= 1020 ? 196 : Math.max(12, Math.floor((dw - w) / 2));
       var baseTop = opts.height ? Math.max(10, Math.floor((dh - h) / 2) - 4) : 6;
 
       if (opts.centered) {
-        baseLeft = Math.max(14, Math.floor((dw - w) / 2) + 32);
-        baseTop = Math.max(14, Math.floor((dh - h) / 2));
+        baseLeft = Math.max(14, Math.floor((dw - w) / 2));
+        baseTop = Math.max(6, Math.floor((dh - h) / 2));
       } else {
         var step = cascadeIndex % 6;
         cascadeIndex++;
@@ -370,6 +371,9 @@
       }
       activeWindowId = id;
       renderTaskbar();
+      if (target.onFocus) {
+        try { target.onFocus(); } catch (e) {}
+      }
       if (target.urlPath) {
         syncHistoryForWindow(target, pushHistory !== false);
       }
@@ -497,6 +501,7 @@
           '<div class="win95-menu-item">' +
             '<button type="button" class="win95-menu-trigger"><u>T</u>ools</button>' +
             '<div class="win95-menu-dropdown">' +
+              '<button type="button" class="win95-dropdown-btn" data-menu-cmd="games">Games (Slay the CLI, Snake...)</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="defrag">Disk Defragmenter...</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="notepad">Notepad (Reviewer 2.txt)</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="recycle">Recycle Bin</button>' +
@@ -685,6 +690,8 @@
             toggleMaximizeWindow(win.id);
           } else if (cmd === 'minimize') {
             minimizeWindow(win.id);
+          } else if (cmd === 'games') {
+            openGamesFolder();
           } else if (cmd === 'defrag') {
             openDefragWindow();
           } else if (cmd === 'notepad') {
@@ -884,7 +891,8 @@
         maximized: false,
         el: el,
         bodyEl: bodyTarget,
-        onDestroy: opts.onDestroy || null
+        onDestroy: opts.onDestroy || null,
+        onFocus: opts.onFocus || null
       };
 
       windows[id] = win;
@@ -990,6 +998,147 @@
     }
 
     // ---------- Built-in Win95 Applets ----------
+
+    function openGamesFolder() {
+      if (windows.games) {
+        restoreAndFocusWindow('games');
+        return;
+      }
+      var win = createWindow({
+        id: 'games',
+        title: 'Games - C:\\Phillip\\Games',
+        icon: 'games',
+        width: 560,
+        height: 525,
+        centered: true,
+        status: '3 games installed · Slay the CLI, Snake 96, Minesweeper 96'
+      });
+
+      if (global.Win95Games) {
+        global.Win95Games.renderGamesFolder(win.bodyEl, function (gameId) {
+          AudioFX.click();
+          launchApplet(gameId);
+        });
+      }
+    }
+
+    function openSlayControlsModal() {
+      showModal({
+        title: 'Slay the CLI — Controls',
+        icon: 'slay',
+        bodyHtml:
+          '<div style="font-size:12px;line-height:1.45;">' +
+            '<div style="font-weight:bold;margin-bottom:5px;">Click inside the terminal and play with your keyboard:</div>' +
+            '<ul style="margin:0 0 8px;padding-left:18px;">' +
+              '<li><strong>1–0</strong>: Select card / target / reward / path / shop item</li>' +
+              '<li><strong>Arrows / Tab</strong>: Move hover cursor (or scroll map)</li>' +
+              '<li><strong>Enter</strong>: Confirm / play selected item &middot; <strong>Esc</strong>: Cancel / close overlay</li>' +
+              '<li><strong>e</strong>: End turn &middot; <strong>i</strong>: Full card/relic inspect &middot; <strong>m</strong>: Act map</li>' +
+              '<li><strong>d / r / p</strong>: Deck, relics, potions &middot; <strong>w / x / z</strong>: Draw/discard/exhaust</li>' +
+              '<li><strong>n / c</strong>: New run / Continue on menu &middot; <strong>a / A</strong>: Ascension &middot; <strong>S</strong>: Settings (Vim keys!)</li>' +
+            '</ul>' +
+            '<div style="font-size:11px;color:#404040;">Your run auto-saves to your browser after every action. Maximize the window for 120+ column full ASCII portraits!</div>' +
+          '</div>',
+        buttons: [{ label: 'Got It', primary: true }]
+      });
+    }
+
+    function openSlayWindow() {
+      if (windows.slay) {
+        restoreAndFocusWindow('slay');
+        return;
+      }
+      var dw = desktopEl.clientWidth || global.innerWidth;
+      var dh = desktopEl.clientHeight || (global.innerHeight - 30);
+      var session = null;
+      var win = createWindow({
+        id: 'slay',
+        title: 'MS-DOS Prompt - SLAY.EXE (Slay the CLI)',
+        icon: 'slay',
+        width: Math.min(1050, Math.max(700, dw - 44)),
+        height: Math.max(460, dh - 14),
+        centered: true,
+        dialogBody: true,
+        status: 'Slay the CLI by Anthony Krivonos · Unofficial fan port (Not affiliated with Mega Crit Games LLC)',
+        onDestroy: function () {
+          if (session) session.destroy();
+        },
+        onFocus: function () {
+          if (session) session.focus();
+        }
+      });
+
+      win.bodyEl.style.padding = '2px';
+      win.bodyEl.style.overflow = 'hidden';
+
+      if (global.Win95Games) {
+        session = global.Win95Games.createSlay(win.bodyEl, {
+          onMaximize: function () { toggleMaximizeWindow('slay'); },
+          onShowControls: openSlayControlsModal,
+          onClose: function () { closeWindow('slay'); },
+          onClickSound: function () { AudioFX.click(); }
+        });
+      }
+    }
+
+    function openSnakeWindow() {
+      if (windows.snake) {
+        restoreAndFocusWindow('snake');
+        return;
+      }
+      var session = null;
+      var win = createWindow({
+        id: 'snake',
+        title: 'Snake 96 - SNAKE.EXE',
+        icon: 'snake',
+        width: 472,
+        height: 465,
+        centered: true,
+        maximizable: false,
+        dialogBody: true,
+        hideStatusBar: true,
+        onDestroy: function () {
+          if (session) session.destroy();
+        }
+      });
+
+      if (global.Win95Games) {
+        session = global.Win95Games.createSnake(win.bodyEl, {
+          onClickSound: function () { AudioFX.click(); },
+          onEatSound: function () { AudioFX.complete(); },
+          onGameOverSound: function () { AudioFX.hddTick(); }
+        });
+      }
+    }
+
+    function openMinesweeperWindow() {
+      if (windows.minesweeper) {
+        restoreAndFocusWindow('minesweeper');
+        return;
+      }
+      var session = null;
+      var win = createWindow({
+        id: 'minesweeper',
+        title: 'Minesweeper 96 - WINMINE.EXE',
+        icon: 'minesweeper',
+        width: 396,
+        height: 492,
+        centered: true,
+        maximizable: false,
+        dialogBody: true,
+        hideStatusBar: true,
+        onDestroy: function () {
+          if (session) session.destroy();
+        }
+      });
+
+      if (global.Win95Games) {
+        session = global.Win95Games.createMinesweeper(win.bodyEl, {
+          onClickSound: function () { AudioFX.click(); },
+          onWinSound: function () { AudioFX.complete(); }
+        });
+      }
+    }
 
     function openDefragWindow() {
       if (windows.defrag) {
@@ -1365,6 +1514,8 @@
               'Available commands:\n' +
               '  DIR       List website directories\n' +
               '  BIO       Print quick bio\n' +
+              '  SLAY      Launch Slay the CLI (by Anthony Krivonos)\n' +
+              '  GAMES     Open Games folder\n' +
               '  DEFRAG    Return to desktop & run Disk Defragmenter\n' +
               '  CLS       Clear screen\n' +
               '  WIN       Return to Windows 96 desktop\n\n';
@@ -1377,7 +1528,16 @@
               ' TEACHING  HTM     Courses, Awards & Workshops\n' +
               ' CV        DOC     Curriculum Vitae\n' +
               ' BLOG      HTM     Medium & Substack\n' +
+              ' GAMES     <DIR>   Slay the CLI, Snake 96, Minesweeper 96\n' +
               ' DEFRAG    EXE     Disk Defragmenter\n\n';
+          } else if (lc === 'slay' || lc === 'slay.exe') {
+            dosOverlay.hidden = true;
+            openSlayWindow();
+            return;
+          } else if (lc === 'games') {
+            dosOverlay.hidden = true;
+            openGamesFolder();
+            return;
           } else if (lc === 'bio') {
             dosOut.textContent +=
               'Phillip Kerger — Assistant Teaching Professor, UC Berkeley IEOR.\n' +
@@ -1397,6 +1557,10 @@
 
     function launchApplet(name) {
       if (name === 'defrag') openDefragWindow();
+      else if (name === 'games') openGamesFolder();
+      else if (name === 'slay') openSlayWindow();
+      else if (name === 'snake') openSnakeWindow();
+      else if (name === 'minesweeper') openMinesweeperWindow();
       else if (name === 'notepad') openNotepadWindow();
       else if (name === 'recycle') openRecycleWindow();
       else if (name === 'display') openDisplayProperties();
@@ -1543,6 +1707,7 @@
         closeContextMenu();
         var act = item.getAttribute('data-ctx');
         if (act === 'home') openSection('/');
+        else if (act === 'games') openGamesFolder();
         else if (act === 'defrag') openDefragWindow();
         else if (act === 'display') openDisplayProperties();
         else if (act === 'about') openAboutDialog();
