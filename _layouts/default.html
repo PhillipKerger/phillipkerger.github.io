@@ -92,13 +92,9 @@
         </button>
       </nav>
 
-      <div class="desktop-hint-pill" aria-hidden="true">
-        Tip: Double-click desktop icons, or use Start &amp; window toolbar
-      </div>
-
       <!-- Active Windows Layer (SSR initial window hydrated seamlessly by JS) -->
       <main id="windows-layer" class="windows-layer">
-        <section id="initial-win95-window" class="win95-window is-active" style="left:196px;top:16px;width:min(860px,calc(100vw - 216px));height:calc(100% - 32px);">
+        <section id="initial-win95-window" class="win95-window is-active" style="left:196px;top:6px;width:min(880px,calc(100vw - 216px));height:calc(100% - 12px);">
           <div class="win95-titlebar">
             <div class="win95-titlebar-left">
               <span data-w95-icon="{{ win_icon | escape }}" data-w95-size="16"></span>
@@ -117,7 +113,7 @@
     <!-- Start Menu -->
     <div id="start-menu" class="win95-start-menu" role="menu" aria-label="Start menu" hidden>
       <div class="win95-start-sidebar" aria-hidden="true">
-        <span class="win95-start-sidebar-text"><strong>Phillip</strong> 95</span>
+        <span class="win95-start-sidebar-text"><strong>Phillip</strong> 96</span>
       </div>
       <ul class="win95-start-list">
         <li class="win95-start-item" data-has-sub="true">
@@ -284,7 +280,7 @@
         <li>
           <button type="button" class="win95-start-action" data-start-app="about">
             <span data-w95-icon="info" data-w95-size="20"></span>
-            <span><u>A</u>bout Phillip 95...</span>
+            <span><u>A</u>bout Phillip 96...</span>
           </button>
         </li>
         <li>
@@ -304,7 +300,7 @@
       <button type="button" class="win95-dropdown-btn" data-ctx="refresh">Refresh Desktop</button>
       <button type="button" class="win95-dropdown-btn" data-ctx="display">Properties (Wallpaper)...</button>
       <div class="win95-dropdown-sep"></div>
-      <button type="button" class="win95-dropdown-btn" data-ctx="about">About Phillip 95...</button>
+      <button type="button" class="win95-dropdown-btn" data-ctx="about">About Phillip 96...</button>
     </div>
 
     <!-- Bottom Taskbar -->
@@ -322,7 +318,7 @@
         <button type="button" id="tray-display" class="win95-tray-btn" title="Display Properties (Change Wallpaper)" aria-label="Display Properties">
           <span data-w95-icon="display" data-w95-size="16"></span>
         </button>
-        <button type="button" id="tray-sound" class="win95-tray-btn" title="Toggle Win95 Sound Effects" aria-label="Toggle Sound">
+        <button type="button" id="tray-sound" class="win95-tray-btn" title="Toggle Win96 Sound Effects" aria-label="Toggle Sound">
           <span data-w95-icon="speaker-muted" data-w95-size="16"></span>
         </button>
         <span id="tray-clock" class="win95-clock">12:00 PM</span>

@@ -51,7 +51,7 @@
         '<div class="w95-defrag-top">' +
           '<div class="w95-defrag-info">' +
             '<div class="w95-defrag-status" data-defrag-status>Checking drive C: for errors...</div>' +
-            '<div class="w95-defrag-file" data-defrag-file>Preparing Drive C: (PHILLIP95) — 1,056 clusters</div>' +
+            '<div class="w95-defrag-file" data-defrag-file>Preparing Drive C: (PHILLIP96) — 1,056 clusters</div>' +
             '<div class="w95-progress-track" data-defrag-progress aria-label="Defragmentation progress"></div>' +
             '<div class="w95-defrag-meta-row">' +
               '<span data-defrag-pct>0% Complete</span>' +
@@ -141,7 +141,7 @@
     var rafId = null;
 
     // Seeded pseudo-random for nice visual dispersion each run
-    var seed = (Date.now() & 0xffff) || 1995;
+    var seed = (Date.now() & 0xffff) || 1996;
     function rand() {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return seed / 4294967296;

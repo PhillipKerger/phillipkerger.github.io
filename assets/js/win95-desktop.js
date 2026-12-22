@@ -57,8 +57,8 @@
   };
 
   var WALLPAPERS = [
-    { id: 'teal', name: 'Classic Windows 95 Teal (Default)', preview: '#008080' },
-    { id: 'clouds', name: 'Windows 95 Clouds', preview: 'linear-gradient(180deg,#4b8ec9,#c5e2f8)' },
+    { id: 'teal', name: 'Classic Windows 96 Teal (Default)', preview: '#008080' },
+    { id: 'clouds', name: 'Windows 96 Clouds', preview: 'linear-gradient(180deg,#4b8ec9,#c5e2f8)' },
     { id: 'berkeley', name: 'UC Berkeley Navy', preview: '#003262' },
     { id: 'forest', name: 'Classic Forest Green', preview: '#1c5742' },
     { id: 'midnight', name: 'Midnight Blue', preview: '#002a5c' },
@@ -248,7 +248,7 @@
       if (!soundBtn || !global.Win95Icons) return;
       var on = AudioFX.isEnabled();
       soundBtn.innerHTML = global.Win95Icons.getSvg(on ? 'speaker' : 'speaker-muted', 16);
-      soundBtn.title = on ? 'Win95 Sound Effects: ON (click to mute)' : 'Win95 Sound Effects: Muted (click to enable)';
+      soundBtn.title = on ? 'Win96 Sound Effects: ON (click to mute)' : 'Win96 Sound Effects: Muted (click to enable)';
       soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     refreshSoundIcon();
@@ -279,26 +279,31 @@
         return { left: 4, top: 4, width: Math.max(280, dw - 8), height: Math.max(240, dh - 8) };
       }
 
-      var w = Math.min(opts.width || 860, dw - 210);
-      var h = Math.min(opts.height || 660, dh - 28);
-      if (w < 460) w = Math.min(opts.width || 720, dw - 24);
+      var w = Math.min(opts.width || 880, dw - 210);
+      var h = opts.height ? Math.min(opts.height, dh - 16) : Math.max(360, dh - 12);
+      if (w < 460) w = Math.min(opts.width || 740, dw - 24);
 
       var baseLeft = dw >= 1020 ? 196 : Math.max(12, Math.floor((dw - w) / 2));
-      var baseTop = Math.max(10, Math.floor((dh - h) / 2) - 4);
+      var baseTop = opts.height ? Math.max(10, Math.floor((dh - h) / 2) - 4) : 6;
 
       if (opts.centered) {
         baseLeft = Math.max(14, Math.floor((dw - w) / 2) + 32);
         baseTop = Math.max(14, Math.floor((dh - h) / 2));
       } else {
-        var offset = (cascadeIndex % 6) * 26;
+        var step = cascadeIndex % 6;
         cascadeIndex++;
-        baseLeft = Math.min(dw - w - 12, baseLeft + offset);
-        baseTop = Math.min(dh - h - 12, baseTop + offset);
+        var offsetX = step * 26;
+        var offsetY = step * 20;
+        baseLeft = Math.min(dw - w - 12, baseLeft + offsetX);
+        if (!opts.height && step > 0) {
+          h = Math.max(360, dh - 12 - offsetY);
+        }
+        baseTop = Math.min(dh - h - 6, baseTop + offsetY);
       }
 
       return {
         left: Math.max(8, baseLeft),
-        top: Math.max(8, baseTop),
+        top: Math.max(6, baseTop),
         width: Math.max(320, w),
         height: Math.max(220, h)
       };
@@ -501,7 +506,7 @@
           '<div class="win95-menu-item">' +
             '<button type="button" class="win95-menu-trigger"><u>H</u>elp</button>' +
             '<div class="win95-menu-dropdown">' +
-              '<button type="button" class="win95-dropdown-btn" data-menu-cmd="about">About Phillip 95...</button>' +
+              '<button type="button" class="win95-dropdown-btn" data-menu-cmd="about">About Phillip 96...</button>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -855,7 +860,7 @@
       var statusHtml = opts.hideStatusBar ? '' : (
         '<div class="win95-statusbar">' +
           '<div class="win95-status-panel is-grow" data-status-left>' + escapeHtml(opts.status || 'Done') + '</div>' +
-          '<div class="win95-status-panel"><span data-w95-icon="globe" data-w95-size="12"></span><span>Phillip 95</span></div>' +
+          '<div class="win95-status-panel"><span data-w95-icon="globe" data-w95-size="12"></span><span>Phillip 96</span></div>' +
           '<div class="win95-resize-handle" title="Resize window"></div>' +
         '</div>'
       );
@@ -1045,7 +1050,7 @@
         '"The proposed schemes are too abstract."\n' +
         '    — Reviewer 2\n\n' +
         '---------------------------------------------------\n' +
-        'Tip: This is a live Windows 95 Notepad.\n' +
+        'Tip: This is a live Windows 96 Notepad.\n' +
         'Feel free to jot down notes, math ideas, or\n' +
         'press F5 to insert the current time and date!\n';
 
@@ -1121,17 +1126,19 @@
         id: 'recycle',
         title: 'Recycle Bin',
         icon: recycleEmptied ? 'recycle-empty' : 'recycle',
-        width: 560,
-        height: 340,
-        status: recycleEmptied ? '0 object(s)' : '4 object(s) (1.44 MB)'
+        width: 600,
+        height: 390,
+        status: recycleEmptied ? '0 object(s)' : '6 object(s) (1.63 MB)'
       });
 
       function renderRecycleBody() {
         var rows = recycleEmptied ? '' : (
-          '<tr><td>rejected_draft_v14_FINAL_final.tex</td><td>C:\\Phillip\\Drafts</td><td>412 KB</td><td>LaTeX Source</td></tr>' +
-          '<tr><td>quantum_speedup_O_tilde_constants.xls</td><td>C:\\Phillip\\NASA_QuAIL</td><td>688 KB</td><td>Excel 95 Sheet</td></tr>' +
-          '<tr><td>unimodular_counterexample_nope.pdf</td><td>C:\\Phillip\\Scratch</td><td>294 KB</td><td>PDF Document</td></tr>' +
-          '<tr><td>reviewer2_extra_comments.doc</td><td>C:\\Phillip\\Reviews</td><td>46 KB</td><td>Word 95 Doc</td></tr>'
+          '<tr><td>rejected_draft_v14_FINAL_final (4).tex</td><td>C:\\Phillip\\Drafts</td><td>412 KB</td><td>LaTeX Source</td></tr>' +
+          '<tr><td>P=NP-proof.pdf</td><td>C:\\Phillip\\TopSecret</td><td>3 KB</td><td>PDF Document</td></tr>' +
+          '<tr><td>trimodular_counterexample_nope.pdf</td><td>C:\\Phillip\\Scratch</td><td>294 KB</td><td>PDF Document</td></tr>' +
+          '<tr><td>quantum_speedup_O_tilde_constants.xls</td><td>C:\\Phillip\\NASA_QuAIL</td><td>688 KB</td><td>Excel 96 Sheet</td></tr>' +
+          '<tr><td>slay-the-spire-rant.doc</td><td>C:\\Phillip\\Gaming</td><td>184 KB</td><td>Word 96 Doc</td></tr>' +
+          '<tr><td>reviewer2_extra_comments.doc</td><td>C:\\Phillip\\Reviews</td><td>46 KB</td><td>Word 96 Doc</td></tr>'
         );
 
         win.bodyEl.innerHTML =
@@ -1144,7 +1151,7 @@
             : '<table class="w95-recycle-table"><thead><tr><th>Name</th><th>Original Location</th><th>Size</th><th>Type</th></tr></thead><tbody>' + rows + '</tbody></table>');
 
         var st = win.el.querySelector('[data-status-left]');
-        if (st) st.textContent = recycleEmptied ? '0 object(s)' : '4 object(s) (1.44 MB)';
+        if (st) st.textContent = recycleEmptied ? '0 object(s)' : '6 object(s) (1.63 MB)';
       }
 
       renderRecycleBody();
@@ -1158,7 +1165,7 @@
           showModal({
             title: 'Confirm Multiple File Delete',
             icon: 'recycle',
-            bodyHtml: 'Are you sure you want to permanently delete these 4 items (including Reviewer 2\'s extra comments)?',
+            bodyHtml: 'Are you sure you want to permanently delete these 6 items (including P=NP-proof.pdf and Reviewer 2\'s extra comments)?',
             buttons: [
               {
                 label: 'Yes',
@@ -1263,14 +1270,14 @@
 
     function openAboutDialog() {
       showModal({
-        title: 'About Phillip 95',
+        title: 'About Phillip 96',
         icon: 'home',
         bodyHtml:
           '<div>' +
-            '<div style="font-weight:bold;font-size:14px;color:var(--w95-navy);margin-bottom:6px;">Phillip Kerger 95 (Berkeley IEOR Edition)</div>' +
-            '<p style="margin:0 0 8px;">Personal academic website &amp; interactive Windows 95 desktop.</p>' +
+            '<div style="font-weight:bold;font-size:14px;color:var(--w95-navy);margin-bottom:6px;">Phillip Kerger 96 (Berkeley IEOR Edition)</div>' +
+            '<p style="margin:0 0 8px;">Personal academic website &amp; interactive Windows 96 desktop.</p>' +
             '<div style="background:#fff;padding:7px 9px;font-family:var(--w95-font-mono);font-size:11px;" class="w95-sunken">' +
-              'System: Phillip95 Build 1995.2026<br>' +
+              'Build:  Phillip96 v3.14.159.26<br>' +
               'Dept:   UC Berkeley IEOR<br>' +
               'Memory: 640 KB (enough for any TU matrix)<br>' +
               'Status: 0% Fragmented · Go Bears!' +
@@ -1320,7 +1327,7 @@
       var outEl = dosOverlay.querySelector('[data-dos-output]');
       var inputEl = dosOverlay.querySelector('[data-dos-input]');
       outEl.textContent =
-        'Microsoft(R) Windows 95 [Version 4.00.950 — Phillip Kerger Edition]\n' +
+        'Microsoft(R) Windows 96 [Version 4.00.960 — Phillip Kerger Edition]\n' +
         '(C) UC Berkeley IEOR. Type HELP for commands, or WIN to return to desktop.\n\n';
       inputEl.value = '';
       inputEl.focus();
@@ -1360,10 +1367,10 @@
               '  BIO       Print quick bio\n' +
               '  DEFRAG    Return to desktop & run Disk Defragmenter\n' +
               '  CLS       Clear screen\n' +
-              '  WIN       Return to Windows 95 desktop\n\n';
+              '  WIN       Return to Windows 96 desktop\n\n';
           } else if (lc === 'dir') {
             dosOut.textContent +=
-              ' Volume in drive C is PHILLIP95\n' +
+              ' Volume in drive C is PHILLIP96\n' +
               ' HOME      HTM     UC Berkeley IEOR Home\n' +
               ' RESEARCH  HTM     Publications, Preprints & Talks\n' +
               ' PREPRINTS <DIR>   10 Hosted PDF Manuscripts\n' +
@@ -1408,7 +1415,7 @@
 
       modalDialog.innerHTML =
         '<div class="win95-titlebar" style="cursor:default;">' +
-          '<div class="win95-titlebar-left"><span>' + escapeHtml(opts.title || 'Phillip 95') + '</span></div>' +
+          '<div class="win95-titlebar-left"><span>' + escapeHtml(opts.title || 'Phillip 96') + '</span></div>' +
           '<div class="win95-titlebar-controls">' +
             '<button type="button" class="win95-caption-btn" data-modal-close aria-label="Close">' + CAPTION_SVG.close + '</button>' +
           '</div>' +

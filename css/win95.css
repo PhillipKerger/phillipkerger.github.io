@@ -209,21 +209,6 @@ body {
   border: 1px dotted #ffff00;
 }
 
-.desktop-hint-pill {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  z-index: 1;
-  background: var(--w95-cream);
-  color: #000000;
-  border: 1px solid #000000;
-  padding: 3px 7px;
-  font-size: 11px;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
-  pointer-events: none;
-  opacity: 0.94;
-}
-
 /* ---------- Windows Layer & Window Chrome ---------- */
 
 .windows-layer {
@@ -828,53 +813,12 @@ body {
 }
 
 /* Home Hero Layout */
-.w95-home-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: var(--w95-navy);
-  color: #ffffff;
-  padding: 8px 12px;
-  margin-bottom: 14px;
-  box-shadow:
-    inset -1px -1px 0 #000000,
-    inset 1px 1px 0 #4a78c2;
-}
-
-.w95-home-banner-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-  letter-spacing: 0.2px;
-  color: #ffffff !important;
-  border: 0 !important;
-  padding: 0 !important;
-}
-
-.w95-home-banner-sub {
-  font-size: 11px;
-  color: #dfdfdf;
-  margin-top: 2px;
-}
-
-.w95-home-badge {
-  background: #ffff00;
-  color: #000000;
-  font-family: var(--w95-font-ui);
-  font-size: 10px;
-  font-weight: bold;
-  padding: 2px 6px;
-  border: 1px solid #000000;
-  white-space: nowrap;
-}
-
 .w95-home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(210px, 0.95fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 405px) minmax(220px, 1fr);
+  gap: 14px;
   align-items: start;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .w95-home-hero > * {
@@ -1812,10 +1756,6 @@ body {
 
   .desktop-icon {
     width: 70px;
-  }
-
-  .desktop-hint-pill {
-    display: none;
   }
 
   .win95-window {
