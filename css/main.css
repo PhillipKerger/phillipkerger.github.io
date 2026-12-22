@@ -19,7 +19,21 @@ nav ul, footer ul {
     font-weight: bold;
 }
 
-nav ul li, footer ul li {
+nav ul {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    max-width: 50em;
+    flex-wrap: wrap;
+    gap: .5em 1em;
+}
+
+@media (max-width: 960px) {
+    nav ul { justify-content: flex-start; column-gap: 3vw; }
+    nav ul li:first-child { flex-basis: 100%; }
+}
+
+footer ul li {
     display: inline;
     margin-right: 60px;
 }

@@ -38,11 +38,14 @@
 .paper sub, .paper sup {
     line-height: 0;
 }
+.preprints li {
+    line-height: 1.35;
+    margin-bottom: 1em;
+}
 @media (max-width: 760px) {
     html, body { margin: 0; }
     body { padding: 1rem; }
-    nav ul li, footer ul li { margin-right: .75em; }
-    nav ul li:first-child { display: block; margin: 0 0 .5em; }
+    footer ul li { margin-right: .75em; }
     .paper { font-size: 1.1rem; }
-    .paper ul { padding-left: 1.15em; }
+    .paper ul, .preprints { padding-left: 1.15em; }
 }
