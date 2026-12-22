@@ -1,0 +1,1871 @@
+/* ==========================================================================
+   Phillip Kerger — Genuine Windows 95 Desktop Theme
+   Classic 1995 3D Bevels, Solid Navy Titlebars, Taskbar, Start Menu & Defrag
+   ========================================================================== */
+
+:root {
+  --w95-desktop: #008080;
+  --w95-bg: #c0c0c0;
+  --w95-highlight: #ffffff;
+  --w95-light: #dfdfdf;
+  --w95-shadow: #808080;
+  --w95-dark: #000000;
+  --w95-navy: #000080;
+  --w95-inactive: #808080;
+  --w95-inactive-text: #c0c0c0;
+  --w95-link: #0000ee;
+  --w95-link-visited: #551a8b;
+  --w95-cream: #ffffe1;
+  --w95-font-ui: "MS Sans Serif", "Tahoma", "Geneva", Arial, sans-serif;
+  --w95-font-doc: "Tahoma", "Geneva", Arial, sans-serif;
+  --w95-font-mono: "Courier New", "Lucida Console", monospace;
+  --w95-taskbar-h: 30px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--w95-desktop);
+  color: var(--w95-dark);
+  font-family: var(--w95-font-ui);
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Reusable Win95 3D Bevels ---------- */
+
+.w95-raised {
+  background: var(--w95-bg);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+}
+
+.w95-window-frame {
+  background: var(--w95-bg);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight);
+}
+
+.w95-sunken {
+  background: var(--w95-highlight);
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w95-sunken-thin {
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w95-px-icon {
+  display: inline-block;
+  vertical-align: middle;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex-shrink: 0;
+}
+
+/* ---------- Desktop Canvas & Wallpapers ---------- */
+
+.win95-desktop {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - var(--w95-taskbar-h));
+  height: calc(100dvh - var(--w95-taskbar-h));
+  overflow: hidden;
+  background-color: var(--w95-desktop);
+  user-select: none;
+}
+
+.win95-desktop[data-wallpaper="teal"] {
+  background-color: #008080;
+  background-image: none;
+}
+
+.win95-desktop[data-wallpaper="clouds"] {
+  background-color: #6ca6d9;
+  background-image:
+    radial-gradient(ellipse 140px 52px at 18% 22%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 110px 44px at 25% 24%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 190px 66px at 72% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 160px 55px at 84% 62%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 180px 58px at 42% 76%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #4b8ec9 0%, #8ec1eb 65%, #c5e2f8 100%);
+}
+
+.win95-desktop[data-wallpaper="berkeley"] {
+  background-color: #003262;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(253, 181, 21, 0.06) 0, rgba(253, 181, 21, 0.06) 1px, transparent 1px, transparent 16px),
+    repeating-linear-gradient(-45deg, rgba(253, 181, 21, 0.06) 0, rgba(253, 181, 21, 0.06) 1px, transparent 1px, transparent 16px);
+}
+
+.win95-desktop[data-wallpaper="forest"] {
+  background-color: #1c5742;
+}
+
+.win95-desktop[data-wallpaper="midnight"] {
+  background-color: #002a5c;
+}
+
+.win95-desktop[data-wallpaper="bricks"] {
+  background-color: #7b2c20;
+  background-image:
+    linear-gradient(335deg, #8b3626 23px, transparent 23px),
+    linear-gradient(155deg, #8b3626 23px, transparent 23px),
+    linear-gradient(335deg, #8b3626 23px, transparent 23px),
+    linear-gradient(155deg, #8b3626 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px;
+}
+
+/* ---------- Desktop Shortcut Icons ---------- */
+
+.desktop-icons {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-height: 490px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px 10px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.desktop-icon {
+  pointer-events: auto;
+  width: 78px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: default;
+  outline: none;
+}
+
+.desktop-icon-glyph {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.desktop-icon-label {
+  font-size: 11px;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
+  padding: 1px 3px;
+  word-wrap: break-word;
+  max-width: 76px;
+  border: 1px solid transparent;
+}
+
+.desktop-icon.is-selected .desktop-icon-glyph {
+  filter: drop-shadow(0 0 0 #000080) brightness(0.82) saturate(1.1);
+}
+
+.desktop-icon.is-selected .desktop-icon-label,
+.desktop-icon:focus-visible .desktop-icon-label {
+  background-color: var(--w95-navy);
+  color: #ffffff;
+  text-shadow: none;
+  border: 1px dotted #ffff00;
+}
+
+.desktop-hint-pill {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 1;
+  background: var(--w95-cream);
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 3px 7px;
+  font-size: 11px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+/* ---------- Windows Layer & Window Chrome ---------- */
+
+.windows-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.win95-window {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--w95-bg);
+  padding: 3px;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight),
+    3px 3px 0 rgba(0, 0, 0, 0.25);
+  min-width: 300px;
+  min-height: 220px;
+  max-width: 100vw;
+  max-height: 100%;
+  user-select: text;
+}
+
+.win95-window.is-minimized {
+  display: none !important;
+}
+
+.win95-window.is-maximized {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight);
+}
+
+/* Titlebar */
+.win95-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  padding: 2px 3px 2px 4px;
+  background: var(--w95-navy);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.1px;
+  user-select: none;
+  cursor: move;
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.win95-window:not(.is-active) .win95-titlebar {
+  background: var(--w95-inactive);
+  color: var(--w95-inactive-text);
+}
+
+.win95-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.win95-titlebar-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win95-titlebar-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.win95-caption-btn {
+  width: 16px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: var(--w95-bg);
+  color: var(--w95-dark);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  position: relative;
+}
+
+.win95-caption-btn[data-action="close"] {
+  margin-left: 2px;
+}
+
+.win95-caption-btn:active {
+  box-shadow:
+    inset 1px 1px 0 var(--w95-dark),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-shadow);
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+.win95-caption-btn svg {
+  display: block;
+}
+
+/* Menu Bar */
+.win95-menubar {
+  display: flex;
+  align-items: center;
+  padding: 1px 2px;
+  background: var(--w95-bg);
+  border-bottom: 1px solid var(--w95-shadow);
+  box-shadow: 0 1px 0 var(--w95-highlight);
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+  gap: 1px;
+}
+
+.win95-menu-item {
+  position: relative;
+}
+
+.win95-menu-trigger {
+  background: transparent;
+  border: 0;
+  padding: 2px 7px;
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  color: var(--w95-dark);
+  cursor: default;
+}
+
+.win95-menu-trigger:hover,
+.win95-menu-item.is-open > .win95-menu-trigger {
+  background: var(--w95-navy);
+  color: #ffffff;
+}
+
+.win95-menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 175px;
+  padding: 2px;
+  background: var(--w95-bg);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight),
+    2px 2px 0 rgba(0, 0, 0, 0.25);
+  z-index: 200;
+}
+
+.win95-menu-item.is-open > .win95-menu-dropdown {
+  display: block;
+}
+
+.win95-dropdown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 12px 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--w95-dark);
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  text-align: left;
+  text-decoration: none;
+  cursor: default;
+}
+
+.win95-dropdown-btn:hover {
+  background: var(--w95-navy);
+  color: #ffffff;
+}
+
+.win95-dropdown-sep {
+  height: 0;
+  margin: 3px 2px;
+  border-top: 1px solid var(--w95-shadow);
+  border-bottom: 1px solid var(--w95-highlight);
+}
+
+/* Toolbar & Address Bar */
+.win95-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px 5px;
+  background: var(--w95-bg);
+  border-bottom: 1px solid var(--w95-shadow);
+  box-shadow: 0 1px 0 var(--w95-highlight);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.win95-toolbar-sep {
+  width: 2px;
+  height: 20px;
+  margin: 0 3px;
+  border-left: 1px solid var(--w95-shadow);
+  border-right: 1px solid var(--w95-highlight);
+}
+
+.win95-addressbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 5px 4px;
+  background: var(--w95-bg);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.win95-address-label {
+  font-size: 11px;
+  color: var(--w95-dark);
+}
+
+.win95-address-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 22px;
+  padding: 2px 6px;
+  background: #ffffff;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+  font-size: 11px;
+  color: #000000;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Window Main Sunken Content Pane */
+.win95-window-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.win95-window-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  color: #000000;
+  padding: 16px 20px 22px;
+  font-family: var(--w95-font-doc);
+  font-size: 13.5px;
+  line-height: 1.52;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+/* Classic Win95 Dialog-style Gray Body (for Defrag, Display, About, etc.) */
+.win95-dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--w95-bg);
+  color: #000000;
+  padding: 10px 12px;
+  font-family: var(--w95-font-ui);
+  font-size: 12px;
+}
+
+/* Window Status Bar */
+.win95-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 2px 1px;
+  background: var(--w95-bg);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.win95-status-panel {
+  height: 20px;
+  padding: 2px 6px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.win95-status-panel.is-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.win95-resize-handle {
+  width: 14px;
+  height: 14px;
+  align-self: flex-end;
+  cursor: nwse-resize;
+  flex-shrink: 0;
+  background-image: linear-gradient(
+    135deg,
+    transparent 35%,
+    #ffffff 35%, #ffffff 42%,
+    #808080 42%, #808080 50%,
+    transparent 50%, transparent 62%,
+    #ffffff 62%, #ffffff 69%,
+    #808080 69%, #808080 77%,
+    transparent 77%, transparent 88%,
+    #ffffff 88%, #ffffff 94%,
+    #808080 94%
+  );
+}
+
+.win95-window.is-maximized .win95-resize-handle {
+  visibility: hidden;
+}
+
+/* ---------- Classic Win95 Scrollbars ---------- */
+
+.win95-window-content::-webkit-scrollbar,
+.win95-dialog-body::-webkit-scrollbar,
+.w95-notepad-area::-webkit-scrollbar,
+.w95-recycle-list::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.win95-window-content::-webkit-scrollbar-track,
+.win95-dialog-body::-webkit-scrollbar-track,
+.w95-notepad-area::-webkit-scrollbar-track,
+.w95-recycle-list::-webkit-scrollbar-track {
+  background-color: #dfdfdf;
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c0c0c0 75%),
+    linear-gradient(-45deg, transparent 75%, #c0c0c0 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+}
+
+.win95-window-content::-webkit-scrollbar-thumb,
+.win95-dialog-body::-webkit-scrollbar-thumb,
+.w95-notepad-area::-webkit-scrollbar-thumb,
+.w95-recycle-list::-webkit-scrollbar-thumb {
+  background: var(--w95-bg);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+}
+
+.win95-window-content::-webkit-scrollbar-button:single-button,
+.win95-dialog-body::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--w95-bg);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+}
+
+/* ---------- Signature Windows 95 Buttons ---------- */
+
+.w95-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 23px;
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 0;
+  background: var(--w95-bg);
+  color: #000000 !important;
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  font-weight: normal;
+  line-height: 1.2;
+  text-decoration: none !important;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+  position: relative;
+}
+
+.w95-btn:hover {
+  background: #c8c8c8;
+  text-decoration: none !important;
+}
+
+.w95-btn:active:not(:disabled),
+.w95-btn.is-pressed {
+  box-shadow:
+    inset 1px 1px 0 var(--w95-dark),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-shadow),
+    inset -2px -2px 0 var(--w95-light);
+  padding: 4px 10px 2px 12px;
+}
+
+.w95-btn.is-active-tool {
+  background-color: #dfdfdf;
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c0c0c0 75%),
+    linear-gradient(-45deg, transparent 75%, #c0c0c0 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+  font-weight: bold;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-dark),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-shadow),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w95-btn:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+.w95-btn-primary {
+  box-shadow:
+    0 0 0 1px #000000,
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+  font-weight: bold;
+}
+
+.w95-btn:disabled {
+  color: var(--w95-shadow) !important;
+  text-shadow: 1px 1px 0 var(--w95-highlight);
+  cursor: default;
+}
+
+.w95-btn-sm {
+  min-height: 20px;
+  padding: 2px 7px;
+  font-size: 11px;
+  gap: 4px;
+}
+
+.w95-btn-sm:active:not(:disabled) {
+  padding: 3px 6px 1px 8px;
+}
+
+.w95-btn-social {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.w95-btn-social:active:not(:disabled) {
+  padding: 6px 9px 4px 11px;
+}
+
+.w95-btn-social .w95-btn-arrow {
+  margin-left: auto;
+  font-size: 10px;
+  color: #404040;
+}
+
+/* ---------- Content Styling Inside Windows ---------- */
+
+.win95-window-content a:not(.w95-btn) {
+  color: var(--w95-link);
+  text-decoration: underline;
+}
+
+.win95-window-content a:not(.w95-btn):visited {
+  color: var(--w95-link-visited);
+}
+
+.win95-window-content a:not(.w95-btn):hover {
+  background: var(--w95-navy);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.win95-window-content h1 {
+  font-family: var(--w95-font-ui);
+  font-size: 20px;
+  margin: 0 0 8px;
+  color: var(--w95-navy);
+  border-bottom: 2px groove #c0c0c0;
+  padding-bottom: 5px;
+}
+
+.win95-window-content h2 {
+  font-family: var(--w95-font-ui);
+  font-size: 15px;
+  margin: 16px 0 8px;
+  color: var(--w95-navy);
+}
+
+.win95-window-content h3 {
+  font-family: var(--w95-font-ui);
+  font-size: 13.5px;
+  margin: 14px 0 6px;
+  color: #000000;
+}
+
+.win95-window-content p {
+  margin: 0 0 11px;
+}
+
+.win95-window-content ul {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+}
+
+.win95-window-content li {
+  margin-bottom: 8px;
+}
+
+/* Classic Win95 Group Box (Fieldset) */
+.w95-groupbox {
+  min-width: 0;
+  border: 1px solid var(--w95-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--w95-highlight),
+    1px 1px 0 var(--w95-highlight);
+  background: #f4f4f4;
+  padding: 12px 14px 10px;
+  margin: 0 0 14px;
+}
+
+.w95-groupbox-white {
+  background: #ffffff;
+}
+
+.w95-groupbox > legend {
+  padding: 1px 6px;
+  font-family: var(--w95-font-ui);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--w95-navy);
+  background: var(--w95-bg);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-shadow),
+    inset 1px 1px 0 var(--w95-highlight);
+}
+
+/* Home Hero Layout */
+.w95-home-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--w95-navy);
+  color: #ffffff;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  box-shadow:
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #4a78c2;
+}
+
+.w95-home-banner-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+  color: #ffffff !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.w95-home-banner-sub {
+  font-size: 11px;
+  color: #dfdfdf;
+  margin-top: 2px;
+}
+
+.w95-home-badge {
+  background: #ffff00;
+  color: #000000;
+  font-family: var(--w95-font-ui);
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border: 1px solid #000000;
+  white-space: nowrap;
+}
+
+.w95-home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(210px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.w95-home-hero > * {
+  min-width: 0;
+}
+
+.w95-photo-frame {
+  background: var(--w95-bg);
+  padding: 6px;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+}
+
+.w95-photo-well {
+  padding: 2px;
+  background: #000000;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w95-photo-well img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.w95-photo-caption {
+  margin-top: 5px;
+  padding: 3px 6px;
+  background: #ffffff;
+  font-size: 11px;
+  color: #202020;
+  text-align: center;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w95-links-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.w95-email-box {
+  margin-top: 4px;
+  padding: 5px 7px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--w95-font-mono);
+  font-size: 11px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w95-email-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pale-yellow classic Win95 tip / quote box (Reviewer 2) */
+.w95-quote-box {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--w95-cream);
+  border: 1px solid #808080;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.w95-quote-box blockquote {
+  margin: 0;
+}
+
+/* Updates List */
+.w95-updates-list {
+  list-style: none;
+  padding: 0 !important;
+  margin: 4px 0 0 !important;
+}
+
+.w95-updates-list li {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px dotted #c0c0c0;
+  margin-bottom: 0;
+}
+
+.w95-updates-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.w95-date-tag {
+  display: inline-block;
+  text-align: center;
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 5px;
+  background: var(--w95-bg);
+  color: #000000;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow);
+}
+
+/* Publications / Preprints / Research Cards */
+.w95-item-list {
+  list-style: none;
+  padding: 0 !important;
+  margin: 4px 0 0 !important;
+}
+
+.w95-item-list li {
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  border: 1px solid #c0c0c0;
+  box-shadow: inset 1px 1px 0 #dfdfdf;
+}
+
+.w95-item-title {
+  font-weight: bold;
+  color: #000000;
+}
+
+.w95-item-meta {
+  font-size: 12.5px;
+  color: #303030;
+  margin-top: 2px;
+}
+
+.w95-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+/* Teaching Property Sheet Tabs */
+.w95-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-left: 4px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.w95-tab-btn {
+  padding: 4px 12px;
+  border: 0;
+  background: var(--w95-bg);
+  color: #000000;
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -1px 0 0 var(--w95-dark),
+    inset -2px 0 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+  margin-top: 2px;
+}
+
+.w95-tab-btn.is-active {
+  margin-top: 0;
+  padding-bottom: 6px;
+  font-weight: bold;
+  background: #f4f4f4;
+  position: relative;
+  z-index: 3;
+}
+
+.w95-tab-panel {
+  background: #f4f4f4;
+  padding: 14px;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+}
+
+.w95-teaching-section.is-hidden {
+  display: none;
+}
+
+/* Paper / Mini-Overview Document Styling */
+.paper {
+  max-width: 72ch;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.56;
+}
+
+.paper .byline {
+  background: #f4f4f4;
+  border: 1px solid #808080;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+}
+
+.paper .formula {
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: var(--w95-cream);
+  border: 1px solid #808080;
+  padding: 8px 12px;
+  margin: 10px 0 12px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 15px;
+}
+
+.paper sub,
+.paper sup {
+  line-height: 0;
+}
+
+.paper h2 {
+  border-top: 2px groove #c0c0c0;
+  padding-top: 10px;
+  margin-top: 18px;
+}
+
+/* CV & Blog Featured Cards */
+.w95-feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  background: #f4f4f4;
+  border: 1px solid var(--w95-shadow);
+  box-shadow: inset 1px 1px 0 var(--w95-highlight);
+  margin-bottom: 14px;
+}
+
+/* ---------- Disk Defragmenter (DEFRAG.EXE) ---------- */
+
+.w95-defrag-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.w95-defrag-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.w95-defrag-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.w95-defrag-status {
+  font-weight: bold;
+  margin-bottom: 3px;
+  color: #000000;
+}
+
+.w95-defrag-file {
+  font-family: var(--w95-font-mono);
+  font-size: 11px;
+  color: #303030;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 6px;
+}
+
+.w95-progress-track {
+  height: 20px;
+  background: #ffffff;
+  padding: 2px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.w95-progress-block {
+  flex: 1;
+  background: transparent;
+}
+
+.w95-progress-block.is-filled {
+  background: var(--w95-navy);
+}
+
+.w95-defrag-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.w95-defrag-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 116px;
+  flex-shrink: 0;
+}
+
+.w95-defrag-controls .w95-btn {
+  width: 100%;
+}
+
+.w95-defrag-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+.w95-defrag-details.is-hidden {
+  display: none;
+}
+
+.w95-defrag-canvas-box {
+  background: #ffffff;
+  padding: 4px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.w95-defrag-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.w95-defrag-legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 5px 8px;
+  background: var(--w95-bg);
+  font-size: 11px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w95-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.w95-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #404040;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.w95-swatch-opt { background: #000080; }
+.w95-swatch-frag { background: #00b8d4; }
+.w95-swatch-read { background: #ff0000; }
+.w95-swatch-write { background: #00cc00; }
+.w95-swatch-free { background: #ffffff; }
+.w95-swatch-unmov {
+  background:
+    linear-gradient(135deg, #ffffff 35%, #cc0000 35%, #cc0000 65%, #ffffff 65%);
+}
+
+.w95-defrag-complete-banner {
+  background: var(--w95-cream);
+  border: 1px solid #000000;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ---------- Notepad & Recycle Bin & Display Properties ---------- */
+
+.w95-notepad-area {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  border: 0;
+  outline: none;
+  resize: none;
+  padding: 8px 10px;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--w95-font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w95-recycle-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.w95-recycle-table th {
+  text-align: left;
+  padding: 3px 8px;
+  background: var(--w95-bg);
+  font-weight: normal;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow);
+}
+
+.w95-recycle-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #efefef;
+}
+
+.w95-recycle-table tbody tr:hover {
+  background: var(--w95-navy);
+  color: #ffffff;
+}
+
+.w95-display-preview {
+  width: 170px;
+  height: 120px;
+  margin: 4px auto 12px;
+  background: #d8d0b8;
+  padding: 10px 12px 18px;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow);
+  position: relative;
+}
+
+.w95-display-screen {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+.w95-display-mini-win {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  width: 90px;
+  height: 50px;
+  background: var(--w95-bg);
+  border: 1px solid #000000;
+}
+
+.w95-display-mini-bar {
+  height: 9px;
+  background: var(--w95-navy);
+}
+
+.w95-wallpaper-list {
+  background: #ffffff;
+  padding: 2px;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+  margin-bottom: 10px;
+}
+
+.w95-wallpaper-opt {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 4px 8px;
+  font-family: var(--w95-font-ui);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.w95-wallpaper-opt.is-selected {
+  background: var(--w95-navy);
+  color: #ffffff;
+}
+
+/* ---------- Taskbar & System Tray ---------- */
+
+.win95-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--w95-taskbar-h);
+  padding: 2px 4px;
+  background: var(--w95-bg);
+  border-top: 1px solid var(--w95-highlight);
+  box-shadow: inset 0 1px 0 var(--w95-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 9000;
+  user-select: none;
+}
+
+.win95-start-btn {
+  height: 23px;
+  padding: 0 7px 0 5px;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+  flex-shrink: 0;
+}
+
+.win95-start-btn.is-open {
+  box-shadow:
+    inset 1px 1px 0 var(--w95-dark),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-shadow),
+    inset -2px -2px 0 var(--w95-light);
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+  padding: 1px 6px 0 6px;
+}
+
+.win95-taskbar-divider {
+  width: 2px;
+  height: 20px;
+  margin: 0 1px;
+  border-left: 1px solid var(--w95-shadow);
+  border-right: 1px solid var(--w95-highlight);
+  flex-shrink: 0;
+}
+
+.win95-taskbar-windows {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.win95-taskbar-item {
+  height: 23px;
+  min-width: 80px;
+  max-width: 170px;
+  flex: 0 1 155px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: var(--w95-bg);
+  color: #000000;
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-highlight),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-light);
+}
+
+.win95-taskbar-item-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win95-taskbar-item.is-active {
+  font-weight: bold;
+  background-color: #dfdfdf;
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c0c0c0 75%),
+    linear-gradient(-45deg, transparent 75%, #c0c0c0 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-dark),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-shadow),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.win95-tray {
+  height: 23px;
+  padding: 0 7px 0 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.win95-tray-btn {
+  border: 0;
+  background: transparent;
+  padding: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.win95-tray-btn:hover {
+  background: rgba(0, 0, 128, 0.14);
+}
+
+.win95-clock {
+  font-size: 11px;
+  color: #000000;
+  padding-left: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- Start Menu ---------- */
+
+.win95-start-menu {
+  position: fixed;
+  left: 2px;
+  bottom: var(--w95-taskbar-h);
+  display: flex;
+  background: var(--w95-bg);
+  padding: 3px;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight),
+    3px 3px 0 rgba(0, 0, 0, 0.3);
+  z-index: 9500;
+  user-select: none;
+}
+
+.win95-start-menu[hidden] {
+  display: none;
+}
+
+.win95-start-sidebar {
+  width: 24px;
+  background: linear-gradient(180deg, #000080 0%, #808080 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.win95-start-sidebar-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: #c0c0c0;
+  white-space: nowrap;
+}
+
+.win95-start-sidebar-text strong {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.win95-start-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  min-width: 196px;
+}
+
+.win95-start-item {
+  position: relative;
+}
+
+.win95-start-action {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #000000;
+  font-family: var(--w95-font-ui);
+  font-size: 11px;
+  padding: 5px 10px 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.win95-start-action:hover,
+.win95-start-item.is-open > .win95-start-action {
+  background: var(--w95-navy);
+  color: #ffffff;
+}
+
+.win95-start-chevron {
+  margin-left: auto;
+  font-size: 9px;
+}
+
+.win95-start-sep {
+  height: 0;
+  margin: 3px 4px;
+  border-top: 1px solid var(--w95-shadow);
+  border-bottom: 1px solid var(--w95-highlight);
+}
+
+.win95-start-submenu {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: -3px;
+  min-width: 195px;
+  padding: 3px;
+  margin-left: -2px;
+  background: var(--w95-bg);
+  list-style: none;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight),
+    2px 2px 0 rgba(0, 0, 0, 0.28);
+  z-index: 9600;
+}
+
+.win95-start-item:hover > .win95-start-submenu,
+.win95-start-item.is-open > .win95-start-submenu {
+  display: block;
+}
+
+/* ---------- Desktop Context Menu ---------- */
+
+.win95-context-menu {
+  position: fixed;
+  min-width: 175px;
+  padding: 3px;
+  background: var(--w95-bg);
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight),
+    2px 2px 0 rgba(0, 0, 0, 0.3);
+  z-index: 9800;
+  user-select: none;
+}
+
+.win95-context-menu[hidden] {
+  display: none;
+}
+
+/* ---------- Modals, Shut Down, Boot & MS-DOS Overlays ---------- */
+
+.win95-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9900;
+}
+
+.win95-modal-backdrop[hidden] {
+  display: none;
+}
+
+.win95-modal-dialog {
+  width: min(390px, calc(100vw - 24px));
+  background: var(--w95-bg);
+  padding: 3px;
+  box-shadow:
+    inset -1px -1px 0 var(--w95-dark),
+    inset 1px 1px 0 var(--w95-light),
+    inset -2px -2px 0 var(--w95-shadow),
+    inset 2px 2px 0 var(--w95-highlight),
+    4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.win95-modal-content {
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 12px;
+}
+
+.win95-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 16px 14px;
+}
+
+.win95-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.win95-radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+/* Fullscreen Retro Overlays */
+.win95-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000000;
+  color: #c0c0c0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.win95-fullscreen-overlay[hidden] {
+  display: none;
+}
+
+.win95-safe-poweroff {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(20px, 3.6vw, 34px);
+  font-weight: bold;
+  color: #ff8c00;
+  margin-bottom: 24px;
+  letter-spacing: 0.4px;
+}
+
+.win95-dos-screen {
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  font-family: var(--w95-font-mono);
+  font-size: 14px;
+  line-height: 1.45;
+  color: #d8d8d8;
+  overflow-y: auto;
+}
+
+.win95-dos-output {
+  white-space: pre-wrap;
+  margin-bottom: 8px;
+}
+
+.win95-dos-prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.win95-dos-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #ffffff;
+  font-family: var(--w95-font-mono);
+  font-size: 14px;
+}
+
+/* ---------- Responsive / Mobile Support ---------- */
+
+@media (max-width: 780px) {
+  .desktop-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    right: 8px;
+    gap: 8px 6px;
+  }
+
+  .desktop-icon {
+    width: 70px;
+  }
+
+  .desktop-hint-pill {
+    display: none;
+  }
+
+  .win95-window {
+    top: 4px !important;
+    left: 4px !important;
+    width: calc(100vw - 8px) !important;
+    height: calc(100% - 8px) !important;
+    min-width: 0;
+  }
+
+  .w95-home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .w95-updates-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .w95-defrag-top {
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .w95-defrag-info {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .w95-defrag-controls {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .w95-defrag-controls .w95-btn {
+    width: auto;
+    flex: 1 1 90px;
+  }
+
+  .win95-window-content {
+    padding: 12px 12px 18px;
+  }
+
+  .win95-start-submenu {
+    left: 24px;
+    top: 100%;
+    margin-left: 0;
+  }
+}

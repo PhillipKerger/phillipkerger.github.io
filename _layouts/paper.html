@@ -2,12 +2,32 @@
 layout: default
 ---
 <article class="paper">
-  <a href="/research/abstracts-and-info/">Abstracts and mini-overviews</a>
-  <h1>{{ page.title }}</h1>
-  <div class="byline">
-    {{ page.authors | join: " and " }} &middot; {{ page.published_on | date: "%B %d, %Y" }}<br>
-    <a href="https://hexagonmath.org/{{ page.hexagon }}">Hexagon {{ page.hexagon }}</a>
-    &middot; <a href="https://hexagonmath.org/pdf/{{ page.hexagon }}">Full paper (PDF)</a>
+  <div class="w95-item-actions" style="margin-top:0;margin-bottom:12px;">
+    <a class="w95-btn w95-btn-sm" href="/research/abstracts-and-info/">
+      <span data-w95-icon="overviews" data-w95-size="14"></span>
+      <span>&larr; Abstracts &amp; Mini-Overviews</span>
+    </a>
+    <a class="w95-btn w95-btn-sm" href="/research/">
+      <span data-w95-icon="research" data-w95-size="14"></span>
+      <span>Research</span>
+    </a>
   </div>
+
+  <h1>{{ page.title }}</h1>
+
+  <div class="byline">
+    <div><strong>{{ page.authors | join: " and " }}</strong> &middot; {{ page.published_on | date: "%B %d, %Y" }}</div>
+    <div class="w95-item-actions" style="margin-top:6px;">
+      <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/{{ page.hexagon }}" target="_blank" rel="noopener">
+        <span data-w95-icon="paper" data-w95-size="14"></span>
+        <span>Hexagon {{ page.hexagon }}</span>
+      </a>
+      <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/pdf/{{ page.hexagon }}" target="_blank" rel="noopener">
+        <span data-w95-icon="pdf" data-w95-size="14"></span>
+        <span>Full Paper (PDF)</span>
+      </a>
+    </div>
+  </div>
+
   {{ content }}
 </article>

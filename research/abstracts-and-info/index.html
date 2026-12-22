@@ -2,16 +2,44 @@
 layout: default
 title: Abstracts and mini-overviews
 paper_index: true
+window_id: overviews
+window_title: "Abstracts & Mini-Overviews - Phillip Kerger"
+window_icon: overviews
+window_address: "C:\\Phillip\\Research\\Overviews\\"
+window_status: "Paper abstracts and accessible mini-overviews"
 ---
+
 <section class="paper">
-  <a href="/research/">Research</a>
+  <div class="w95-item-actions" style="margin-top:0;margin-bottom:12px;">
+    <a class="w95-btn w95-btn-sm" href="/research/">
+      <span data-w95-icon="research" data-w95-size="14"></span>
+      <span>&larr; Research</span>
+    </a>
+    <a class="w95-btn w95-btn-sm" href="/preprints/">
+      <span data-w95-icon="preprints" data-w95-size="14"></span>
+      <span>Preprints</span>
+    </a>
+  </div>
+
   <h1>{{ page.title }}</h1>
-  <ul>
+
+  <ul class="w95-item-list">
     {% assign papers = site.pages | where: "layout", "paper" | sort: "hexagon" %}
     {% for paper in papers %}
     <li>
-      <a href="{{ paper.url }}">{{ paper.title }}</a><br>
-      {{ paper.authors | join: " and " }} ({{ paper.published_on | date: "%Y" }})
+      <div class="w95-item-title">{{ paper.title }}</div>
+      <div class="w95-item-meta">{{ paper.authors | join: " and " }} ({{ paper.published_on | date: "%Y" }})</div>
+      <div class="w95-item-actions">
+        <a class="w95-btn w95-btn-sm w95-btn-primary" href="{{ paper.url }}">
+          <span data-w95-icon="overviews" data-w95-size="14"></span><span>Read Mini-Overview</span>
+        </a>
+        <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/{{ paper.hexagon }}" target="_blank" rel="noopener">
+          <span data-w95-icon="paper" data-w95-size="14"></span><span>Hexagon {{ paper.hexagon }}</span>
+        </a>
+        <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/pdf/{{ paper.hexagon }}" target="_blank" rel="noopener">
+          <span data-w95-icon="pdf" data-w95-size="14"></span><span>PDF</span>
+        </a>
+      </div>
     </li>
     {% endfor %}
   </ul>

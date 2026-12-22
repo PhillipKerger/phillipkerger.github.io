@@ -1,46 +1,356 @@
 <!DOCTYPE html>
-	<html>
-		<head>
-			<meta charset="utf-8">
-			<title>{{ page.title }}</title>
-			<!-- link to main stylesheet -->
-			<link rel="stylesheet" type="text/css" href="/css/main.css">
-			{% if page.layout == "paper" or page.paper_index %}
-			<meta name="viewport" content="width=device-width, initial-scale=1">
-			<link rel="stylesheet" href="/css/papers.css">
-			{% endif %}
-			{% if page.layout == "paper" %}
-			<meta name="description" content="{{ page.description | escape }}">
-			<meta name="citation_title" content="{{ page.title | escape }}">
-			{% for author in page.authors %}
-			<meta name="citation_author" content="{{ author | escape }}">
-			{% endfor %}
-			<meta name="citation_publication_date" content="{{ page.published_on }}">
-			<meta name="citation_technical_report_institution" content="Hexagon">
-			<meta name="citation_technical_report_number" content="hexagon:{{ page.hexagon }}">
-			{% endif %}
-		</head>
-		<body>
-			<nav>
-	    		<ul>
-	        		<li><a href="/" style="font-size:2em">Phillip Kerger</a></li>
-		        	<li><a href="/research">Research</a></li>
-	        		<li><a href="/cv">CV</a></li>
-	        		<li><a href="/teaching">Teaching</a></li>
-				<li><a href="/blog">Blog</a></li>
-				<li><a href="/preprints/">Preprints</a></li>
-	    		</ul>
-			</nav>
-			<div class="container">
-			
-			{{ content }}
-			
-			</div><!-- /.container -->
-			<footer>
-	    		<ul>
-	        		<li><a href="mailto:pkerger@jhu.edu">email</a></li>
-	        		<li><a href="https://github.com/phillipkerger">github.com/phillipkerger</a></li>
-				</ul>
-			</footer>
-		</body>
-	</html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.window_title | default: page.title | default: "Phillip Kerger" }}</title>
+    <link rel="stylesheet" type="text/css" href="/css/win95.css">
+    {% if page.layout == "paper" %}
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="citation_title" content="{{ page.title | escape }}">
+    {% for author in page.authors %}
+    <meta name="citation_author" content="{{ author | escape }}">
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.published_on }}">
+    <meta name="citation_technical_report_institution" content="Hexagon">
+    <meta name="citation_technical_report_number" content="hexagon:{{ page.hexagon }}">
+    {% endif %}
+  </head>
+  <body>
+    {% assign win_id = page.window_id | default: "page" %}
+    {% assign win_title = page.window_title | default: page.title | default: "Phillip Kerger" %}
+    {% assign win_icon = page.window_icon | default: "home" %}
+    {% assign win_status = page.window_status | default: "UC Berkeley IEOR · Assistant Teaching Professor" %}
+    {% if page.layout == "paper" %}
+      {% assign win_id = "paper-" | append: page.hexagon %}
+      {% assign win_title = page.title | append: " - Mini-Overview" %}
+      {% assign win_icon = "overviews" %}
+      {% assign win_status = "Hexagon " | append: page.hexagon %}
+    {% endif %}
+
+    <div
+      id="win95-desktop"
+      class="win95-desktop"
+      data-wallpaper="teal"
+      data-initial-path="{{ page.url | escape }}"
+      data-initial-id="{{ win_id | escape }}"
+      data-initial-title="{{ win_title | escape }}"
+      data-initial-icon="{{ win_icon | escape }}"
+      data-initial-address="{% if page.layout == 'paper' %}C:\Phillip\Papers\{{ page.hexagon | escape }}.htm{% else %}{{ page.window_address | default: 'C:\Phillip\Home.htm' | escape }}{% endif %}"
+      data-initial-status="{{ win_status | escape }}"
+    >
+      <!-- Desktop Shortcut Icons -->
+      <nav class="desktop-icons" aria-label="Desktop shortcuts">
+        <a class="desktop-icon" href="/" data-desktop-path="/" title="Double-click to open Home">
+          <span class="desktop-icon-glyph" data-w95-icon="home" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Home</span>
+        </a>
+
+        <a class="desktop-icon" href="/research/" data-desktop-path="/research/" title="Double-click to open Research">
+          <span class="desktop-icon-glyph" data-w95-icon="research" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Research</span>
+        </a>
+
+        <a class="desktop-icon" href="/preprints/" data-desktop-path="/preprints/" title="Double-click to open Preprints">
+          <span class="desktop-icon-glyph" data-w95-icon="preprints" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Preprints</span>
+        </a>
+
+        <a class="desktop-icon" href="/teaching/" data-desktop-path="/teaching/" title="Double-click to open Teaching">
+          <span class="desktop-icon-glyph" data-w95-icon="teaching" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Teaching</span>
+        </a>
+
+        <a class="desktop-icon" href="/cv/" data-desktop-path="/cv/" title="Double-click to open Curriculum Vitae">
+          <span class="desktop-icon-glyph" data-w95-icon="cv" data-w95-size="32"></span>
+          <span class="desktop-icon-label">CV</span>
+        </a>
+
+        <a class="desktop-icon" href="/blog/" data-desktop-path="/blog/" title="Double-click to open Blog">
+          <span class="desktop-icon-glyph" data-w95-icon="blog" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Blog</span>
+        </a>
+
+        <a class="desktop-icon" href="/research/abstracts-and-info/" data-desktop-path="/research/abstracts-and-info/" title="Double-click to open Paper Mini-Overviews">
+          <span class="desktop-icon-glyph" data-w95-icon="overviews" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Mini-Overviews</span>
+        </a>
+
+        <button type="button" class="desktop-icon" data-desktop-app="defrag" title="Double-click to run Disk Defragmenter">
+          <span class="desktop-icon-glyph" data-w95-icon="defrag" data-w95-size="32" data-w95-shortcut="true"></span>
+          <span class="desktop-icon-label">Defragment</span>
+        </button>
+
+        <button type="button" class="desktop-icon" data-desktop-app="notepad" title="Double-click to open Reviewer 2.txt">
+          <span class="desktop-icon-glyph" data-w95-icon="notepad" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Reviewer 2.txt</span>
+        </button>
+
+        <button type="button" class="desktop-icon" data-desktop-app="recycle" title="Double-click to open Recycle Bin">
+          <span class="desktop-icon-glyph" data-desktop-recycle-glyph data-w95-icon="recycle" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Recycle Bin</span>
+        </button>
+      </nav>
+
+      <div class="desktop-hint-pill" aria-hidden="true">
+        Tip: Double-click desktop icons, or use Start &amp; window toolbar
+      </div>
+
+      <!-- Active Windows Layer (SSR initial window hydrated seamlessly by JS) -->
+      <main id="windows-layer" class="windows-layer">
+        <section id="initial-win95-window" class="win95-window is-active" style="left:196px;top:16px;width:min(860px,calc(100vw - 216px));height:calc(100% - 32px);">
+          <div class="win95-titlebar">
+            <div class="win95-titlebar-left">
+              <span data-w95-icon="{{ win_icon | escape }}" data-w95-size="16"></span>
+              <span class="win95-titlebar-title">{{ win_title | escape }}</span>
+            </div>
+          </div>
+          <div class="win95-window-body">
+            <div class="win95-window-content" data-page-content>
+              {{ content }}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu" class="win95-start-menu" role="menu" aria-label="Start menu" hidden>
+      <div class="win95-start-sidebar" aria-hidden="true">
+        <span class="win95-start-sidebar-text"><strong>Phillip</strong> 95</span>
+      </div>
+      <ul class="win95-start-list">
+        <li class="win95-start-item" data-has-sub="true">
+          <button type="button" class="win95-start-action">
+            <span data-w95-icon="programs" data-w95-size="20"></span>
+            <span><u>P</u>rograms</span>
+            <span class="win95-start-chevron">&#9654;</span>
+          </button>
+          <ul class="win95-start-submenu">
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="defrag">
+                <span data-w95-icon="defrag" data-w95-size="16"></span>
+                <span>Disk Defragmenter</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="notepad">
+                <span data-w95-icon="notepad" data-w95-size="16"></span>
+                <span>Notepad (Reviewer 2.txt)</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="display">
+                <span data-w95-icon="display" data-w95-size="16"></span>
+                <span>Display Properties</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="recycle">
+                <span data-w95-icon="recycle" data-w95-size="16"></span>
+                <span>Recycle Bin</span>
+              </button>
+            </li>
+          </ul>
+        </li>
+
+        <li class="win95-start-item" data-has-sub="true">
+          <button type="button" class="win95-start-action">
+            <span data-w95-icon="overviews" data-w95-size="20"></span>
+            <span><u>D</u>ocuments</span>
+            <span class="win95-start-chevron">&#9654;</span>
+          </button>
+          <ul class="win95-start-submenu">
+            <li>
+              <a class="win95-start-action" href="/research/abstracts-and-info/" data-start-path="/research/abstracts-and-info/">
+                <span data-w95-icon="overviews" data-w95-size="16"></span>
+                <span>Abstracts &amp; Mini-Overviews</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="/research/abstracts-and-info/congruency-submodular/" data-start-path="/research/abstracts-and-info/congruency-submodular/">
+                <span data-w95-icon="paper" data-w95-size="16"></span>
+                <span>Congruency Submodular</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="/research/abstracts-and-info/group-constrained-ip/" data-start-path="/research/abstracts-and-info/group-constrained-ip/">
+                <span data-w95-icon="paper" data-w95-size="16"></span>
+                <span>Δ-Modular Integer Prog.</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="/preprints/" data-start-path="/preprints/">
+                <span data-w95-icon="preprints" data-w95-size="16"></span>
+                <span>All 10 Preprints (PDF)</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="win95-start-item" data-has-sub="true">
+          <button type="button" class="win95-start-action">
+            <span data-w95-icon="globe" data-w95-size="20"></span>
+            <span><u>L</u>inks</span>
+            <span class="win95-start-chevron">&#9654;</span>
+          </button>
+          <ul class="win95-start-submenu">
+            <li>
+              <a class="win95-start-action" href="https://ieor.berkeley.edu/" target="_blank" rel="noopener">
+                <span data-w95-icon="berkeley" data-w95-size="16"></span>
+                <span>UC Berkeley IEOR</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="https://scholar.google.com/citations?user=2HbfNloAAAAJ&hl=en" target="_blank" rel="noopener">
+                <span data-w95-icon="scholar" data-w95-size="16"></span>
+                <span>Google Scholar</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="https://github.com/phillipkerger" target="_blank" rel="noopener">
+                <span data-w95-icon="github" data-w95-size="16"></span>
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="https://www.linkedin.com/in/phillip-kerger-17222780" target="_blank" rel="noopener">
+                <span data-w95-icon="linkedin" data-w95-size="16"></span>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="https://medium.com/@kerger.p" target="_blank" rel="noopener">
+                <span data-w95-icon="medium" data-w95-size="16"></span>
+                <span>Medium</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="https://pkerger.substack.com/?r=3isukr&utm_campaign=pub-share-checklist" target="_blank" rel="noopener">
+                <span data-w95-icon="substack" data-w95-size="16"></span>
+                <span>Substack</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="win95-start-sep" role="separator"></li>
+
+        <li>
+          <a class="win95-start-action" href="/" data-start-path="/">
+            <span data-w95-icon="home" data-w95-size="20"></span>
+            <span><u>H</u>ome (Phillip Kerger)</span>
+          </a>
+        </li>
+        <li>
+          <a class="win95-start-action" href="/research/" data-start-path="/research/">
+            <span data-w95-icon="research" data-w95-size="20"></span>
+            <span><u>R</u>esearch</span>
+          </a>
+        </li>
+        <li>
+          <a class="win95-start-action" href="/preprints/" data-start-path="/preprints/">
+            <span data-w95-icon="preprints" data-w95-size="20"></span>
+            <span>Prepr<u>i</u>nts</span>
+          </a>
+        </li>
+        <li>
+          <a class="win95-start-action" href="/teaching/" data-start-path="/teaching/">
+            <span data-w95-icon="teaching" data-w95-size="20"></span>
+            <span><u>T</u>eaching</span>
+          </a>
+        </li>
+        <li>
+          <a class="win95-start-action" href="/cv/" data-start-path="/cv/">
+            <span data-w95-icon="cv" data-w95-size="20"></span>
+            <span><u>C</u>V</span>
+          </a>
+        </li>
+        <li>
+          <a class="win95-start-action" href="/blog/" data-start-path="/blog/">
+            <span data-w95-icon="blog" data-w95-size="20"></span>
+            <span><u>B</u>log</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" class="win95-start-action" data-start-app="defrag">
+            <span data-w95-icon="defrag" data-w95-size="20"></span>
+            <span>Defragment Drive C:...</span>
+          </button>
+        </li>
+
+        <li class="win95-start-sep" role="separator"></li>
+
+        <li>
+          <button type="button" class="win95-start-action" data-start-app="about">
+            <span data-w95-icon="info" data-w95-size="20"></span>
+            <span><u>A</u>bout Phillip 95...</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="win95-start-action" data-start-app="shutdown">
+            <span data-w95-icon="shutdown" data-w95-size="20"></span>
+            <span>Sh<u>u</u>t Down...</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Desktop Right-Click Context Menu -->
+    <div id="desktop-context-menu" class="win95-context-menu" role="menu" hidden>
+      <button type="button" class="win95-dropdown-btn" data-ctx="home">Open Home Window</button>
+      <button type="button" class="win95-dropdown-btn" data-ctx="defrag">Run Disk Defragmenter</button>
+      <div class="win95-dropdown-sep"></div>
+      <button type="button" class="win95-dropdown-btn" data-ctx="refresh">Refresh Desktop</button>
+      <button type="button" class="win95-dropdown-btn" data-ctx="display">Properties (Wallpaper)...</button>
+      <div class="win95-dropdown-sep"></div>
+      <button type="button" class="win95-dropdown-btn" data-ctx="about">About Phillip 95...</button>
+    </div>
+
+    <!-- Bottom Taskbar -->
+    <footer id="win95-taskbar" class="win95-taskbar">
+      <button type="button" id="start-btn" class="w95-btn win95-start-btn" aria-haspopup="true" aria-expanded="false">
+        <span data-w95-icon="winflag" data-w95-size="16"></span>
+        <span>Start</span>
+      </button>
+
+      <span class="win95-taskbar-divider" aria-hidden="true"></span>
+
+      <div id="taskbar-windows" class="win95-taskbar-windows" role="toolbar" aria-label="Open windows"></div>
+
+      <div class="win95-tray" aria-label="System tray">
+        <button type="button" id="tray-display" class="win95-tray-btn" title="Display Properties (Change Wallpaper)" aria-label="Display Properties">
+          <span data-w95-icon="display" data-w95-size="16"></span>
+        </button>
+        <button type="button" id="tray-sound" class="win95-tray-btn" title="Toggle Win95 Sound Effects" aria-label="Toggle Sound">
+          <span data-w95-icon="speaker-muted" data-w95-size="16"></span>
+        </button>
+        <span id="tray-clock" class="win95-clock">12:00 PM</span>
+      </div>
+    </footer>
+
+    <!-- Modal Dialog Container -->
+    <div id="win95-modal-backdrop" class="win95-modal-backdrop" hidden>
+      <div id="win95-modal-dialog" class="win95-modal-dialog" role="alertdialog" aria-modal="true"></div>
+    </div>
+
+    <!-- Shut Down Safe Power-Off Screen -->
+    <div id="win95-power-overlay" class="win95-fullscreen-overlay" hidden>
+      <div class="win95-safe-poweroff">It's now safe to turn off your computer.</div>
+      <button type="button" class="w95-btn w95-btn-primary" data-power-on>Power Back On</button>
+    </div>
+
+    <!-- MS-DOS Mode Easter Egg -->
+    <div id="win95-dos-overlay" class="win95-fullscreen-overlay win95-dos-screen" hidden>
+      <div class="win95-dos-output" data-dos-output></div>
+      <div class="win95-dos-prompt-line">
+        <span>C:\PHILLIP&gt;</span>
+        <input type="text" class="win95-dos-input" data-dos-input autocomplete="off" spellcheck="false" aria-label="MS-DOS command input">
+      </div>
+    </div>
+
+    <script src="/assets/js/win95-icons.js"></script>
+    <script src="/assets/js/win95-defrag.js"></script>
+    <script src="/assets/js/win95-desktop.js"></script>
+  </body>
+</html>
