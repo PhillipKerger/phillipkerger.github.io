@@ -10,19 +10,19 @@
     {
       id: 'riverlands',
       file: 'riverlands.wav',
-      subtitle: 'Riverlands - Win96',
+      subtitle: 'The Riverlands - Octopath Traveler - Win96',
       path: 'C:\\Phillip\\Music\\riverlands.wav',
-      flac: '/assets/audio/riverlands.flac?v=96.10',
-      m4a: '/assets/audio/riverlands.m4a?v=96.10',
+      flac: '/assets/audio/riverlands.flac?v=96.11',
+      m4a: '/assets/audio/riverlands.m4a?v=96.11',
       duration: 128.0
     },
     {
       id: 'zanarkand',
       file: 'zanarkand.wav',
-      subtitle: 'Zanarkand - Win96',
+      subtitle: 'Zanarkand - Final Fantasy X - Win96',
       path: 'C:\\Phillip\\Music\\zanarkand.wav',
-      flac: '/assets/audio/zanarkand.flac?v=96.10',
-      m4a: '/assets/audio/zanarkand.m4a?v=96.10',
+      flac: '/assets/audio/zanarkand.flac?v=96.11',
+      m4a: '/assets/audio/zanarkand.m4a?v=96.11',
       duration: 72.0
     }
   ];
@@ -361,7 +361,7 @@
           '<div class="w96-mp-lcd-top">' +
             '<div>' +
               '<div class="w96-mp-track" data-mp-title>riverlands.wav</div>' +
-              '<div class="w96-mp-sub" data-mp-sub>Riverlands - Win96</div>' +
+              '<div class="w96-mp-sub" data-mp-sub>The Riverlands - Octopath Traveler - Win96</div>' +
             '</div>' +
             '<div class="w96-mp-badges">' +
               '<span class="w96-mp-status" data-mp-status>STOPPED</span>' +

@@ -1594,8 +1594,8 @@
               ' CV        DOC     Curriculum Vitae\n' +
               ' BLOG      HTM     Medium & Substack\n' +
               ' GAMES     <DIR>   Slay the CLI, Snake 96, Minesweeper 96\n' +
-              ' ZANARKND  WAV     Zanarkand - Win96\n' +
-              ' RIVERLND  WAV     Riverlands - Win96\n' +
+              ' RIVERLND  WAV     The Riverlands - Octopath Traveler - Win96\n' +
+              ' ZANARKND  WAV     Zanarkand - Final Fantasy X - Win96\n' +
               ' DEFRAG    EXE     Disk Defragmenter\n\n';
           } else if (lc === 'mplayer' || lc === 'music') {
             dosOverlay.hidden = true;
