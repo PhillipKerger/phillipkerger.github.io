@@ -297,12 +297,12 @@
         return { left: 4, top: 4, width: Math.max(280, dw - 8), height: Math.max(240, dh - 8) };
       }
 
-      var maxW = opts.centered ? (dw - 28) : (dw - 210);
+      var maxW = opts.centered ? (dw - 28) : (dw - 252);
       var w = Math.min(opts.width || 880, maxW);
       var h = opts.height ? Math.min(opts.height, dh - 14) : Math.max(360, dh - 12);
       if (w < 460) w = Math.min(opts.width || 740, dw - 24);
 
-      var baseLeft = dw >= 1020 ? 196 : Math.max(12, Math.floor((dw - w) / 2));
+      var baseLeft = dw >= 1020 ? 236 : Math.max(12, Math.floor((dw - w) / 2));
       var baseTop = opts.height ? Math.max(10, Math.floor((dh - h) / 2) - 4) : 6;
 
       if (opts.position === 'bottom-right') {
