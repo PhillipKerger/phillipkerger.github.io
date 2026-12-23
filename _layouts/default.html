@@ -12,8 +12,12 @@
     <meta name="citation_author" content="{{ author | escape }}">
     {% endfor %}
     <meta name="citation_publication_date" content="{{ page.published_on }}">
+    {% if page.hexagon %}
     <meta name="citation_technical_report_institution" content="Hexagon">
     <meta name="citation_technical_report_number" content="hexagon:{{ page.hexagon }}">
+    {% elsif page.arxiv %}
+    <meta name="citation_arxiv_id" content="{{ page.arxiv }}">
+    {% endif %}
     {% endif %}
   </head>
   <body>
@@ -22,10 +26,15 @@
     {% assign win_icon = page.window_icon | default: "home" %}
     {% assign win_status = page.window_status | default: "UC Berkeley IEOR · Assistant Teaching Professor" %}
     {% if page.layout == "paper" %}
-      {% assign win_id = "paper-" | append: page.hexagon %}
+      {% assign paper_ref = page.hexagon | default: page.arxiv | default: "paper" %}
+      {% assign win_id = "paper-" | append: paper_ref %}
       {% assign win_title = page.title | append: " - Mini-Overview" %}
       {% assign win_icon = "overviews" %}
-      {% assign win_status = "Hexagon " | append: page.hexagon %}
+      {% if page.hexagon %}
+        {% assign win_status = "Hexagon " | append: page.hexagon %}
+      {% elsif page.arxiv %}
+        {% assign win_status = "arXiv:" | append: page.arxiv %}
+      {% endif %}
     {% endif %}
 
     <div
@@ -36,7 +45,7 @@
       data-initial-id="{{ win_id | escape }}"
       data-initial-title="{{ win_title | escape }}"
       data-initial-icon="{{ win_icon | escape }}"
-      data-initial-address="{% if page.layout == 'paper' %}C:\Phillip\Papers\{{ page.hexagon | escape }}.htm{% else %}{{ page.window_address | default: 'C:\Phillip\Home.htm' | escape }}{% endif %}"
+      data-initial-address="{% if page.layout == 'paper' %}C:\Phillip\Papers\{% if page.hexagon %}{{ page.hexagon | escape }}{% else %}arXiv-{{ page.arxiv | escape }}{% endif %}.htm{% else %}{{ page.window_address | default: 'C:\Phillip\Home.htm' | escape }}{% endif %}"
       data-initial-status="{{ win_status | escape }}"
     >
       <!-- Desktop Shortcut Icons -->
@@ -207,6 +216,12 @@
               <a class="win95-start-action" href="/research/abstracts-and-info/group-constrained-ip/" data-start-path="/research/abstracts-and-info/group-constrained-ip/">
                 <span data-w95-icon="paper" data-w95-size="16"></span>
                 <span>Δ-Modular Integer Prog.</span>
+              </a>
+            </li>
+            <li>
+              <a class="win95-start-action" href="/research/abstracts-and-info/derivative-free-convex-optimization/" data-start-path="/research/abstracts-and-info/derivative-free-convex-optimization/">
+                <span data-w95-icon="paper" data-w95-size="16"></span>
+                <span>Derivative-Free Convex Opt.</span>
               </a>
             </li>
             <li>

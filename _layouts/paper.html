@@ -18,6 +18,7 @@ layout: default
   <div class="byline">
     <div><strong>{{ page.authors | join: " and " }}</strong> &middot; {{ page.published_on | date: "%B %d, %Y" }}</div>
     <div class="w95-item-actions" style="margin-top:6px;">
+      {% if page.hexagon %}
       <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/{{ page.hexagon }}" target="_blank" rel="noopener">
         <span data-w95-icon="paper" data-w95-size="14"></span>
         <span>Hexagon {{ page.hexagon }}</span>
@@ -26,6 +27,22 @@ layout: default
         <span data-w95-icon="pdf" data-w95-size="14"></span>
         <span>Full Paper (PDF)</span>
       </a>
+      {% elsif page.arxiv %}
+      <a class="w95-btn w95-btn-sm" href="https://arxiv.org/abs/{{ page.arxiv }}" target="_blank" rel="noopener">
+        <span data-w95-icon="paper" data-w95-size="14"></span>
+        <span>arXiv:{{ page.arxiv }}</span>
+      </a>
+      <a class="w95-btn w95-btn-sm" href="{% if page.pdf_url %}{{ page.pdf_url }}{% else %}https://arxiv.org/pdf/{{ page.arxiv }}{% endif %}" target="_blank" rel="noopener">
+        <span data-w95-icon="pdf" data-w95-size="14"></span>
+        <span>Full Paper (PDF)</span>
+      </a>
+      {% endif %}
+      {% if page.code_url %}
+      <a class="w95-btn w95-btn-sm" href="{{ page.code_url }}" target="_blank" rel="noopener">
+        <span data-w95-icon="github" data-w95-size="14"></span>
+        <span>{{ page.code_label | default: "Code / Verification" }}</span>
+      </a>
+      {% endif %}
     </div>
   </div>
 

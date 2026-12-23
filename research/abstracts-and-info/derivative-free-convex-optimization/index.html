@@ -1,0 +1,109 @@
+---
+layout: paper
+title: "Closing the Oracle-Complexity Gap in Derivative-Free Convex Optimization: A Near-Quadratic Lower Bound from Exact Function Values"
+authors: [Phillip Kerger]
+published_on: "2026/07/14"
+arxiv: "2607.13335"
+pdf_url: "/preprints/derivative-free-convex-optimization.pdf"
+code_url: "https://github.com/PhillipKerger/zero-order-bounds-lean-verification"
+code_label: "Lean 4 Formalization"
+description: "An accessible overview, abstract, and main results for the near-quadratic lower bound in deterministic derivative-free convex optimization, closing a 30-year gap from Protasov (1996)."
+---
+<h2 id="what-is-this-paper-about">What is this paper about?</h2>
+
+<p>Lots of nonlinear optimization happens with gradients of the objective function we are
+optimizing. If the mitochondria is the powerhouse of the cell, gradient descent is the
+powerhouse of nonlinear optimization. So presumably, gradients must actually be useful, in
+the sense that you should not be able to optimize as well without gradients (using only
+function value evaluations) as you can <em>with</em> gradients.</p>
+
+<p>However, for general deterministic convex optimization, that had never been shown, and
+we did not actually conclusively know that there couldn’t potentially exist an algorithm
+using only function values that could attain a similar complexity (with respect to the
+dimension or number of variables <i>d</i> in the problem) as gradient-based algorithms.</p>
+
+<p>Specifically, the fastest algorithms using only function values (also called
+<em>zeroth-order</em> or <em>derivative-free</em> methods) needed
+<i>Õ</i>(<i>d</i><sup>2</sup>) evaluations, whereas gradient algorithms need only
+<i>O</i>(<i>d</i>) evaluations. But the best known lower bound of <em>at least</em> how many
+evaluations you need in the zeroth-order case was also Ω(<i>d</i>) (inherited from the
+stronger gradient-oracle setting), so at that point it was still conceivable that a
+zeroth-order algorithm could achieve the same linear dimension dependence as gradient
+algorithms.</p>
+
+<p>In this paper, we show that the lower bound is indeed of order <i>d</i><sup>2</sup>
+(up to a logarithmic factor; see <a href="#theorem-1">Theorem 1</a>). That tells us that
+there <em>does not</em> exist some magic zeroth-order algorithm that is much faster than
+what we previously had, and that
+<a href="https://doi.org/10.1007/BF02312467" target="_blank" rel="noopener">Protasov’s algorithm from 1996</a>
+actually achieves the optimal rate in that case (up to logarithmic factors). Thirty years
+later, we can say that Protasov did the best thing possible!</p>
+
+<p>For the story behind how the proof was developed with AI assistance and formally verified
+in <a href="https://github.com/PhillipKerger/zero-order-bounds-lean-verification" target="_blank" rel="noopener">Lean 4</a>,
+see my write-ups on
+<a href="https://pkerger.substack.com/p/an-ai-powered-breakthrough-in-mathematical" target="_blank" rel="noopener">Substack</a>
+and
+<a href="https://www.reddit.com/r/math/comments/1uxj3cy/after_openais_cdc_proof_announcement_gpt56_used_a/" target="_blank" rel="noopener">Reddit</a>.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>We study the deterministic query complexity of minimizing a convex Lipschitz function over
+a <i>d</i>-dimensional Euclidean ball using only exact function values. At accuracy
+Θ(<i>d</i><sup>−1/2</sup>), the previously applicable lower bound was Ω(<i>d</i>),
+inherited from the stronger full first-order oracle, while an upper bound from
+<a href="https://doi.org/10.1007/BF02312467" target="_blank" rel="noopener">Protasov’s value-only method</a>
+requires <i>O</i>(<i>d</i><sup>2</sup> log<sup>2</sup> <i>d</i>) evaluations. By providing a
+lower bound of Ω(<i>d</i><sup>2</sup> / log(<i>d</i> + 1)) on the oracle complexity in this
+setting, we thereby close this gap dating back to 1996, up to polylogarithmic factors.
+Furthermore, we are able to lift this result to the mixed-integer setting: Mixed-integer
+convex optimization with <i>d</i> continuous and <i>n</i> discrete variables using function
+values requires Ω̃(<i>d</i><sup>2</sup> · 2<sup><i>n</i></sup>) queries.</p>
+
+<h2 id="main-results">Main results</h2>
+<p>Let <i>B</i><sub><i>d</i></sub> := {<i>x</i> ∈ ℝ<sup><i>d</i></sup> : ‖<i>x</i>‖<sub>2</sub> ≤ 1}
+be the unit Euclidean ball, and let ℱ<sub><i>d</i></sub> be the class of convex,
+1-Lipschitz functions <i>f</i> : <i>B</i><sub><i>d</i></sub> → ℝ with <i>f</i>(0) = 0.
+Write <i>Q</i><sup>det</sup><sub>val</sub>(<i>d</i>, ε) for the smallest number of exact
+function-value queries needed by any deterministic algorithm (with unlimited computation and
+memory) to guarantee an ε-optimal point in the worst case over ℱ<sub><i>d</i></sub>.</p>
+
+<h3 id="theorem-1">Theorem 1. Near-quadratic deterministic exact-value complexity</h3>
+<p>There are universal constants <i>c</i>, <i>C</i>, ε<sub>0</sub> &gt; 0 and
+<i>d</i><sub>0</sub> ∈ ℕ such that, for every <i>d</i> ≥ <i>d</i><sub>0</sub>,</p>
+<p class="formula"><i>c</i> · <i>d</i><sup>2</sup> / log(<i>d</i> + 1) &nbsp;≤&nbsp; <i>Q</i><sup>det</sup><sub>val</sub>(<i>d</i>, ε<sub>0</sub> / √<i>d</i>) &nbsp;≤&nbsp; <i>C</i> <i>d</i><sup>2</sup> log<sup>2</sup>(<i>d</i> + 1).</p>
+<p>In particular, <i>Q</i><sup>det</sup><sub>val</sub>(<i>d</i>, ε<sub>0</sub> / √<i>d</i>) = Θ̃(<i>d</i><sup>2</sup>),
+establishing a polynomial separation from the first-order complexity
+<i>Q</i><sup>det</sup><sub>FO</sub>(<i>d</i>, β / √<i>d</i>) = Θ(<i>d</i>) and confirming
+that Protasov’s 1996 method is optimal up to logarithmic factors. The same Θ̃(<i>d</i><sup>2</sup>)
+rate holds at any fixed polynomially smaller accuracy <i>L</i><i>R</i><i>d</i><sup>−α</sup>
+for α &gt; 1/2 (Corollary 5).</p>
+
+<h3 id="corollary-2">Corollary 2. Mixed-integer exact-value complexity</h3>
+<p>On [0, 1]<sup><i>n</i></sup> × [−1, 1]<sup><i>d</i></sup> where the first <i>n</i>
+variables are constrained to {0, 1}<sup><i>n</i></sup> and each binary fiber is Euclidean
+1-Lipschitz in the <i>d</i> continuous variables (even allowing exact-value queries at
+fractional points), combining Theorem 1 with the
+<a href="https://doi.org/10.1007/s10107-024-02099-8" target="_blank" rel="noopener">Basu–Jiang–Kerger–Molinaro transfer theorem</a>
+yields universal constants <i>c</i>, <i>C</i>, ε<sub>MI</sub> &gt; 0 and
+<i>d</i><sub>0</sub> ∈ ℕ such that, for every <i>n</i> ≥ 1 and <i>d</i> ≥ <i>d</i><sub>0</sub>,</p>
+<p class="formula"><i>c</i> · 2<sup><i>n</i></sup> <i>d</i><sup>2</sup> / log(<i>d</i> + 1) &nbsp;≤&nbsp; <i>Q</i><sup>det</sup><sub>MI,val</sub>(<i>n</i>, <i>d</i>, ε<sub>MI</sub> / √<i>d</i>) &nbsp;≤&nbsp; <i>C</i> · 2<sup><i>n</i></sup> <i>d</i><sup>2</sup> log<sup>2</sup>(<i>d</i> + 1).</p>
+
+<h2 id="proof-idea">Proof idea &amp; formal verification</h2>
+<ul>
+  <li><strong>Hard max-affine family:</strong> For even <i>d</i> = 2<i>m</i>, consider
+    <i>f</i><sub><i>W</i></sub>(<i>x</i>, <i>z</i>) = max<sub><i>i</i>∈[<i>m</i>]</sub> {½ <i>x</i><sub><i>i</i></sub> + ⟨<i>w</i><sub><i>i</i></sub>, <i>z</i>⟩},
+    which is convex, 1-Lipschitz, and minimized in the direction opposite to the Euclidean
+    projection of the origin onto the convex hull of its slopes.</li>
+  <li><strong>Exact resisting oracle:</strong> For each row <i>i</i>, the adversary maintains
+    a compact convex uncertainty set <i>P</i><sub><i>i</i></sub> with a rectangular consistency
+    invariant: every selection in <i>P</i><sub>1</sub> × ⋯ × <i>P</i><sub><i>m</i></sub>
+    reproduces every exact query value seen so far.</li>
+  <li><strong>Aggregate width &amp; indistinguishable minimizers:</strong> Below
+    <i>O</i>(<i>d</i><sup>2</sup> / log <i>d</i>) queries, linearly many row sets retain high
+    dimension and large intrinsic volume. By Urysohn’s inequality and averaging, there is a
+    common direction with large aggregate width, yielding two transcript-consistent functions
+    whose minimizers are far enough apart to force Ω(<i>d</i><sup>−1/2</sup>) error.</li>
+  <li><strong>Lean 4 verification:</strong> The near-quadratic Ω̃(<i>d</i><sup>2</sup>) lower
+    bound proof is formally machine-checked in Lean 4 at
+    <a href="https://github.com/PhillipKerger/zero-order-bounds-lean-verification" target="_blank" rel="noopener">github.com/PhillipKerger/zero-order-bounds-lean-verification</a>.</li>
+</ul>

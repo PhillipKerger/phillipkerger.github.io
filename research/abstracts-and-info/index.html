@@ -24,7 +24,7 @@ window_status: "Paper abstracts and accessible mini-overviews"
   <h1>{{ page.title }}</h1>
 
   <ul class="w95-item-list">
-    {% assign papers = site.pages | where: "layout", "paper" | sort: "hexagon" %}
+    {% assign papers = site.pages | where: "layout", "paper" | sort: "published_on" | reverse %}
     {% for paper in papers %}
     <li>
       <div class="w95-item-title">{{ paper.title }}</div>
@@ -33,12 +33,21 @@ window_status: "Paper abstracts and accessible mini-overviews"
         <a class="w95-btn w95-btn-sm w95-btn-primary" href="{{ paper.url }}">
           <span data-w95-icon="overviews" data-w95-size="14"></span><span>Read Mini-Overview</span>
         </a>
+        {% if paper.hexagon %}
         <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/{{ paper.hexagon }}" target="_blank" rel="noopener">
           <span data-w95-icon="paper" data-w95-size="14"></span><span>Hexagon {{ paper.hexagon }}</span>
         </a>
         <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/pdf/{{ paper.hexagon }}" target="_blank" rel="noopener">
           <span data-w95-icon="pdf" data-w95-size="14"></span><span>PDF</span>
         </a>
+        {% elsif paper.arxiv %}
+        <a class="w95-btn w95-btn-sm" href="https://arxiv.org/abs/{{ paper.arxiv }}" target="_blank" rel="noopener">
+          <span data-w95-icon="paper" data-w95-size="14"></span><span>arXiv:{{ paper.arxiv }}</span>
+        </a>
+        <a class="w95-btn w95-btn-sm" href="{{ paper.pdf_url | default: '/preprints/' }}" target="_blank" rel="noopener">
+          <span data-w95-icon="pdf" data-w95-size="14"></span><span>PDF</span>
+        </a>
+        {% endif %}
       </div>
     </li>
     {% endfor %}
