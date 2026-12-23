@@ -16,29 +16,26 @@
     loop: true,
     volume: 0.75,
     currentTime: 0,
-    duration: FALLBACK_DURATION
+    duration: FALLBACK_DURATION,
+    error: ''
   };
-
-  // Optional Web Audio analyser for live 8-bit visualizer bars
-  var audioCtx = null;
-  var analyser = null;
-  var analyserData = null;
-  var sourceConnected = false;
 
   function ensureAudio() {
     if (audioEl) return audioEl;
     audioEl = document.createElement('audio');
-    audioEl.preload = 'none';
+    audioEl.preload = 'metadata';
     audioEl.loop = state.loop;
     audioEl.volume = state.volume;
 
+    // Native HTML5 <audio> with fast 192kbps AAC (.m4a) + lossless FLAC fallback
+    // (no Web Audio createMediaElementSource hijack — 100% reliable in Firefox/Safari/Chrome)
     var srcM4a = document.createElement('source');
-    srcM4a.src = '/assets/audio/zanarkand.m4a';
+    srcM4a.src = '/assets/audio/zanarkand.m4a?v=96.4';
     srcM4a.type = 'audio/mp4';
     audioEl.appendChild(srcM4a);
 
     var srcFlac = document.createElement('source');
-    srcFlac.src = '/assets/audio/zanarkand.flac';
+    srcFlac.src = '/assets/audio/zanarkand.flac?v=96.4';
     srcFlac.type = 'audio/flac';
     audioEl.appendChild(srcFlac);
 
@@ -57,8 +54,9 @@
       emit();
     });
 
-    audioEl.addEventListener('play', function () {
+    audioEl.addEventListener('playing', function () {
       state.status = 'playing';
+      state.error = '';
       emit();
     });
 
@@ -77,27 +75,14 @@
       }
     });
 
+    audioEl.addEventListener('error', function () {
+      state.status = 'stopped';
+      state.error = 'Audio playback error';
+      emit();
+    });
+
     document.body.appendChild(audioEl);
     return audioEl;
-  }
-
-  function tryConnectAnalyser() {
-    if (sourceConnected || !audioEl) return;
-    var Ctor = global.AudioContext || global.webkitAudioContext;
-    if (!Ctor) return;
-    try {
-      audioCtx = new Ctor();
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 64;
-      analyser.smoothingTimeConstant = 0.78;
-      var src = audioCtx.createMediaElementSource(audioEl);
-      src.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      analyserData = new Uint8Array(analyser.frequencyBinCount);
-      sourceConnected = true;
-    } catch (e) {
-      analyser = null;
-    }
   }
 
   function emit() {
@@ -108,19 +93,18 @@
 
   function play() {
     var a = ensureAudio();
-    tryConnectAnalyser();
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(function () {});
-    }
     a.loop = state.loop;
     a.volume = state.volume;
+    state.error = '';
     state.status = 'playing';
     emit();
     var p = a.play();
     if (p && typeof p.catch === 'function') {
-      p.catch(function () {
-        // Autoplay policy or codec fallback error
+      p.catch(function (err) {
         state.status = 'paused';
+        state.error = err && err.name === 'NotAllowedError'
+          ? 'Click Play again to allow audio'
+          : 'Unable to play audio';
         emit();
       });
     }
@@ -140,6 +124,7 @@
   function stop() {
     state.status = 'stopped';
     state.currentTime = 0;
+    state.error = '';
     if (audioEl) {
       audioEl.pause();
       try { audioEl.currentTime = 0; } catch (e) {}
@@ -201,7 +186,7 @@
           '<div class="w96-mp-lcd-top">' +
             '<div>' +
               '<div class="w96-mp-track">' + TRACK_NAME + '</div>' +
-              '<div class="w96-mp-sub">' + TRACK_SUBTITLE + '</div>' +
+              '<div class="w96-mp-sub" data-mp-sub>' + TRACK_SUBTITLE + '</div>' +
             '</div>' +
             '<div class="w96-mp-badges">' +
               '<span class="w96-mp-status" data-mp-status>STOPPED</span>' +
@@ -238,6 +223,7 @@
     }
 
     var statusEl = containerEl.querySelector('[data-mp-status]');
+    var subEl = containerEl.querySelector('[data-mp-sub]');
     var timeEl = containerEl.querySelector('[data-mp-time]');
     var seekEl = containerEl.querySelector('[data-mp-seek]');
     var volEl = containerEl.querySelector('[data-mp-vol]');
@@ -250,12 +236,12 @@
     var isScrubbing = false;
     var destroyed = false;
     var rafId = null;
-    var phase = 0;
 
     function syncUi(st) {
       var dur = st.duration || FALLBACK_DURATION;
       statusEl.textContent = st.status.toUpperCase();
       statusEl.className = 'w96-mp-status is-' + st.status;
+      subEl.textContent = st.error || TRACK_SUBTITLE;
       timeEl.textContent = formatTime(st.currentTime) + ' / ' + formatTime(dur);
 
       if (!isScrubbing) {
@@ -270,12 +256,11 @@
       loopBtn.classList.toggle('is-active-tool', st.loop);
     }
 
-    function drawVisualizer() {
+    function drawVisualizer(now) {
       if (destroyed) return;
       ctx.fillStyle = '#06110c';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle CRT scanline grid
       ctx.fillStyle = '#0c2419';
       for (var y = 0; y < canvas.height; y += 4) {
         ctx.fillRect(0, y, canvas.width, 1);
@@ -285,31 +270,21 @@
       var barW = 10;
       var gap = 3;
       var startX = Math.floor((canvas.width - (bars * (barW + gap) - gap)) / 2);
-
-      var hasLiveAudio = false;
-      if (state.status === 'playing' && analyser && analyserData) {
-        analyser.getByteFrequencyData(analyserData);
-        for (var k = 0; k < analyserData.length; k++) {
-          if (analyserData[k] > 0) { hasLiveAudio = true; break; }
-        }
-      }
-
-      phase += state.status === 'playing' ? 0.11 : 0;
+      var t = (now || 0) * 0.0045;
+      var volScale = Math.max(0.15, state.volume);
 
       for (var i = 0; i < bars; i++) {
-        var val = 0;
+        var val = 0.04;
         if (state.status === 'playing') {
-          if (hasLiveAudio) {
-            var bin = Math.min(analyserData.length - 1, Math.floor((i / bars) * (analyserData.length * 0.85)));
-            val = analyserData[bin] / 255;
-          } else {
-            // Smooth chiptune wave fallback when audio analyser is unavailable
-            val = 0.22 + 0.35 * Math.abs(Math.sin(phase + i * 0.45)) + 0.25 * Math.abs(Math.cos(phase * 0.7 - i * 0.28));
-          }
+          var bassWeight = 1.0 - (i / bars) * 0.42;
+          var wave =
+            0.25 +
+            0.35 * Math.abs(Math.sin(t * 1.3 + i * 0.42)) +
+            0.28 * Math.abs(Math.cos(t * 0.85 - i * 0.27)) +
+            0.12 * Math.abs(Math.sin(t * 2.4 + i * 0.9));
+          val = Math.min(1, wave * bassWeight * volScale);
         } else if (state.status === 'paused') {
           val = 0.1;
-        } else {
-          val = 0.04;
         }
 
         var blocks = Math.max(1, Math.round(val * 10));

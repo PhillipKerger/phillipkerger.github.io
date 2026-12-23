@@ -141,7 +141,7 @@
     if (slayLoadPromise) return slayLoadPromise;
     slayLoadPromise = new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = '/assets/js/slay-the-cli.bundle.js';
+      script.src = '/assets/js/slay-the-cli.bundle.js?v=96.4';
       script.async = true;
       script.onload = function () {
         if (global.SlayTheCli) resolve(global.SlayTheCli);
