@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Windows 96 Media Player (MPLAYER.EXE) & Shared Background Music Controller
+   Windows 96 Media Player (MPLAYER.EXE) & Gapless Web Audio Music Engine
+   Uses AudioBufferSourceNode on lossless FLAC for sample-accurate 0ms loops!
    Tracks: zanarkand.wav (default loop) & riverlands.wav by Phillip Kerger
    ========================================================================== */
 (function (global) {
@@ -11,27 +12,38 @@
       file: 'zanarkand.wav',
       subtitle: 'Zanarkand - Win96',
       path: 'C:\\Phillip\\Music\\zanarkand.wav',
-      m4a: '/assets/audio/zanarkand.m4a?v=96.5',
-      flac: '/assets/audio/zanarkand.flac?v=96.5',
-      duration: 72
+      flac: '/assets/audio/zanarkand.flac?v=96.6',
+      m4a: '/assets/audio/zanarkand.m4a?v=96.6',
+      duration: 72.0
     },
     {
       id: 'riverlands',
       file: 'riverlands.wav',
       subtitle: 'Riverlands - Win96',
       path: 'C:\\Phillip\\Music\\riverlands.wav',
-      m4a: '/assets/audio/riverlands.m4a?v=96.5',
-      flac: '/assets/audio/riverlands.flac?v=96.5',
-      duration: 128
+      flac: '/assets/audio/riverlands.flac?v=96.6',
+      m4a: '/assets/audio/riverlands.m4a?v=96.6',
+      duration: 128.0
     }
   ];
 
-  var audioEl = null;
-  var loadedTrackId = null;
+  var audioCtx = null;
+  var gainNode = null;
+  var analyserNode = null;
+  var analyserBins = null;
+  var activeSource = null;
+  var bufferCache = {}; // trackId -> AudioBuffer
+  var fetchPromises = {}; // trackId -> Promise<AudioBuffer>
+
+  var startedAtCtxTime = 0; // ctx.currentTime when activeSource started
+  var startOffsetSec = 0;   // buffer offset where activeSource started
+  var playToken = 0;        // cancels stale async loads when user pauses/switches
+  var tickTimer = null;
+
   var listeners = [];
   var state = {
     trackIndex: 0,
-    status: 'stopped', // 'stopped' | 'playing' | 'paused'
+    status: 'stopped', // 'stopped' | 'loading' | 'playing' | 'paused'
     loop: true,
     volume: 0.30, // Gentle 30% default volume
     currentTime: 0,
@@ -43,77 +55,87 @@
     return TRACKS[state.trackIndex] || TRACKS[0];
   }
 
-  function loadTrackSources(a, track) {
-    if (loadedTrackId === track.id) return;
-    loadedTrackId = track.id;
-    a.pause();
-    while (a.firstChild) a.removeChild(a.firstChild);
-
-    var srcM4a = document.createElement('source');
-    srcM4a.src = track.m4a;
-    srcM4a.type = 'audio/mp4';
-    a.appendChild(srcM4a);
-
-    var srcFlac = document.createElement('source');
-    srcFlac.src = track.flac;
-    srcFlac.type = 'audio/flac';
-    a.appendChild(srcFlac);
-
-    a.load();
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      var Ctor = global.AudioContext || global.webkitAudioContext;
+      if (!Ctor) return null;
+      audioCtx = new Ctor();
+      gainNode = audioCtx.createGain();
+      gainNode.gain.value = state.volume;
+      analyserNode = audioCtx.createAnalyser();
+      analyserNode.fftSize = 64;
+      analyserNode.smoothingTimeConstant = 0.78;
+      analyserBins = new Uint8Array(analyserNode.frequencyBinCount);
+      gainNode.connect(analyserNode);
+      analyserNode.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+    return audioCtx;
   }
 
-  function ensureAudio() {
-    if (audioEl) return audioEl;
-    audioEl = document.createElement('audio');
-    audioEl.preload = 'metadata';
-    audioEl.loop = state.loop;
-    audioEl.volume = state.volume;
+  function fetchAndDecode(track, ctx) {
+    if (bufferCache[track.id]) return Promise.resolve(bufferCache[track.id]);
+    if (fetchPromises[track.id]) return fetchPromises[track.id];
 
-    audioEl.addEventListener('loadedmetadata', function () {
-      if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-        state.duration = audioEl.duration;
-        emit();
-      }
-    });
+    function tryUrl(url) {
+      return global.fetch(url, { credentials: 'same-origin' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.arrayBuffer();
+        })
+        .then(function (arrBuf) {
+          return new Promise(function (resolve, reject) {
+            var p = ctx.decodeAudioData(arrBuf, resolve, reject);
+            if (p && typeof p.then === 'function') {
+              p.then(resolve, reject);
+            }
+          });
+        });
+    }
 
-    audioEl.addEventListener('timeupdate', function () {
-      state.currentTime = audioEl.currentTime || 0;
-      if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-        state.duration = audioEl.duration;
-      }
-      emit();
-    });
+    // Prefer lossless FLAC (0 priming samples -> sample-exact gapless loop!)
+    var p = tryUrl(track.flac)
+      .catch(function () { return tryUrl(track.m4a); })
+      .then(function (decoded) {
+        bufferCache[track.id] = decoded;
+        delete fetchPromises[track.id];
+        return decoded;
+      })
+      .catch(function (err) {
+        delete fetchPromises[track.id];
+        throw err;
+      });
 
-    audioEl.addEventListener('playing', function () {
-      state.status = 'playing';
-      state.error = '';
-      emit();
-    });
+    fetchPromises[track.id] = p;
+    return p;
+  }
 
-    audioEl.addEventListener('pause', function () {
-      if (state.status !== 'stopped') {
-        state.status = 'paused';
-      }
-      emit();
-    });
+  function getLivePlaybackTime() {
+    if (state.status !== 'playing' || !audioCtx || !activeSource) {
+      return state.currentTime;
+    }
+    var dur = state.duration || getTrack().duration;
+    var elapsed = Math.max(0, audioCtx.currentTime - startedAtCtxTime);
+    var pos = startOffsetSec + elapsed;
+    if (state.loop && dur > 0) {
+      return pos % dur;
+    }
+    return Math.min(dur, pos);
+  }
 
-    audioEl.addEventListener('ended', function () {
-      if (!state.loop) {
-        state.status = 'stopped';
-        state.currentTime = 0;
-        emit();
-      }
-    });
-
-    audioEl.addEventListener('error', function () {
-      state.status = 'stopped';
-      state.error = 'Audio playback error';
-      emit();
-    });
-
-    document.body.appendChild(audioEl);
-    loadTrackSources(audioEl, getTrack());
-    return audioEl;
+  function stopSourceNode() {
+    if (activeSource) {
+      try { activeSource.onended = null; } catch (e) {}
+      try { activeSource.stop(); } catch (e) {}
+      try { activeSource.disconnect(); } catch (e) {}
+      activeSource = null;
+    }
+    if (tickTimer) {
+      global.clearInterval(tickTimer);
+      tickTimer = null;
+    }
   }
 
   function emit() {
@@ -122,53 +144,120 @@
     }
   }
 
-  function play() {
-    var a = ensureAudio();
-    var track = getTrack();
-    loadTrackSources(a, track);
-    a.loop = state.loop;
-    a.volume = state.volume;
-    state.error = '';
-    state.status = 'playing';
-    emit();
-    var p = a.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function (err) {
-        state.status = 'paused';
-        state.error = err && err.name === 'NotAllowedError'
-          ? 'Click Play again to allow audio'
-          : 'Unable to play audio';
-        emit();
-      });
+  function startBufferAt(buffer, offsetSec, track) {
+    var ctx = ensureAudioCtx();
+    if (!ctx) return;
+    stopSourceNode();
+
+    // Sample-accurate loop boundary (exact bar-locked duration, zero trailing pad)
+    var loopEnd = Math.min(buffer.duration, track.duration || buffer.duration);
+    state.duration = loopEnd;
+    var safeOffset = Math.max(0, Math.min(loopEnd - 0.01, offsetSec || 0));
+
+    var src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = state.loop;
+    src.loopStart = 0;
+    src.loopEnd = loopEnd;
+    src.connect(gainNode);
+
+    if (gainNode) {
+      gainNode.gain.setValueAtTime(state.volume, ctx.currentTime);
     }
+
+    activeSource = src;
+    startedAtCtxTime = ctx.currentTime;
+    startOffsetSec = safeOffset;
+    state.currentTime = safeOffset;
+    state.status = 'playing';
+    state.error = '';
+
+    src.onended = function () {
+      if (activeSource !== src) return;
+      if (!state.loop) {
+        stopSourceNode();
+        state.status = 'stopped';
+        state.currentTime = 0;
+        emit();
+      }
+    };
+
+    if (state.loop) {
+      src.start(0, safeOffset);
+    } else {
+      src.start(0, safeOffset, Math.max(0.01, loopEnd - safeOffset));
+    }
+
+    tickTimer = global.setInterval(function () {
+      if (state.status !== 'playing') return;
+      state.currentTime = getLivePlaybackTime();
+      emit();
+    }, 200);
+
+    emit();
   }
 
-  function pause() {
-    if (!audioEl) {
-      state.status = 'paused';
+  function play() {
+    var ctx = ensureAudioCtx();
+    if (!ctx) {
+      state.error = 'Web Audio unsupported';
       emit();
       return;
     }
+    var track = getTrack();
+    var myToken = ++playToken;
+    var offset = state.status === 'paused' ? state.currentTime : (state.currentTime || 0);
+
+    if (bufferCache[track.id]) {
+      startBufferAt(bufferCache[track.id], offset, track);
+      return;
+    }
+
+    state.status = 'loading';
+    state.error = '';
+    emit();
+
+    fetchAndDecode(track, ctx)
+      .then(function (buf) {
+        if (myToken !== playToken) return;
+        startBufferAt(buf, offset, track);
+      })
+      .catch(function () {
+        if (myToken !== playToken) return;
+        state.status = 'stopped';
+        state.error = 'Unable to load audio';
+        emit();
+      });
+  }
+
+  function pause() {
+    playToken++;
+    if (state.status === 'playing') {
+      state.currentTime = getLivePlaybackTime();
+    }
+    stopSourceNode();
     state.status = 'paused';
-    audioEl.pause();
     emit();
   }
 
   function stop() {
+    playToken++;
+    stopSourceNode();
     state.status = 'stopped';
     state.currentTime = 0;
     state.error = '';
-    if (audioEl) {
-      audioEl.pause();
-      try { audioEl.currentTime = 0; } catch (e) {}
-    }
     emit();
   }
 
   function rewind() {
+    var wasPlaying = state.status === 'playing';
     state.currentTime = 0;
-    if (audioEl) {
-      try { audioEl.currentTime = 0; } catch (e) {}
+    if (wasPlaying) {
+      var tr = getTrack();
+      if (bufferCache[tr.id]) {
+        startBufferAt(bufferCache[tr.id], 0, tr);
+        return;
+      }
     }
     emit();
   }
@@ -184,16 +273,15 @@
     }
     if (nextIdx === state.trackIndex) return;
 
-    var wasPlaying = state.status === 'playing';
+    var wasPlaying = state.status === 'playing' || state.status === 'loading';
+    playToken++;
+    stopSourceNode();
+
     state.trackIndex = nextIdx;
     var track = getTrack();
     state.currentTime = 0;
     state.duration = track.duration;
     state.error = '';
-
-    if (audioEl) {
-      loadTrackSources(audioEl, track);
-    }
 
     if (wasPlaying) {
       play();
@@ -204,24 +292,31 @@
   }
 
   function seek(sec) {
-    var a = ensureAudio();
-    var dur = state.duration || getTrack().duration;
-    var clamped = Math.max(0, Math.min(dur, sec));
+    var track = getTrack();
+    var dur = state.duration || track.duration;
+    var clamped = Math.max(0, Math.min(dur - 0.05, sec || 0));
     state.currentTime = clamped;
-    try { a.currentTime = clamped; } catch (e) {}
-    emit();
+    if (state.status === 'playing' && bufferCache[track.id]) {
+      startBufferAt(bufferCache[track.id], clamped, track);
+    } else {
+      emit();
+    }
   }
 
   function setVolume(vol) {
     var clamped = Math.max(0, Math.min(1, vol));
     state.volume = clamped;
-    if (audioEl) audioEl.volume = clamped;
+    if (gainNode && audioCtx) {
+      gainNode.gain.setTargetAtTime(clamped, audioCtx.currentTime, 0.015);
+    }
     emit();
   }
 
   function toggleLoop() {
     state.loop = !state.loop;
-    if (audioEl) audioEl.loop = state.loop;
+    if (activeSource) {
+      activeSource.loop = state.loop;
+    }
     emit();
   }
 
@@ -330,15 +425,16 @@
     function syncUi(st, track) {
       var tr = track || getTrack();
       var dur = st.duration || tr.duration;
+      var cur = st.status === 'playing' ? getLivePlaybackTime() : st.currentTime;
       titleEl.textContent = tr.file;
       statusEl.textContent = st.status.toUpperCase();
-      statusEl.className = 'w96-mp-status is-' + st.status;
+      statusEl.className = 'w96-mp-status is-' + (st.status === 'loading' ? 'paused' : st.status);
       subEl.textContent = st.error || tr.subtitle;
-      timeEl.textContent = formatTime(st.currentTime) + ' / ' + formatTime(dur);
+      timeEl.textContent = formatTime(cur) + ' / ' + formatTime(dur);
 
       if (!isScrubbing) {
         seekEl.max = String(dur);
-        seekEl.value = String(st.currentTime);
+        seekEl.value = String(cur);
       }
 
       if (ticksEl) {
@@ -354,7 +450,7 @@
       volEl.value = String(volPct);
       if (volPctEl) volPctEl.textContent = volPct + '%';
 
-      playBtn.classList.toggle('is-active-tool', st.status === 'playing');
+      playBtn.classList.toggle('is-active-tool', st.status === 'playing' || st.status === 'loading');
       pauseBtn.classList.toggle('is-active-tool', st.status === 'paused');
       loopBtn.textContent = st.loop ? 'Loop: ON' : 'Loop: Off';
       loopBtn.classList.toggle('is-active-tool', st.loop);
@@ -383,20 +479,28 @@
       var barW = 10;
       var gap = 3;
       var startX = Math.floor((canvas.width - (bars * (barW + gap) - gap)) / 2);
-      var t = (now || 0) * 0.0045;
-      var volScale = Math.max(0.28, Math.min(1, 0.35 + state.volume * 0.65));
 
+      var hasFft = false;
+      if (state.status === 'playing' && analyserNode && analyserBins) {
+        analyserNode.getByteFrequencyData(analyserBins);
+        for (var k = 0; k < analyserBins.length; k++) {
+          if (analyserBins[k] > 0) { hasFft = true; break; }
+        }
+      }
+
+      var t = (now || 0) * 0.0045;
       for (var i = 0; i < bars; i++) {
         var val = 0.04;
         if (state.status === 'playing') {
-          var bassWeight = 1.0 - (i / bars) * 0.42;
-          var wave =
-            0.25 +
-            0.35 * Math.abs(Math.sin(t * 1.3 + i * 0.42)) +
-            0.28 * Math.abs(Math.cos(t * 0.85 - i * 0.27)) +
-            0.12 * Math.abs(Math.sin(t * 2.4 + i * 0.9));
-          val = Math.min(1, wave * bassWeight * volScale);
-        } else if (state.status === 'paused') {
+          if (hasFft) {
+            var bin = Math.min(analyserBins.length - 1, Math.floor((i / bars) * (analyserBins.length * 0.8)));
+            // Compensate slightly for gentle 30% default gain so bars stay lively
+            var boost = state.volume > 0.05 ? Math.min(2.2, 0.75 / state.volume) : 0;
+            val = Math.min(1, (analyserBins[bin] / 255) * boost);
+          } else {
+            val = 0.25 + 0.35 * Math.abs(Math.sin(t + i * 0.42));
+          }
+        } else if (state.status === 'paused' || state.status === 'loading') {
           val = 0.1;
         }
 
@@ -436,7 +540,8 @@
     seekEl.addEventListener('pointerdown', function () { isScrubbing = true; });
     seekEl.addEventListener('pointerup', function () { isScrubbing = false; });
     seekEl.addEventListener('input', function () {
-      seek(parseFloat(seekEl.value));
+      var preview = parseFloat(seekEl.value) || 0;
+      timeEl.textContent = formatTime(preview) + ' / ' + formatTime(state.duration || getTrack().duration);
     });
     seekEl.addEventListener('change', function () {
       isScrubbing = false;
@@ -475,7 +580,7 @@
     seek: seek,
     setVolume: setVolume,
     toggleLoop: toggleLoop,
-    isPlaying: function () { return state.status === 'playing'; },
+    isPlaying: function () { return state.status === 'playing' || state.status === 'loading'; },
     getState: function () { return state; },
     subscribe: subscribe,
     createPlayer: createMediaPlayerSession
