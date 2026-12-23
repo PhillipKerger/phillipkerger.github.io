@@ -30,7 +30,11 @@
     'V': '#800080', // Purple
     'I': '#a87038', // Wood Brown
     'J': '#684018', // Dark Wood
-    'Q': '#e0d8c0'  // Beige CRT
+    'Q': '#e0d8c0', // Beige CRT
+    'r': '#ef3824', // Start Flag Red
+    'g': '#5bc76d', // Start Flag Green
+    'b': '#004ca8', // Start Flag Blue
+    'y': '#f6e71c'  // Start Flag Yellow
   };
 
   // Every matrix is 16x16 exact characters for pixel-perfect Win95 clarity.
@@ -255,23 +259,23 @@
       '................'
     ],
 
-    // Iconic Wavy 4-Color Windows Flag (Red, Green, Blue, Yellow)
+    // Exact Pixel-for-Pixel Windows 95 Start Flag (16x14 centered in 16x16)
     winflag: [
       '................',
-      '..........KKKKK.',
-      '.....KKKKKKEEEK.',
-      '..R.KKRRRRKEEEK.',
-      '.K.KKKRRRRKEEEK.',
-      '..K.KKRRRRKEEEK.',
-      '....KKRRRRKKKKK.',
-      '..B.KKKKKKKYYYK.',
-      '.K.KKKBBBBKYYYK.',
-      '..K.KKBBBBKYYYK.',
-      '....KKBBBBKYYYK.',
-      '.....KBBBBKKKKK.',
-      '.....KKKKKK.....',
-      '................',
-      '................',
+      '.........KKKK...',
+      '.......KKKKKKKK.',
+      'K.....KKKrKKgKKK',
+      'K.K.KKKKrrKKggKK',
+      '..KKKKKKrrKKggKK',
+      'r.....KKrKKKKgKK',
+      'r.r.rrKKKKKKKKKK',
+      '..rrrrKKKbKKyKKK',
+      'b.....KKbbKKyyKK',
+      'b.b.bbKKbbKKyyKK',
+      '..bbbbKKbKKKKyKK',
+      'K.....KKKKKKKKKK',
+      'K.K.KKKKK....KKK',
+      '..KKKKK........K',
       '................'
     ],
 
