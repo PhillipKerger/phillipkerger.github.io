@@ -2141,9 +2141,35 @@ body {
 .w96-mp-viz {
   display: block;
   width: 100%;
-  height: 46px;
+  height: 44px;
   image-rendering: pixelated;
   border-top: 1px solid #123324;
+}
+
+.w96-mp-trackbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.w96-mp-trackbar-label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #000000;
+  flex-shrink: 0;
+}
+
+.w96-mp-trackbar-btns {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.w96-mp-track-btn {
+  flex: 1;
+  justify-content: flex-start;
+  font-family: var(--w95-font-mono);
+  font-size: 11px;
 }
 
 .w96-mp-scrubber-box {
@@ -2197,9 +2223,16 @@ body {
 }
 
 .w96-mp-vol-slider {
-  width: 72px;
+  width: 68px;
   accent-color: var(--w95-navy);
   cursor: pointer;
+}
+
+.w96-mp-vol-pct {
+  font-family: var(--w95-font-mono);
+  font-size: 10.5px;
+  min-width: 28px;
+  text-align: right;
 }
 
 /* ---------- Responsive / Mobile Support ---------- */

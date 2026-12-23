@@ -241,15 +241,16 @@
     updateClock();
     global.setInterval(updateClock, 15000);
 
-    // Sound tray toggle — synced with zanarkand.wav Media Player playback
+    // Sound tray toggle — synced with Media Player (zanarkand.wav / riverlands.wav)
     function refreshSoundIcon() {
       if (!soundBtn || !global.Win95Icons) return;
       var musicPlaying = global.Win95Media && global.Win95Media.isPlaying();
+      var track = global.Win95Media ? global.Win95Media.getTrack() : { file: 'zanarkand.wav' };
       var on = musicPlaying || AudioFX.isEnabled();
       soundBtn.innerHTML = global.Win95Icons.getSvg(on ? 'speaker' : 'speaker-muted', 16);
       soundBtn.title = musicPlaying
-        ? 'Playing zanarkand.wav (click to mute)'
-        : 'Sound Muted (click to play zanarkand.wav)';
+        ? ('Playing ' + track.file + ' (click to mute)')
+        : ('Sound Muted (click to play ' + track.file + ')');
       soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     refreshSoundIcon();
@@ -519,7 +520,7 @@
             '<button type="button" class="win95-menu-trigger"><u>T</u>ools</button>' +
             '<div class="win95-menu-dropdown">' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="games">Games (Slay the CLI, Snake...)</button>' +
-              '<button type="button" class="win95-dropdown-btn" data-menu-cmd="mediaplayer">Media Player (zanarkand.wav)</button>' +
+              '<button type="button" class="win95-dropdown-btn" data-menu-cmd="mediaplayer">Media Player</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="defrag">Disk Defragmenter...</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="notepad">Notepad (Reviewer 2.txt)</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="recycle">Recycle Bin</button>' +
@@ -1165,17 +1166,18 @@
         restoreAndFocusWindow('mediaplayer');
         return;
       }
+      var initTrack = global.Win95Media ? global.Win95Media.getTrack() : { file: 'zanarkand.wav', path: 'C:\\Phillip\\Music\\zanarkand.wav' };
       var session = null;
       var win = createWindow({
         id: 'mediaplayer',
-        title: 'Media Player - zanarkand.wav',
+        title: 'Media Player - ' + initTrack.file,
         icon: 'mediaplayer',
-        width: 400,
-        height: 274,
+        width: 430,
+        height: 314,
         centered: true,
         maximizable: false,
         dialogBody: true,
-        status: 'C:\\Phillip\\Music\\zanarkand.wav · 44.1 kHz',
+        status: initTrack.path + ' · 44.1 kHz',
         onDestroy: function () {
           if (session) session.destroy();
         }
@@ -1184,6 +1186,17 @@
       if (global.Win95Media) {
         session = global.Win95Media.createPlayer(win.bodyEl, {
           onClickSound: function () { AudioFX.click(); },
+          onTrackChange: function (tr) {
+            var nextTitle = 'Media Player - ' + tr.file;
+            var nextStatus = tr.path + ' · 44.1 kHz';
+            win.title = nextTitle;
+            win.defaultStatus = nextStatus;
+            var titleNode = win.el.querySelector('.win95-titlebar-title');
+            if (titleNode) titleNode.textContent = nextTitle;
+            var statusNode = win.el.querySelector('[data-status-left]');
+            if (statusNode) statusNode.textContent = nextStatus;
+            renderTaskbar();
+          },
           onClose: function () { closeWindow('mediaplayer'); }
         });
       }
@@ -1579,7 +1592,8 @@
               ' CV        DOC     Curriculum Vitae\n' +
               ' BLOG      HTM     Medium & Substack\n' +
               ' GAMES     <DIR>   Slay the CLI, Snake 96, Minesweeper 96\n' +
-              ' ZANARKND  WAV     Zanarkand - Moonlit 8-bit\n' +
+              ' ZANARKND  WAV     Zanarkand - Win96\n' +
+              ' RIVERLND  WAV     Riverlands - Win96\n' +
               ' DEFRAG    EXE     Disk Defragmenter\n\n';
           } else if (lc === 'mplayer' || lc === 'music') {
             dosOverlay.hidden = true;
