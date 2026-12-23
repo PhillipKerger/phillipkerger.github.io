@@ -695,6 +695,26 @@
       '.......KK.......',
       '.......KK.......',
       '................'
+    ],
+
+    // Classic Win95/96 Media Player (Filmstrip + Musical Note)
+    mediaplayer: [
+      '................',
+      '.KKKKKKKKKKKKKK.',
+      '.KWWKKKKKKKKWWK.',
+      '.KDDKTTTTTTKDDK.',
+      '.KWWKTCCNNTKWWK.',
+      '.KDDKTCNNNTKDDK.',
+      '.KWWKTCCNNTKWWK.',
+      '.KDDKTWWNNTKDDK.',
+      '.KWWKTWNNNTKWWK.',
+      '.KDDKTNNNNTKDDK.',
+      '.KWWKTNNWWTKWWK.',
+      '.KDDKTTTTTTKDDK.',
+      '.KWWKKKKKKKKWWK.',
+      '.KKKKKKKKKKKKKK.',
+      '....KYYYYYYK....',
+      '....KKKKKKKK....'
     ]
   };
 

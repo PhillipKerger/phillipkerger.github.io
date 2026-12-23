@@ -86,6 +86,11 @@
           <span class="desktop-icon-label">Games</span>
         </button>
 
+        <button type="button" class="desktop-icon" data-desktop-app="mediaplayer" title="Double-click to open Media Player">
+          <span class="desktop-icon-glyph" data-w95-icon="mediaplayer" data-w95-size="32"></span>
+          <span class="desktop-icon-label">Media Player</span>
+        </button>
+
         <button type="button" class="desktop-icon" data-desktop-app="notepad" title="Double-click to open Reviewer 2.txt">
           <span class="desktop-icon-glyph" data-w95-icon="notepad" data-w95-size="32"></span>
           <span class="desktop-icon-label">Reviewer 2.txt</span>
@@ -157,6 +162,12 @@
               <button type="button" class="win95-start-action" data-start-app="defrag">
                 <span data-w95-icon="defrag" data-w95-size="16"></span>
                 <span>Disk Defragmenter</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="win95-start-action" data-start-app="mediaplayer">
+                <span data-w95-icon="mediaplayer" data-w95-size="16"></span>
+                <span>Media Player (zanarkand.wav)</span>
               </button>
             </li>
             <li>
@@ -332,6 +343,7 @@
     <div id="desktop-context-menu" class="win95-context-menu" role="menu" hidden>
       <button type="button" class="win95-dropdown-btn" data-ctx="home">Open Home Window</button>
       <button type="button" class="win95-dropdown-btn" data-ctx="games">Open Games Folder</button>
+      <button type="button" class="win95-dropdown-btn" data-ctx="mediaplayer">Open Media Player</button>
       <button type="button" class="win95-dropdown-btn" data-ctx="defrag">Run Disk Defragmenter</button>
       <div class="win95-dropdown-sep"></div>
       <button type="button" class="win95-dropdown-btn" data-ctx="refresh">Refresh Desktop</button>
@@ -385,6 +397,7 @@
     <script src="/assets/js/win95-icons.js"></script>
     <script src="/assets/js/win95-defrag.js"></script>
     <script src="/assets/js/win95-games.js"></script>
+    <script src="/assets/js/win95-media.js"></script>
     <script src="/assets/js/win95-desktop.js"></script>
   </body>
 </html>

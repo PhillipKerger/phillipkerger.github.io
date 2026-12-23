@@ -100,14 +100,12 @@
 
     return {
       isEnabled: function () { return enabled; },
+      setEnabled: function (val) {
+        enabled = !!val;
+        return enabled;
+      },
       toggle: function () {
         enabled = !enabled;
-        if (enabled) {
-          // Gentle nostalgic chime chord
-          playTone(392, 0.25, 'sine', 0.04, 0);
-          playTone(493.88, 0.25, 'sine', 0.035, 0.06);
-          playTone(587.33, 0.35, 'sine', 0.035, 0.12);
-        }
         return enabled;
       },
       click: function () {
@@ -243,18 +241,37 @@
     updateClock();
     global.setInterval(updateClock, 15000);
 
-    // Sound tray toggle
+    // Sound tray toggle — synced with zanarkand.wav Media Player playback
     function refreshSoundIcon() {
       if (!soundBtn || !global.Win95Icons) return;
-      var on = AudioFX.isEnabled();
+      var musicPlaying = global.Win95Media && global.Win95Media.isPlaying();
+      var on = musicPlaying || AudioFX.isEnabled();
       soundBtn.innerHTML = global.Win95Icons.getSvg(on ? 'speaker' : 'speaker-muted', 16);
-      soundBtn.title = on ? 'Win96 Sound Effects: ON (click to mute)' : 'Win96 Sound Effects: Muted (click to enable)';
+      soundBtn.title = musicPlaying
+        ? 'Playing zanarkand.wav (click to mute)'
+        : 'Sound Muted (click to play zanarkand.wav)';
       soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     refreshSoundIcon();
+    if (global.Win95Media) {
+      global.Win95Media.subscribe(function (st) {
+        AudioFX.setEnabled(st.status === 'playing');
+        refreshSoundIcon();
+      });
+    }
     if (soundBtn) {
       soundBtn.addEventListener('click', function () {
-        AudioFX.toggle();
+        if (global.Win95Media) {
+          if (global.Win95Media.isPlaying()) {
+            global.Win95Media.pause();
+            AudioFX.setEnabled(false);
+          } else {
+            AudioFX.setEnabled(true);
+            global.Win95Media.play();
+          }
+        } else {
+          AudioFX.toggle();
+        }
         refreshSoundIcon();
       });
     }
@@ -502,6 +519,7 @@
             '<button type="button" class="win95-menu-trigger"><u>T</u>ools</button>' +
             '<div class="win95-menu-dropdown">' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="games">Games (Slay the CLI, Snake...)</button>' +
+              '<button type="button" class="win95-dropdown-btn" data-menu-cmd="mediaplayer">Media Player (zanarkand.wav)</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="defrag">Disk Defragmenter...</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="notepad">Notepad (Reviewer 2.txt)</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="recycle">Recycle Bin</button>' +
@@ -692,6 +710,8 @@
             minimizeWindow(win.id);
           } else if (cmd === 'games') {
             openGamesFolder();
+          } else if (cmd === 'mediaplayer') {
+            openMediaPlayerWindow();
           } else if (cmd === 'defrag') {
             openDefragWindow();
           } else if (cmd === 'notepad') {
@@ -1037,7 +1057,7 @@
               '<li><strong>d / r / p</strong>: Deck, relics, potions &middot; <strong>w / x / z</strong>: Draw/discard/exhaust</li>' +
               '<li><strong>n / c</strong>: New run / Continue on menu &middot; <strong>a / A</strong>: Ascension &middot; <strong>S</strong>: Settings (Vim keys!)</li>' +
             '</ul>' +
-            '<div style="font-size:11px;color:#404040;">Your run auto-saves to your browser after every action. Maximize the window for 120+ column full ASCII portraits!</div>' +
+            '<div style="font-size:11px;color:#404040;">Your run auto-saves after every action. Maximize the window for 120+ column full ASCII portraits!</div>' +
           '</div>',
         buttons: [{ label: 'Got It', primary: true }]
       });
@@ -1136,6 +1156,35 @@
         session = global.Win95Games.createMinesweeper(win.bodyEl, {
           onClickSound: function () { AudioFX.click(); },
           onWinSound: function () { AudioFX.complete(); }
+        });
+      }
+    }
+
+    function openMediaPlayerWindow() {
+      if (windows.mediaplayer) {
+        restoreAndFocusWindow('mediaplayer');
+        return;
+      }
+      var session = null;
+      var win = createWindow({
+        id: 'mediaplayer',
+        title: 'Media Player - zanarkand.wav',
+        icon: 'mediaplayer',
+        width: 400,
+        height: 274,
+        centered: true,
+        maximizable: false,
+        dialogBody: true,
+        status: 'C:\\Phillip\\Music\\zanarkand.wav · 44.1 kHz',
+        onDestroy: function () {
+          if (session) session.destroy();
+        }
+      });
+
+      if (global.Win95Media) {
+        session = global.Win95Media.createPlayer(win.bodyEl, {
+          onClickSound: function () { AudioFX.click(); },
+          onClose: function () { closeWindow('mediaplayer'); }
         });
       }
     }
@@ -1516,6 +1565,7 @@
               '  BIO       Print quick bio\n' +
               '  SLAY      Launch Slay the CLI (by Anthony Krivonos)\n' +
               '  GAMES     Open Games folder\n' +
+              '  MPLAYER   Open Media Player (zanarkand.wav)\n' +
               '  DEFRAG    Return to desktop & run Disk Defragmenter\n' +
               '  CLS       Clear screen\n' +
               '  WIN       Return to Windows 96 desktop\n\n';
@@ -1529,7 +1579,12 @@
               ' CV        DOC     Curriculum Vitae\n' +
               ' BLOG      HTM     Medium & Substack\n' +
               ' GAMES     <DIR>   Slay the CLI, Snake 96, Minesweeper 96\n' +
+              ' ZANARKND  WAV     Zanarkand - Moonlit 8-bit\n' +
               ' DEFRAG    EXE     Disk Defragmenter\n\n';
+          } else if (lc === 'mplayer' || lc === 'music') {
+            dosOverlay.hidden = true;
+            openMediaPlayerWindow();
+            return;
           } else if (lc === 'slay' || lc === 'slay.exe') {
             dosOverlay.hidden = true;
             openSlayWindow();
@@ -1558,6 +1613,7 @@
     function launchApplet(name) {
       if (name === 'defrag') openDefragWindow();
       else if (name === 'games') openGamesFolder();
+      else if (name === 'mediaplayer') openMediaPlayerWindow();
       else if (name === 'slay') openSlayWindow();
       else if (name === 'snake') openSnakeWindow();
       else if (name === 'minesweeper') openMinesweeperWindow();
@@ -1708,6 +1764,7 @@
         var act = item.getAttribute('data-ctx');
         if (act === 'home') openSection('/');
         else if (act === 'games') openGamesFolder();
+        else if (act === 'mediaplayer') openMediaPlayerWindow();
         else if (act === 'defrag') openDefragWindow();
         else if (act === 'display') openDisplayProperties();
         else if (act === 'about') openAboutDialog();

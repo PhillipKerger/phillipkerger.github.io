@@ -1042,7 +1042,7 @@
               '<div class="w96-game-card-author">by <a href="https://github.com/anthonykrivonos/slay-the-cli" target="_blank" rel="noopener">Anthony Krivonos</a></div>' +
             '</div>' +
           '</div>' +
-          '<p class="w96-game-card-desc">Full Slay the Spire command-line port running right in your browser: all 4 characters, 370 cards, 181 relics, Ascension 0-20, Acts 1-4 + the Heart, with auto-saving!</p>' +
+          '<p class="w96-game-card-desc">The purest way to play the greatest game of all time. All 4 characters, 370 cards, 181 relics, Ascension 0-20, Acts 1-4 + the Heart — straight from the command prompt.</p>' +
           '<div class="w95-item-actions">' +
             '<button type="button" class="w95-btn w95-btn-primary" data-play-game="slay"><span data-w95-icon="slay" data-w95-size="14"></span><span>Play Slay the CLI</span></button>' +
             '<a class="w95-btn" href="https://github.com/anthonykrivonos/slay-the-cli" target="_blank" rel="noopener"><span data-w95-icon="github" data-w95-size="14"></span><span>GitHub</span></a>' +
@@ -1054,10 +1054,10 @@
             '<span data-w95-icon="snake" data-w95-size="32"></span>' +
             '<div>' +
               '<div class="w96-game-card-title">Snake 96 <span class="w96-game-exe">SNAKE.EXE</span></div>' +
-              '<div class="w96-game-card-author">Classic Arcade</div>' +
+              '<div class="w96-game-card-author">Arcade Classic</div>' +
             '</div>' +
           '</div>' +
-          '<p class="w96-game-card-desc">Retro pixel Snake with 3 speed levels, high-score tracking, Arrow/WASD keyboard controls, and on-screen D-pad.</p>' +
+          '<p class="w96-game-card-desc">Guide your snake across the grid, eat apples to grow longer, and avoid the walls and your own tail. Features 3 speed settings and high-score tracking.</p>' +
           '<div class="w95-item-actions">' +
             '<button type="button" class="w95-btn" data-play-game="snake"><span data-w95-icon="snake" data-w95-size="14"></span><span>Play Snake 96</span></button>' +
           '</div>' +
@@ -1068,10 +1068,10 @@
             '<span data-w95-icon="minesweeper" data-w95-size="32"></span>' +
             '<div>' +
               '<div class="w96-game-card-title">Minesweeper 96 <span class="w96-game-exe">WINMINE.EXE</span></div>' +
-              '<div class="w96-game-card-author">Windows 96 Classic</div>' +
+              '<div class="w96-game-card-author">Windows 96 Entertainment Pack</div>' +
             '</div>' +
           '</div>' +
-          '<p class="w96-game-card-desc">Classic 9x9 Beginner &amp; 14x14 Intermediate Minesweeper with LED timer, first-click safety, and right-click or toggleable Flag Mode.</p>' +
+          '<p class="w96-game-card-desc">Clear the minefield without detonating a single mine. Use logic, numbered clues, and flags across Beginner (9x9) and Intermediate (14x14) boards.</p>' +
           '<div class="w95-item-actions">' +
             '<button type="button" class="w95-btn" data-play-game="minesweeper"><span data-w95-icon="minesweeper" data-w95-size="14"></span><span>Play Minesweeper 96</span></button>' +
           '</div>' +

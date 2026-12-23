@@ -2065,6 +2065,143 @@ body {
 .w96-mine-cell.n-7 { color: #000000; }
 .w96-mine-cell.n-8 { color: #606060; }
 
+/* ---------- Media Player (MPLAYER.EXE) ---------- */
+
+.w96-mp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.w96-mp-lcd {
+  background: #06110c;
+  color: #00e676;
+  padding: 8px 10px;
+  font-family: var(--w95-font-mono);
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight),
+    inset 2px 2px 0 var(--w95-dark),
+    inset -2px -2px 0 var(--w95-light);
+}
+
+.w96-mp-lcd-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.w96-mp-track {
+  font-size: 13px;
+  font-weight: bold;
+  color: #69f0ae;
+  letter-spacing: 0.3px;
+}
+
+.w96-mp-sub {
+  font-size: 10.5px;
+  color: #4db6ac;
+}
+
+.w96-mp-badges {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.w96-mp-status {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 5px;
+  border: 1px solid #2e7d32;
+  color: #a5d6a7;
+}
+
+.w96-mp-status.is-playing {
+  background: #00c853;
+  color: #000000;
+  border-color: #69f0ae;
+}
+
+.w96-mp-status.is-paused {
+  background: #ffd740;
+  color: #000000;
+  border-color: #ffe57f;
+}
+
+.w96-mp-time {
+  font-size: 11px;
+  color: #00e5ff;
+}
+
+.w96-mp-viz {
+  display: block;
+  width: 100%;
+  height: 46px;
+  image-rendering: pixelated;
+  border-top: 1px solid #123324;
+}
+
+.w96-mp-scrubber-box {
+  padding: 5px 8px 4px;
+  background: var(--w95-bg);
+  box-shadow:
+    inset 1px 1px 0 var(--w95-shadow),
+    inset -1px -1px 0 var(--w95-highlight);
+}
+
+.w96-mp-slider {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--w95-navy);
+  cursor: pointer;
+}
+
+.w96-mp-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--w95-font-mono);
+  font-size: 9.5px;
+  color: #303030;
+  margin-top: 2px;
+}
+
+.w96-mp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.w96-mp-transport {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.w96-mp-btn {
+  min-width: 28px;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+
+.w96-mp-vol {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.w96-mp-vol-slider {
+  width: 72px;
+  accent-color: var(--w95-navy);
+  cursor: pointer;
+}
+
 /* ---------- Responsive / Mobile Support ---------- */
 
 @media (max-width: 780px) {
