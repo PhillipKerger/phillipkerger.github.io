@@ -255,22 +255,22 @@
       '................'
     ],
 
-    // Iconic Wavy 4-Color Windows 95 Flag
+    // Iconic Wavy 4-Color Windows Flag (Red, Green, Blue, Yellow)
     winflag: [
       '................',
-      '........KKK.....',
-      '.....KKKRRRK....',
-      '...K.KRRRKGGK...',
-      '..K.KKRRRKGGGK..',
-      '.K.KKKRRRKGGGK..',
-      '..K.KKRRRKGGGK..',
-      '....K.KKKKKKK...',
-      '...K.KBBBKYYK...',
-      '..K.KKBBBKYKK...',
-      '.K.KKKBBBKYYYK..',
-      '..K.KKBBBKYYYK..',
-      '.....KKKBKYYK...',
-      '........KKKK....',
+      '..........KKKKK.',
+      '.....KKKKKKEEEK.',
+      '..R.KKRRRRKEEEK.',
+      '.K.KKKRRRRKEEEK.',
+      '..K.KKRRRRKEEEK.',
+      '....KKRRRRKKKKK.',
+      '..B.KKKKKKKYYYK.',
+      '.K.KKKBBBBKYYYK.',
+      '..K.KKBBBBKYYYK.',
+      '....KKBBBBKYYYK.',
+      '.....KBBBBKKKKK.',
+      '.....KKKKKK.....',
+      '................',
       '................',
       '................'
     ],

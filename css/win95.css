@@ -19,7 +19,7 @@
   --w95-font-ui: "MS Sans Serif", "Tahoma", "Geneva", Arial, sans-serif;
   --w95-font-doc: "Tahoma", "Geneva", Arial, sans-serif;
   --w95-font-mono: "Courier New", "Lucida Console", monospace;
-  --w95-taskbar-h: 30px;
+  --w95-taskbar-h: 44px;
 }
 
 *,
@@ -1401,22 +1401,23 @@ body {
   right: 0;
   bottom: 0;
   height: var(--w95-taskbar-h);
-  padding: 2px 4px;
+  padding: 4px 6px;
   background: var(--w95-bg);
   border-top: 1px solid var(--w95-highlight);
   box-shadow: inset 0 1px 0 var(--w95-light);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   z-index: 9000;
   user-select: none;
 }
 
 .win95-start-btn {
-  height: 23px;
-  padding: 0 7px 0 5px;
+  height: 34px;
+  padding: 0 12px 0 8px;
+  gap: 7px;
   font-weight: bold;
-  font-size: 11px;
+  font-size: 15px;
   letter-spacing: 0.2px;
   flex-shrink: 0;
 }
@@ -1429,13 +1430,13 @@ body {
     inset -2px -2px 0 var(--w95-light);
   outline: 1px dotted #000000;
   outline-offset: -4px;
-  padding: 1px 6px 0 6px;
+  padding: 1px 11px 0 9px;
 }
 
 .win95-taskbar-divider {
   width: 2px;
-  height: 20px;
-  margin: 0 1px;
+  height: 30px;
+  margin: 0 2px;
   border-left: 1px solid var(--w95-shadow);
   border-right: 1px solid var(--w95-highlight);
   flex-shrink: 0;
@@ -1446,24 +1447,24 @@ body {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   overflow: hidden;
 }
 
 .win95-taskbar-item {
-  height: 23px;
-  min-width: 80px;
-  max-width: 170px;
-  flex: 0 1 155px;
-  padding: 0 6px;
+  height: 34px;
+  min-width: 100px;
+  max-width: 215px;
+  flex: 0 1 190px;
+  padding: 0 9px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   border: 0;
   background: var(--w95-bg);
   color: #000000;
   font-family: var(--w95-font-ui);
-  font-size: 11px;
+  font-size: 13px;
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -1498,11 +1499,11 @@ body {
 }
 
 .win95-tray {
-  height: 23px;
-  padding: 0 7px 0 5px;
+  height: 34px;
+  padding: 0 10px 0 8px;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   flex-shrink: 0;
   box-shadow:
     inset 1px 1px 0 var(--w95-shadow),
@@ -1512,7 +1513,7 @@ body {
 .win95-tray-btn {
   border: 0;
   background: transparent;
-  padding: 1px;
+  padding: 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1524,7 +1525,7 @@ body {
 }
 
 .win95-clock {
-  font-size: 11px;
+  font-size: 13.5px;
   color: #000000;
   padding-left: 2px;
   white-space: nowrap;

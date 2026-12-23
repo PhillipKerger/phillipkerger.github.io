@@ -247,7 +247,7 @@
       var musicPlaying = global.Win95Media && global.Win95Media.isPlaying();
       var track = global.Win95Media ? global.Win95Media.getTrack() : { file: 'riverlands.wav' };
       var on = musicPlaying || AudioFX.isEnabled();
-      soundBtn.innerHTML = global.Win95Icons.getSvg(on ? 'speaker' : 'speaker-muted', 16);
+      soundBtn.innerHTML = global.Win95Icons.getSvg(on ? 'speaker' : 'speaker-muted', 22);
       soundBtn.title = musicPlaying
         ? ('Playing ' + track.file + ' (click to mute)')
         : ('Sound Muted (click to play ' + track.file + ')');
@@ -291,7 +291,7 @@
 
     function computeWindowBounds(opts) {
       var dw = desktopEl.clientWidth || global.innerWidth;
-      var dh = desktopEl.clientHeight || (global.innerHeight - 30);
+      var dh = desktopEl.clientHeight || (global.innerHeight - 44);
 
       if (isMobileView()) {
         return { left: 4, top: 4, width: Math.max(280, dw - 8), height: Math.max(240, dh - 8) };
@@ -343,7 +343,7 @@
         btn.className = 'win95-taskbar-item' + (activeWindowId === id && !win.minimized ? ' is-active' : '');
         btn.setAttribute('data-taskbar-win', id);
         btn.title = win.title;
-        var iconHtml = global.Win95Icons ? global.Win95Icons.getSvg(win.icon, 16) : '';
+        var iconHtml = global.Win95Icons ? global.Win95Icons.getSvg(win.icon, 20) : '';
         btn.innerHTML = iconHtml + '<span class="win95-taskbar-item-text">' + escapeHtml(win.title) + '</span>';
         (function (winId) {
           btn.addEventListener('click', function () {
@@ -624,7 +624,7 @@
 
           function onMove(ev) {
             var dw = desktopEl.clientWidth || global.innerWidth;
-            var dh = desktopEl.clientHeight || (global.innerHeight - 30);
+            var dh = desktopEl.clientHeight || (global.innerHeight - 44);
             var nx = origLeft + (ev.clientX - startX);
             var ny = origTop + (ev.clientY - startY);
             // Clamp so titlebar always remains reachable
@@ -657,7 +657,7 @@
 
           function onMove(ev) {
             var dw = desktopEl.clientWidth || global.innerWidth;
-            var dh = desktopEl.clientHeight || (global.innerHeight - 30);
+            var dh = desktopEl.clientHeight || (global.innerHeight - 44);
             var nw = Math.max(320, Math.min(dw - el.offsetLeft, origW + (ev.clientX - startX)));
             var nh = Math.max(220, Math.min(dh - el.offsetTop, origH + (ev.clientY - startY)));
             el.style.width = nw + 'px';
@@ -1072,7 +1072,7 @@
         return;
       }
       var dw = desktopEl.clientWidth || global.innerWidth;
-      var dh = desktopEl.clientHeight || (global.innerHeight - 30);
+      var dh = desktopEl.clientHeight || (global.innerHeight - 44);
       var session = null;
       var win = createWindow({
         id: 'slay',

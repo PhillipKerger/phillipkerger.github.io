@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.window_title | default: page.title | default: "Phillip Kerger" }}</title>
-    <link rel="stylesheet" type="text/css" href="/css/win95.css?v=96.12">
+    <link rel="stylesheet" type="text/css" href="/css/win95.css?v=96.13">
     {% if page.layout == "paper" %}
     <meta name="description" content="{{ page.description | escape }}">
     <meta name="citation_title" content="{{ page.title | escape }}">
@@ -363,7 +363,7 @@
     <!-- Bottom Taskbar -->
     <footer id="win95-taskbar" class="win95-taskbar">
       <button type="button" id="start-btn" class="w95-btn win95-start-btn" aria-haspopup="true" aria-expanded="false">
-        <span data-w95-icon="winflag" data-w95-size="16"></span>
+        <span data-w95-icon="winflag" data-w95-size="24"></span>
         <span>Start</span>
       </button>
 
@@ -373,10 +373,10 @@
 
       <div class="win95-tray" aria-label="System tray">
         <button type="button" id="tray-display" class="win95-tray-btn" title="Display Properties (Change Wallpaper)" aria-label="Display Properties">
-          <span data-w95-icon="display" data-w95-size="16"></span>
+          <span data-w95-icon="display" data-w95-size="22"></span>
         </button>
         <button type="button" id="tray-sound" class="win95-tray-btn" title="Toggle Win96 Sound Effects" aria-label="Toggle Sound">
-          <span data-w95-icon="speaker-muted" data-w95-size="16"></span>
+          <span data-w95-icon="speaker-muted" data-w95-size="22"></span>
         </button>
         <span id="tray-clock" class="win95-clock">12:00 PM</span>
       </div>
@@ -402,10 +402,10 @@
       </div>
     </div>
 
-    <script src="/assets/js/win95-icons.js?v=96.12"></script>
-    <script src="/assets/js/win95-defrag.js?v=96.12"></script>
-    <script src="/assets/js/win95-games.js?v=96.12"></script>
-    <script src="/assets/js/win95-media.js?v=96.12"></script>
-    <script src="/assets/js/win95-desktop.js?v=96.12"></script>
+    <script src="/assets/js/win95-icons.js?v=96.13"></script>
+    <script src="/assets/js/win95-defrag.js?v=96.13"></script>
+    <script src="/assets/js/win95-games.js?v=96.13"></script>
+    <script src="/assets/js/win95-media.js?v=96.13"></script>
+    <script src="/assets/js/win95-desktop.js?v=96.13"></script>
   </body>
 </html>
