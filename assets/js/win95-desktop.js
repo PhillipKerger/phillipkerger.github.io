@@ -305,7 +305,10 @@
       var baseLeft = dw >= 1020 ? 196 : Math.max(12, Math.floor((dw - w) / 2));
       var baseTop = opts.height ? Math.max(10, Math.floor((dh - h) / 2) - 4) : 6;
 
-      if (opts.centered) {
+      if (opts.position === 'bottom-right') {
+        baseLeft = Math.max(10, dw - w - 14);
+        baseTop = Math.max(6, dh - h - 10);
+      } else if (opts.centered) {
         baseLeft = Math.max(14, Math.floor((dw - w) / 2));
         baseTop = Math.max(6, Math.floor((dh - h) / 2));
       } else {
@@ -1174,7 +1177,7 @@
         icon: 'mediaplayer',
         width: 430,
         height: 314,
-        centered: true,
+        position: 'bottom-right',
         maximizable: false,
         dialogBody: true,
         status: initTrack.path + ' · 44.1 kHz',

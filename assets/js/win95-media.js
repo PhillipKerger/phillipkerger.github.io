@@ -12,8 +12,8 @@
       file: 'zanarkand.wav',
       subtitle: 'Zanarkand - Win96',
       path: 'C:\\Phillip\\Music\\zanarkand.wav',
-      flac: '/assets/audio/zanarkand.flac?v=96.6',
-      m4a: '/assets/audio/zanarkand.m4a?v=96.6',
+      flac: '/assets/audio/zanarkand.flac?v=96.7',
+      m4a: '/assets/audio/zanarkand.m4a?v=96.7',
       duration: 72.0
     },
     {
@@ -21,8 +21,8 @@
       file: 'riverlands.wav',
       subtitle: 'Riverlands - Win96',
       path: 'C:\\Phillip\\Music\\riverlands.wav',
-      flac: '/assets/audio/riverlands.flac?v=96.6',
-      m4a: '/assets/audio/riverlands.m4a?v=96.6',
+      flac: '/assets/audio/riverlands.flac?v=96.7',
+      m4a: '/assets/audio/riverlands.m4a?v=96.7',
       duration: 128.0
     }
   ];
