@@ -151,14 +151,23 @@ body {
   position: absolute;
   top: 10px;
   left: 10px;
-  max-height: 490px;
   display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 8px 10px;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
   z-index: 1;
   pointer-events: none;
+}
+
+.desktop-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktop-col-secondary {
+  gap: 5px;
 }
 
 .desktop-icon {
@@ -177,6 +186,16 @@ body {
   outline: none;
 }
 
+.desktop-icon-primary {
+  width: 86px;
+  padding: 5px 2px;
+}
+
+.desktop-icon-secondary {
+  width: 74px;
+  padding: 3px 2px;
+}
+
 .desktop-icon-glyph {
   width: 34px;
   height: 34px;
@@ -184,6 +203,18 @@ body {
   align-items: center;
   justify-content: center;
   margin-bottom: 3px;
+}
+
+.desktop-icon-primary .desktop-icon-glyph {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
+}
+
+.desktop-icon-secondary .desktop-icon-glyph {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 2px;
 }
 
 .desktop-icon-label {
@@ -195,6 +226,17 @@ body {
   word-wrap: break-word;
   max-width: 76px;
   border: 1px solid transparent;
+}
+
+.desktop-icon-primary .desktop-icon-label {
+  font-size: 12px;
+  font-weight: bold;
+  max-width: 84px;
+}
+
+.desktop-icon-secondary .desktop-icon-label {
+  font-size: 10.5px;
+  max-width: 72px;
 }
 
 .desktop-icon.is-selected .desktop-icon-glyph {
@@ -2244,6 +2286,10 @@ body {
     align-content: flex-start;
     right: 8px;
     gap: 8px 6px;
+  }
+
+  .desktop-col {
+    display: contents;
   }
 
   .desktop-icon {

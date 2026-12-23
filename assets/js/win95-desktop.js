@@ -1388,7 +1388,7 @@
                   recycleEmptied = true;
                   var deskGlyph = desktopEl.querySelector('[data-desktop-recycle-glyph]');
                   if (deskGlyph && global.Win95Icons) {
-                    deskGlyph.innerHTML = global.Win95Icons.getSvg('recycle-empty', 32);
+                    deskGlyph.innerHTML = global.Win95Icons.getSvg('recycle-empty', 26);
                   }
                   renderRecycleBody();
                 }
