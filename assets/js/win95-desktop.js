@@ -245,7 +245,7 @@
     function refreshSoundIcon() {
       if (!soundBtn || !global.Win95Icons) return;
       var musicPlaying = global.Win95Media && global.Win95Media.isPlaying();
-      var track = global.Win95Media ? global.Win95Media.getTrack() : { file: 'zanarkand.wav' };
+      var track = global.Win95Media ? global.Win95Media.getTrack() : { file: 'riverlands.wav' };
       var on = musicPlaying || AudioFX.isEnabled();
       soundBtn.innerHTML = global.Win95Icons.getSvg(on ? 'speaker' : 'speaker-muted', 16);
       soundBtn.title = musicPlaying
@@ -1168,7 +1168,7 @@
         restoreAndFocusWindow('mediaplayer');
         return;
       }
-      var initTrack = global.Win95Media ? global.Win95Media.getTrack() : { file: 'zanarkand.wav', path: 'C:\\Phillip\\Music\\zanarkand.wav' };
+      var initTrack = global.Win95Media ? global.Win95Media.getTrack() : { file: 'riverlands.wav', path: 'C:\\Phillip\\Music\\riverlands.wav' };
       var session = null;
       var win = createWindow({
         id: 'mediaplayer',

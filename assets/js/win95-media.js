@@ -1,29 +1,29 @@
 /* ==========================================================================
    Windows 96 Media Player (MPLAYER.EXE) & Gapless Web Audio Music Engine
    Uses AudioBufferSourceNode on lossless FLAC for sample-accurate 0ms loops!
-   Tracks: zanarkand.wav (default loop) & riverlands.wav by Phillip Kerger
+   Tracks: riverlands.wav (default loop) & zanarkand.wav by Phillip Kerger
    ========================================================================== */
 (function (global) {
   'use strict';
 
   var TRACKS = [
     {
-      id: 'zanarkand',
-      file: 'zanarkand.wav',
-      subtitle: 'Zanarkand - Win96',
-      path: 'C:\\Phillip\\Music\\zanarkand.wav',
-      flac: '/assets/audio/zanarkand.flac?v=96.7',
-      m4a: '/assets/audio/zanarkand.m4a?v=96.7',
-      duration: 72.0
-    },
-    {
       id: 'riverlands',
       file: 'riverlands.wav',
       subtitle: 'Riverlands - Win96',
       path: 'C:\\Phillip\\Music\\riverlands.wav',
-      flac: '/assets/audio/riverlands.flac?v=96.7',
-      m4a: '/assets/audio/riverlands.m4a?v=96.7',
+      flac: '/assets/audio/riverlands.flac?v=96.10',
+      m4a: '/assets/audio/riverlands.m4a?v=96.10',
       duration: 128.0
+    },
+    {
+      id: 'zanarkand',
+      file: 'zanarkand.wav',
+      subtitle: 'Zanarkand - Win96',
+      path: 'C:\\Phillip\\Music\\zanarkand.wav',
+      flac: '/assets/audio/zanarkand.flac?v=96.10',
+      m4a: '/assets/audio/zanarkand.m4a?v=96.10',
+      duration: 72.0
     }
   ];
 
@@ -360,12 +360,12 @@
         '<div class="w96-mp-lcd">' +
           '<div class="w96-mp-lcd-top">' +
             '<div>' +
-              '<div class="w96-mp-track" data-mp-title>zanarkand.wav</div>' +
-              '<div class="w96-mp-sub" data-mp-sub>Zanarkand - Win96</div>' +
+              '<div class="w96-mp-track" data-mp-title>riverlands.wav</div>' +
+              '<div class="w96-mp-sub" data-mp-sub>Riverlands - Win96</div>' +
             '</div>' +
             '<div class="w96-mp-badges">' +
               '<span class="w96-mp-status" data-mp-status>STOPPED</span>' +
-              '<span class="w96-mp-time" data-mp-time>00:00 / 01:12</span>' +
+              '<span class="w96-mp-time" data-mp-time>00:00 / 02:08</span>' +
             '</div>' +
           '</div>' +
           '<canvas class="w96-mp-viz" width="320" height="44" data-mp-viz aria-hidden="true"></canvas>' +
@@ -377,9 +377,9 @@
         '</div>' +
 
         '<div class="w96-mp-scrubber-box">' +
-          '<input type="range" class="w96-mp-slider" min="0" max="72" step="0.1" value="0" data-mp-seek aria-label="Track position">' +
+          '<input type="range" class="w96-mp-slider" min="0" max="128" step="0.1" value="0" data-mp-seek aria-label="Track position">' +
           '<div class="w96-mp-ticks" data-mp-ticks aria-hidden="true">' +
-            '<span>0:00</span><span>0:18</span><span>0:36</span><span>0:54</span><span>1:12</span>' +
+            '<span>0:00</span><span>0:32</span><span>1:04</span><span>1:36</span><span>2:08</span>' +
           '</div>' +
         '</div>' +
 
