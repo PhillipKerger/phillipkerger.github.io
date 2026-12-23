@@ -525,7 +525,6 @@
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="games">Games (Slay the CLI, Snake...)</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="mediaplayer">Media Player</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="defrag">Disk Defragmenter...</button>' +
-              '<button type="button" class="win95-dropdown-btn" data-menu-cmd="notepad">Notepad (Reviewer 2.txt)</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="recycle">Recycle Bin</button>' +
               '<button type="button" class="win95-dropdown-btn" data-menu-cmd="display">Display Properties...</button>' +
             '</div>' +
