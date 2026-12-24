@@ -1,0 +1,156 @@
+---
+layout: paper
+title: "A counterexample to Oertel's conjecture on mixed-integer centerpoints"
+authors: [Hongyu Cheng, Phillip Kerger]
+published_on: "2026/12/22"
+arxiv: "2612.36253"
+pdf_url: "/preprints/oertel-conjecture-counterexample.pdf"
+code_url: "https://github.com/Hongyu-Cheng/weak-oertel-conjecture"
+code_label: "GitHub Repository"
+description: "An accessible overview, backstory, abstract, and main results for our 18-dimensional counterexample disproving Oertel's conjecture on mixed-integer centerpoints."
+---
+<h2 id="how-this-came-to-be">First, a fun story of how this research came to be</h2>
+
+<p>At INFORMS 2026, I caught up with my academic brother (that is, PhD student of my PhD
+advisor), <a href="https://hongyucheng.net/" target="_blank" rel="noopener">Hongyu Cheng</a>.
+Through the conversation we ended up figuring out that we were both working on trying to prove
+the same conjecture, Oertel’s conjecture. Some recent progress had been made (including by
+Hongyu himself), and we both suspected the conjecture to be true. We had been logging our
+individual progress of lemmas, counterexamples, and so on separately, but had amassed quite
+different results because we had been pursuing slightly different versions of the problem
+(Hongyu was working on a “weak” form of Oertel’s conjecture, that is still open now, namely
+that there is just <em>some</em> continuous-dimension-independent constant times
+2<sup>−<i>n</i></sup> for the mixed-integer version of Grünbaum’s theorem, while I had been
+working towards standard Oertel’s conjecture). We figured we should combine all of our partial
+work into <a href="https://github.com/Hongyu-Cheng/weak-oertel-conjecture" target="_blank" rel="noopener">one repository</a>,
+and then see whether we could solve the problem. Within 24 hours of putting together our
+results, we had a counterexample to the conjecture!</p>
+
+<h2 id="what-is-oertels-conjecture">So, what is Oertel’s conjecture?</h2>
+
+<p>Suppose you want to minimize a convex function over some feasible region, and you don’t know
+where the minimizer is—only that it lives somewhere inside your current search set. One of the
+most fundamental ideas in convex optimization is a <em>volume-reduction</em> (or
+<em>cutting-plane</em>) algorithm, like the classic center-of-gravity method: pick a query point
+<i>x</i>, ask for a subgradient there, and convexity hands you a halfspace containing <i>x</i>
+where the minimizer <em>cannot</em> live, so you can throw that entire halfspace away. If you
+can always pick a query point that guarantees you chop off at least some constant fraction of
+the remaining volume—no matter which direction the gradient points—then your search region
+shrinks exponentially fast.</p>
+
+<p>In the purely continuous world (with <i>d</i> continuous variables and no integer
+constraints), a celebrated 1960 result of
+<a href="https://doi.org/10.2140/pjm.1960.10.1257" target="_blank" rel="noopener">Grünbaum</a>
+gives the dream guarantee: if you query the <em>centroid</em> (center of mass) of any
+<i>d</i>-dimensional convex body, <em>every</em> closed halfspace containing it captures at
+least a Γ<sub><i>d</i></sub> = (<i>d</i> / (<i>d</i> + 1))<sup><i>d</i></sup> ≥ 1/<i>e</i>
+(about 37%) fraction of the volume—completely independent of the dimension <i>d</i>! And a
+<i>d</i>-dimensional simplex achieves this bound tightly.</p>
+
+<p>Now suppose <i>n</i> of your variables have to be integers, while the other <i>d</i> are
+continuous, so your feasible set is <i>S</i> = <i>C</i> ∩ (ℤ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup>)
+for a convex body <i>C</i>. You can picture <i>S</i> as a stack of <i>d</i>-dimensional
+continuous “slices” (fibers), one over each integer point in ℤ<sup><i>n</i></sup>, whose
+combined <i>d</i>-dimensional volume is the <em>mixed-integer volume</em>. Here, the ordinary
+centroid usually isn’t an integer in the first <i>n</i> coordinates, so you aren’t allowed to
+query it. Instead, you want a <em>mixed-integer centerpoint</em>—a valid point in <i>S</i>
+through which every halfspace still cuts off a large fraction of the mixed-integer volume.</p>
+
+<p>In his 2014 PhD thesis,
+<a href="https://doi.org/10.3929/ethz-a-010295887" target="_blank" rel="noopener">Timm Oertel</a>
+proved that there is always a point in <i>S</i> capturing at least a
+2<sup>−<i>n</i></sup> / (<i>d</i> + 1) fraction of the mixed-integer volume, and conjectured
+that the 1/(<i>d</i> + 1) factor could be replaced by Grünbaum’s sharp continuous bound
+Γ<sub><i>d</i></sub> = (<i>d</i> / (<i>d</i> + 1))<sup><i>d</i></sup>—that is, every
+mixed-integer convex set should have a point capturing at least a
+2<sup>−<i>n</i></sup> Γ<sub><i>d</i></sub> fraction of its mixed-integer volume. Why that exact
+number? Consider the product of the unit cube [0, 1]<sup><i>n</i></sup> with a <i>d</i>-simplex:
+it consists of 2<sup><i>n</i></sup> identical simplex slices, and any query point sits in just one
+slice, where Grünbaum’s theorem caps you at a Γ<sub><i>d</i></sub> fraction of that slice—giving
+2<sup>−<i>n</i></sup> Γ<sub><i>d</i></sub> overall. Oertel’s conjecture predicted that this
+product is the worst case, which would let volume-reduction algorithms halve the mixed-integer
+volume in <i>O</i>(2<sup><i>n</i></sup>) queries, completely independent of the number of
+continuous variables <i>d</i>.</p>
+
+<p>For over a decade, most of the evidence pointed toward the conjecture being true, and we—along
+with many others—suspected it was! Building on
+<a href="https://doi.org/10.1137/16M1092908" target="_blank" rel="noopener">Basu and Oertel</a>,
+<a href="https://doi.org/10.1007/s10107-026-02391-9" target="_blank" rel="noopener">Cristi and Salas</a>
+(<a href="https://arxiv.org/abs/2411.11864" target="_blank" rel="noopener">arXiv:2411.11864</a>)
+proved that Oertel’s conjecture holds whenever the integer projection is “large” with polynomial
+lattice width, and
+<a href="https://arxiv.org/abs/2603.00286" target="_blank" rel="noopener">Cheng and Basu</a>
+pushed that threshold all the way down to linear in <i>n</i> + <i>d</i> (and also
+<a href="https://arxiv.org/abs/2609.32953" target="_blank" rel="noopener">established the sharp bound</a>
+for three planar fibers). So we were very surprised to see this counterexample emerge!</p>
+
+<p>Even more surprisingly, the counterexample is rather simple and already appears in dimension
+18—a rational polytope with <i>n</i> = 13 integer variables and <i>d</i> = 5 continuous variables
+(<a href="#theorem-1">Theorem 1</a>). Starting from the [0, 1]<sup>13</sup> × simplex product
+example, we replace one of the 2<sup>13</sup> simplices with a central fiber over the origin and
+three groups of small fibers that together have slightly <em>more</em> volume than the simplex
+they replace, while being completely covered by three halfspaces that each capture <em>less</em>
+volume than the depth of a single large simplex. All of the volume computations reduce to finding
+the areas of three triangles! Rescaling the fibers yields counterexamples for all <i>n</i> ≥ 13
+and <i>d</i> ≥ 5, and for large enough <i>d</i> (<i>d</i> ≥ 10<sup>6</sup>) it even refutes
+the weaker bound 2<sup>−<i>n</i></sup>/<i>e</i> (<a href="#theorem-2">Theorem 2</a>).</p>
+
+<p>That said, the violations in our counterexamples are very small, and the
+<a href="#weak-conjecture"><em>weak form of Oertel’s conjecture</em></a>—whether there exists
+<em>some</em> absolute constant <i>c</i> &gt; 0, independent of both <i>n</i> and <i>d</i>,
+such that every mixed-integer convex set has a centerpoint capturing at least a
+<i>c</i> · 2<sup>−<i>n</i></sup> fraction of its mixed-integer volume—is still open! Any
+positive constant <i>c</i> would still suffice to halve the search volume in
+<i>O</i>(2<sup><i>n</i></sup>) centerpoint queries, independent of the continuous dimension
+<i>d</i>.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Oertel conjectured that every convex body in ℝ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup> of
+positive mixed-integer volume contains a point of ℤ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup>
+such that every closed halfspace containing this point captures at least a
+2<sup>−<i>n</i></sup>(<i>d</i>/(<i>d</i> + 1))<sup><i>d</i></sup> fraction of the mixed-integer
+volume. We disprove the conjecture by constructing a rational polytope with 13 integer and 5
+continuous variables. The required volume computations reduce to finding the areas of three
+triangles. By rescaling the fibers, we obtain counterexamples for all <i>n</i> ≥ 13 and
+<i>d</i> ≥ 5. The same construction refutes even the weaker bound 2<sup>−<i>n</i></sup>/<i>e</i>
+for all <i>n</i> ≥ 13 and <i>d</i> ≥ 10<sup>6</sup>.</p>
+
+<h2 id="main-results">Main results</h2>
+<p>For a convex body <i>C</i> ⊆ ℝ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup> with positive
+mixed-integer volume μ(<i>C</i>) = ∑<sub><i>z</i>∈ℤ<sup><i>n</i></sup></sub> |<i>C</i><sub><i>z</i></sub>|
+(where <i>C</i><sub><i>z</i></sub> = {<i>x</i> ∈ ℝ<sup><i>d</i></sup> : (<i>z</i>, <i>x</i>) ∈ <i>C</i>}),
+write <i>S</i> = <i>C</i> ∩ (ℤ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup>) and let
+Γ<sub><i>d</i></sub> = (<i>d</i>/(<i>d</i> + 1))<sup><i>d</i></sup>. The <em>halfspace depth</em>
+of <i>p</i> ∈ <i>S</i> and the <em>Oertel radius</em> of <i>S</i> are</p>
+<p class="formula"><i>h</i><sub><i>S</i></sub>(<i>p</i>) = inf<sub><i>H</i>∋<i>p</i></sub> μ(<i>S</i> ∩ <i>H</i>), &nbsp;&nbsp; <i>F</i>(<i>S</i>) = max<sub><i>p</i>∈<i>S</i></sub> <i>h</i><sub><i>S</i></sub>(<i>p</i>) / μ(<i>S</i>),</p>
+<p>where <i>H</i> ranges over closed halfspaces. Oertel’s conjecture asserted that
+<i>F</i>(<i>S</i>) ≥ 2<sup>−<i>n</i></sup>Γ<sub><i>d</i></sub> for all such <i>C</i>.</p>
+
+<h3 id="theorem-1">Theorem 1. An 18-dimensional counterexample</h3>
+<p>There exists a full-dimensional rational polytope
+<i>C</i> ⊆ ℝ<sup>13</sup> × ℝ<sup>5</sup> such that
+<i>S</i> = <i>C</i> ∩ (ℤ<sup>13</sup> × ℝ<sup>5</sup>) satisfies</p>
+<p class="formula"><i>F</i>(<i>S</i>) = 25,000 / (2<sup>13</sup> · 25,000 + 32) · Γ<sub>5</sub> &lt; 2<sup>−13</sup> Γ<sub>5</sub>.</p>
+<p>The construction places 2<sup>13</sup> − 1 large 5-simplices of mass 25,000 over nonzero
+parity classes, a central fiber of mass 14,580 over the origin, and three groups of 268 small
+fibers of mass 13 each (totaling 25,032 units of mass in place of the 2<sup>13</sup>-th simplex),
+all covered by three halfspaces of mass 10,045 &lt; 25,000 · Γ<sub>5</sub>. Our
+<a href="https://github.com/Hongyu-Cheng/weak-oertel-conjecture" target="_blank" rel="noopener">GitHub repository</a>
+also includes a more involved counterexample with <i>n</i> = 12 and <i>d</i> = 5.</p>
+
+<h3 id="theorem-2">Theorem 2. Counterexamples for all <i>n</i> ≥ 13, <i>d</i> ≥ 5</h3>
+<p>Let <i>n</i> ≥ 13. For every <i>d</i> ≥ 5 there exists a full-dimensional rational polytope
+<i>C</i> ⊆ ℝ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup> such that
+<i>S</i> = <i>C</i> ∩ (ℤ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup>) satisfies
+<i>F</i>(<i>S</i>) &lt; 2<sup>−<i>n</i></sup> Γ<sub><i>d</i></sub>. Moreover, for every
+<i>d</i> ≥ 10<sup>6</sup> there exists such a polytope with
+<i>F</i>(<i>S</i>) &lt; 2<sup>−<i>n</i></sup>/<i>e</i>.</p>
+
+<h3 id="weak-conjecture">Still open: A weak form of Oertel’s conjecture</h3>
+<p>Does there exist an absolute constant <i>c</i> &gt; 0 such that for all positive integers
+<i>n</i>, <i>d</i> and every convex body
+<i>C</i> ⊆ ℝ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup> with μ(<i>C</i>) &gt; 0,</p>
+<p class="formula"><i>F</i>(<i>C</i> ∩ (ℤ<sup><i>n</i></sup> × ℝ<sup><i>d</i></sup>)) ≥ <i>c</i> · 2<sup>−<i>n</i></sup> ?</p>
+<p>Theorem 2 rules out <i>c</i> = 1/<i>e</i>, but any positive constant <i>c</i> would still
+suffice to halve the mixed-integer volume in <i>O</i>(2<sup><i>n</i></sup>) centerpoint
+queries.</p>
