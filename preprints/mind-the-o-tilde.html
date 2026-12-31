@@ -1,0 +1,43 @@
+---
+layout: preprint
+pdf_slug: "mind-the-o-tilde"
+title: "Mind the Õ: asymptotically better, but still impractical, quantum distributed algorithms"
+authors:
+  - "Phillip A. Kerger"
+  - "David E. Bernal Neira"
+  - "Zoe Gonzalez Izquierdo"
+  - "Eleanor G. Rieffel"
+citation_authors:
+  - "Kerger, Phillip A."
+  - "Bernal Neira, David E."
+  - "Gonzalez Izquierdo, Zoe"
+  - "Rieffel, Eleanor G."
+published_on: "2023/08/02"
+arxiv: "2304.02825"
+doi: "10.3390/a16070332"
+venue: "Algorithms (2023)"
+venue_url: "https://doi.org/10.3390/a16070332"
+venue_label: "Algorithms (MDPI)"
+description: "Preprint: Mind the Õ: asymptotically better, but still impractical, quantum distributed algorithms by Phillip A. Kerger, David E. Bernal Neira, Zoe Gonzalez Izquierdo, and Eleanor G. Rieffel (2023)."
+---
+<p>The CONGEST and CONGEST-CLIQUE models have been carefully studied to represent situations
+where the communication bandwidth between processors in a network is severely limited.
+Messages of only <i>O</i>(log(<i>n</i>)) bits of information each may be sent between
+processors in each round. The quantum versions of these models allow the processors instead to
+communicate and compute with quantum bits under the same bandwidth limitations. This leads to
+the following natural research question: What problems can be solved more efficiently in these
+quantum models than in the classical ones? Building on existing work, we contribute to this
+question in two ways. Firstly, we present two algorithms in the Quantum CONGEST-CLIQUE model
+of distributed computation that succeed with high probability; one for producing an
+approximately optimal Steiner Tree, and one for producing an exact directed minimum spanning
+tree, each of which uses Õ(<i>n</i><sup>1/4</sup>) rounds of communication and
+Õ(<i>n</i><sup>9/4</sup>) messages, where <i>n</i> is the number of nodes in the network. The
+algorithms thus achieve a lower asymptotic round and message complexity than any known
+algorithms in the classical CONGEST-CLIQUE model. At a high level, we achieve these results by
+combining classical algorithmic frameworks with quantum subroutines. An existing framework for
+using a distributed version of Grover’s search algorithm to accelerate triangle finding lies
+at the core of the asymptotic speedup. Secondly, we carefully characterize the constants and
+logarithmic factors involved in our algorithms as well as related algorithms, otherwise
+commonly obscured by Õ notation. The analysis shows that some improvements are needed to
+render both our and existing related quantum and classical algorithms practical, as their
+asymptotic speedups only help for very large values of <i>n</i>.</p>

@@ -1,0 +1,42 @@
+---
+layout: preprint
+pdf_slug: "integer-programming-beyond-total-unimodularity"
+title: "Strongly Polynomial Algorithms for Integer Programming beyond Total Unimodularity"
+authors:
+  - "Jonathan Bodine"
+  - "Phillip Kerger"
+citation_authors:
+  - "Bodine, Jonathan"
+  - "Kerger, Phillip"
+published_on: "2026/12/19"
+hexagon: "2612.04119v2"
+overview_url: "/research/abstracts-and-info/group-constrained-ip/"
+description: "Preprint: Strongly Polynomial Algorithms for Integer Programming beyond Total Unimodularity by Jonathan Bodine and Phillip Kerger (2026)."
+---
+<p>Consider integer programs min{<i>c</i><sup>T</sup><i>x</i> : <i>Ax</i> ≤ <i>b</i>,
+<i>x</i> ∈ ℤ<sup><i>n</i></sup>} with <i>A</i> ∈ ℤ<sup><i>m</i>×<i>n</i></sup>,
+<i>b</i> ∈ ℤ<sup><i>m</i></sup>, and <i>c</i> ∈ ℚ<sup><i>n</i></sup>. For every fixed positive
+integer Δ, it has long been conjectured that these problems can be solved in polynomial time
+when <i>A</i> has full column rank and every <i>n</i> × <i>n</i> minor of <i>A</i> has absolute
+value at most Δ. Artmann, Weismantel, and Zenklusen resolved the bimodular case (Δ = 2) for
+arbitrary <i>m</i> and <i>n</i>.</p>
+
+<p>A matrix <i>A</i> of full column rank is strictly Δ-modular if every nonzero
+<i>n</i> × <i>n</i> minor has absolute value Δ. Subsequent work gave randomized feasibility
+algorithms for this case when Δ = 3 or 4. In this paper, we give a deterministic strongly
+polynomial optimization algorithm for the strictly Δ-modular case for every fixed Δ, resolving
+a conjecture of Nägele, Nöbel, Santiago, and Zenklusen. More generally, let <i>s</i> be the
+rank of <i>A</i> and suppose every <i>s</i> × <i>s</i> minor of <i>A</i> has absolute value at
+most Δ. We obtain a deterministic strongly polynomial algorithm when <i>A</i> has a regular row
+matroid, even if regularity holds only after deleting a set of rows of bounded rank.</p>
+
+<p>Our main algorithmic result is a deterministic strongly polynomial algorithm for integer
+programs with a totally unimodular constraint matrix and one additional constraint expressed in
+a fixed finite abelian group. Each variable is assigned a group element, and we prescribe the
+sum of these elements weighted by the corresponding variables. This captures any fixed number
+of simultaneous linear congruences modulo arbitrary fixed integers.</p>
+
+<p>We also obtain a deterministic strongly polynomial algorithm when deleting a bounded number
+of rows and columns makes <i>A</i> totally unimodular and every minor of <i>A</i>, of any
+order, has absolute value at most Δ. This bound applies to the original matrix, including minors
+that involve the deleted rows or columns.</p>

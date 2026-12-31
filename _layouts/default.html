@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page.window_title | default: page.title | default: "Phillip Kerger" }}</title>
-    <link rel="stylesheet" type="text/css" href="/css/win95.css?v=96.17">
+    <title>{% if page.layout == "preprint" %}{{ page.title | escape }} | Phillip Kerger{% else %}{{ page.window_title | default: page.title | default: "Phillip Kerger" }}{% endif %}</title>
+    <link rel="stylesheet" type="text/css" href="/css/win95.css?v=96.18">
     {% if page.layout == "paper" %}
     <meta name="description" content="{{ page.description | escape }}">
     <meta name="citation_title" content="{{ page.title | escape }}">
@@ -17,6 +17,24 @@
     <meta name="citation_technical_report_number" content="hexagon:{{ page.hexagon }}">
     {% elsif page.arxiv %}
     <meta name="citation_arxiv_id" content="{{ page.arxiv }}">
+    {% endif %}
+    {% elsif page.layout == "preprint" %}
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="citation_title" content="{{ page.title | escape }}">
+    {% for author in page.citation_authors %}
+    <meta name="citation_author" content="{{ author | escape }}">
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.published_on }}">
+    <meta name="citation_pdf_url" content="https://phillipkerger.github.io/preprints/{{ page.pdf_slug }}.pdf">
+    {% if page.arxiv %}
+    <meta name="citation_arxiv_id" content="{{ page.arxiv }}">
+    {% endif %}
+    {% if page.hexagon %}
+    <meta name="citation_technical_report_institution" content="Hexagon">
+    <meta name="citation_technical_report_number" content="hexagon:{{ page.hexagon }}">
+    {% endif %}
+    {% if page.doi %}
+    <meta name="citation_doi" content="{{ page.doi }}">
     {% endif %}
     {% endif %}
   </head>
@@ -35,6 +53,11 @@
       {% elsif page.arxiv %}
         {% assign win_status = "arXiv:" | append: page.arxiv %}
       {% endif %}
+    {% elsif page.layout == "preprint" %}
+      {% assign win_id = "preprint-" | append: page.pdf_slug %}
+      {% assign win_title = page.title | append: " - Preprint" %}
+      {% assign win_icon = "pdf" %}
+      {% assign win_status = "Preprint · " | append: page.published_on %}
     {% endif %}
 
     <div
@@ -45,7 +68,7 @@
       data-initial-id="{{ win_id | escape }}"
       data-initial-title="{{ win_title | escape }}"
       data-initial-icon="{{ win_icon | escape }}"
-      data-initial-address="{% if page.layout == 'paper' %}C:\Phillip\Papers\{% if page.hexagon %}{{ page.hexagon | escape }}{% else %}arXiv-{{ page.arxiv | escape }}{% endif %}.htm{% else %}{{ page.window_address | default: 'C:\Phillip\Home.htm' | escape }}{% endif %}"
+      data-initial-address="{% if page.layout == 'paper' %}C:\Phillip\Papers\{% if page.hexagon %}{{ page.hexagon | escape }}{% else %}arXiv-{{ page.arxiv | escape }}{% endif %}.htm{% elsif page.layout == 'preprint' %}C:\Phillip\Preprints\{{ page.pdf_slug | escape }}.html{% else %}{{ page.window_address | default: 'C:\Phillip\Home.htm' | escape }}{% endif %}"
       data-initial-status="{{ win_status | escape }}"
     >
       <!-- Desktop Shortcut Icons -->
@@ -408,10 +431,10 @@
       </div>
     </div>
 
-    <script src="/assets/js/win95-icons.js?v=96.17"></script>
-    <script src="/assets/js/win95-defrag.js?v=96.17"></script>
-    <script src="/assets/js/win95-games.js?v=96.17"></script>
-    <script src="/assets/js/win95-media.js?v=96.17"></script>
-    <script src="/assets/js/win95-desktop.js?v=96.17"></script>
+    <script src="/assets/js/win95-icons.js?v=96.18"></script>
+    <script src="/assets/js/win95-defrag.js?v=96.18"></script>
+    <script src="/assets/js/win95-games.js?v=96.18"></script>
+    <script src="/assets/js/win95-media.js?v=96.18"></script>
+    <script src="/assets/js/win95-desktop.js?v=96.18"></script>
   </body>
 </html>

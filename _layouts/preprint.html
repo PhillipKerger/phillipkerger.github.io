@@ -1,0 +1,67 @@
+---
+layout: default
+---
+<article class="paper">
+  <div class="w95-item-actions" style="margin-top:0;margin-bottom:12px;">
+    <a class="w95-btn w95-btn-sm" href="/preprints/">
+      <span data-w95-icon="preprints" data-w95-size="14"></span>
+      <span>&larr; All Preprints</span>
+    </a>
+    <a class="w95-btn w95-btn-sm" href="/research/">
+      <span data-w95-icon="research" data-w95-size="14"></span>
+      <span>Research</span>
+    </a>
+  </div>
+
+  <h1>{{ page.title }}</h1>
+
+  <div class="byline">
+    <div><strong>{{ page.authors | join: ", " }}</strong></div>
+    <div style="margin-top:3px;">Date: <time datetime="{{ page.published_on | replace: '/', '-' }}">{{ page.published_on | date: "%B %d, %Y" }}</time> ({{ page.published_on }}){% if page.venue %} &middot; {{ page.venue }}{% endif %}</div>
+    <div class="w95-item-actions" style="margin-top:8px;">
+      <a class="w95-btn w95-btn-sm w95-btn-primary" href="/preprints/{{ page.pdf_slug }}.pdf" target="_blank" rel="noopener">
+        <span data-w95-icon="pdf" data-w95-size="14"></span>
+        <span>Download PDF</span>
+      </a>
+      {% if page.hexagon %}
+      <a class="w95-btn w95-btn-sm" href="https://hexagonmath.org/{{ page.hexagon }}" target="_blank" rel="noopener">
+        <span data-w95-icon="paper" data-w95-size="14"></span>
+        <span>Hexagon {{ page.hexagon }}</span>
+      </a>
+      {% endif %}
+      {% if page.arxiv %}
+      <a class="w95-btn w95-btn-sm" href="https://arxiv.org/abs/{{ page.arxiv }}" target="_blank" rel="noopener">
+        <span data-w95-icon="paper" data-w95-size="14"></span>
+        <span>arXiv:{{ page.arxiv }}</span>
+      </a>
+      {% endif %}
+      {% if page.venue_url %}
+      <a class="w95-btn w95-btn-sm" href="{{ page.venue_url }}" target="_blank" rel="noopener">
+        <span data-w95-icon="paper" data-w95-size="14"></span>
+        <span>{{ page.venue_label | default: "Published Version" }}</span>
+      </a>
+      {% endif %}
+      {% if page.overview_url %}
+      <a class="w95-btn w95-btn-sm" href="{{ page.overview_url }}">
+        <span data-w95-icon="overviews" data-w95-size="14"></span>
+        <span>Mini-Overview</span>
+      </a>
+      {% endif %}
+      {% if page.code_url %}
+      <a class="w95-btn w95-btn-sm" href="{{ page.code_url }}" target="_blank" rel="noopener">
+        <span data-w95-icon="github" data-w95-size="14"></span>
+        <span>{{ page.code_label | default: "Code / Repository" }}</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <section aria-labelledby="abstract-heading">
+    <h2 id="abstract-heading">Abstract</h2>
+    {{ content }}
+  </section>
+
+  <p style="margin-top:16px;font-size:12px;">
+    Direct PDF link: <a href="https://phillipkerger.github.io/preprints/{{ page.pdf_slug }}.pdf">https://phillipkerger.github.io/preprints/{{ page.pdf_slug }}.pdf</a>
+  </p>
+</article>

@@ -1,0 +1,31 @@
+---
+layout: preprint
+pdf_slug: "quantum-image-denoising"
+title: "Quantum Image Denoising: A Framework via Boltzmann Machines, QUBO, and Quantum Annealing"
+authors:
+  - "Phillip Kerger"
+  - "Ryoji Miyazaki"
+citation_authors:
+  - "Kerger, Phillip"
+  - "Miyazaki, Ryoji"
+published_on: "2023/08/21"
+arxiv: "2307.06542"
+doi: "10.3389/fcomp.2023.1281100"
+venue: "Frontiers in Computer Science (2023)"
+venue_url: "https://doi.org/10.3389/fcomp.2023.1281100"
+venue_label: "Frontiers in Computer Science"
+description: "Preprint: Quantum Image Denoising: A Framework via Boltzmann Machines, QUBO, and Quantum Annealing by Phillip Kerger and Ryoji Miyazaki (2023)."
+---
+<p>We investigate a framework for binary image denoising via restricted Boltzmann machines
+(RBMs) that introduces a denoising objective in quadratic unconstrained binary optimization
+(QUBO) form and is well-suited for quantum annealing. The denoising objective is attained by
+balancing the distribution learned by a trained RBM with a penalty term for derivations from
+the noisy image. We derive the statistically optimal choice of the penalty parameter assuming
+the target distribution has been well-approximated, and further suggest an empirically
+supported modification to make the method robust to that idealistic assumption. We also show
+under additional assumptions that the denoised images attained by our method are, in
+expectation, strictly closer to the noise-free images than the noisy images are. While we
+frame the model as an image denoising model, it can be applied to any binary data. As the QUBO
+formulation is well-suited for implementation on quantum annealers, we test the model on a
+D-Wave Advantage machine, and also test on data too large for current quantum annealers by
+approximating QUBO solutions through classical heuristics.</p>
