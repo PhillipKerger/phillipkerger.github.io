@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://phillipkerger.github.io/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://phillipkerger.github.io/research/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://phillipkerger.github.io/preprints/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://phillipkerger.github.io/research/abstracts-and-info/</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://phillipkerger.github.io/research/abstracts-and-info/group-constrained-ip/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://phillipkerger.github.io/research/abstracts-and-info/derivative-free-convex-optimization/</loc>
@@ -48,11 +48,11 @@
   <!-- Preprint HTML landing pages and PDF manuscripts -->
   <url>
     <loc>https://phillipkerger.github.io/preprints/delta-modular-integer-programming.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://phillipkerger.github.io/preprints/delta-modular-integer-programming.pdf</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://phillipkerger.github.io/preprints/trimodular-integer-programming.html</loc>
