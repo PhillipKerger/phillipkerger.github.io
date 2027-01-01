@@ -8,6 +8,8 @@ description: "Strongly polynomial algorithms for group-constrained totally unimo
 ---
 <h2 id="delta-modular-integer-programming">What is Δ-modular integer programming?</h2>
 
+<p><strong>[Dec 2026]</strong></p>
+
 <p>Integer programs (IPs), i.e., optimization problems in which the decision variables need to
 be integers, are extremely common in applications like production planning, logistics,
 scheduling, transportation, network and system design, and even areas like computational
@@ -41,6 +43,40 @@ we build on these results to settle the Δ = 3 (trimodular) case completely.</p>
 
 <p>The general question (for Δ ≥ 4) is still open! But I do think this is significant progress towards
 fully resolving the question on general Δ-modular integer programming.</p>
+
+<h3 id="update-jan-2027">[UPDATE, Jan 2027]</h3>
+
+<p>We have fully resolved the Δ-modular question in
+<a href="/preprints/delta-modular-integer-programming.html">our new preprint</a>
+(<a href="/preprints/delta-modular-integer-programming.pdf" target="_blank" rel="noopener">PDF</a>)!
+And here is something very fun: when Googling “biggest open problems in integer optimization,”
+the AI overview lists Δ-modular integer programming as number 1!</p>
+
+<figure style="margin:14px 0;">
+  <img src="/assets/img/google-ai-overview-delta-modular.png" alt="Google AI Overview for 'biggest open problems in integer optimization' listing 1. Bounded-Subdeterminant Integer Programming" style="max-width:100%;height:auto;display:block;border:2px solid #808080;">
+</figure>
+
+<p>One can indeed solve them in polynomial time. That being said, there is a lot of good
+follow-up remaining work to be done. The algorithm, as is, is absolutely not practical. Can it
+be made practical, at least for reasonably small values of Δ? (Unless P = NP we should not
+expect it to possibly be practical as Δ grows!) We also build up a lot of theory along the way
+to the main problem resolution — are the intermediate results helpful in other areas, or can
+they lead to fast algorithms in other areas? We shall find out!</p>
+
+<p>It has also been a very interesting experience working with AI together with Jon on this
+problem. As a major open problem, there were certainly other AI-powered folks working on this,
+and this is only the second problem I have invested serious time in with AI (the first being
+<a href="/research/abstracts-and-info/derivative-free-convex-optimization/">zeroth-order lower bounds</a>).
+What allowed me and Jon to crack this, when so many questions of similar caliber were swept up
+by OpenAI, Anthropic, and other researchers in general? I do think our direction of the models
+and work was decisive. We were extremely hands-on and talked about the problem and progress
+genuinely every day, also tweaking our setup and micromanaging agents nearly daily for over a
+month. At present, we understand the main arguments / structure of the proof (the beginning part
+of the preprint is written exactly to facilitate this to others), but we also have major
+homework to do to get to 100% understanding of all of the proofs involved (meanwhile, we can
+have confidence in the correctness of the work through our
+<a href="https://github.com/JonathanBodine/group-optimization/blob/main/lean/general-delta/PAPER.md" target="_blank" rel="noopener">Lean formalization</a>,
+however). Fun times ahead!!</p>
 
 <h2 id="abstract">Abstract</h2>
 <p>Integer programs min {<i>c</i><sup>T</sup><i>x</i> : <i>Ax</i> ≤ <i>b</i>, <i>x</i> ∈
