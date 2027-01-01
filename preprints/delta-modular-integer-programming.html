@@ -1,0 +1,42 @@
+---
+layout: preprint
+pdf_slug: "delta-modular-integer-programming"
+title: "A Strongly Polynomial Algorithm for Δ-Modular Integer Programming"
+authors:
+  - "Jonathan Bodine"
+  - "Phillip Kerger"
+citation_authors:
+  - "Bodine, Jonathan"
+  - "Kerger, Phillip"
+published_on: "2026/12/31"
+code_url: "https://github.com/JonathanBodine/group-optimization/blob/main/lean/general-delta/PAPER.md"
+code_label: "Lean 4 Formalization"
+description: "Preprint: A Strongly Polynomial Algorithm for Δ-Modular Integer Programming by Jonathan Bodine and Phillip Kerger (2026)."
+---
+<p>Fix an integer Δ ≥ 1. A matrix <i>A</i> ∈ ℤ<sup><i>m</i>×<i>n</i></sup> of full column rank
+is Δ-modular if every <i>n</i> × <i>n</i> submatrix of <i>A</i> has determinant of absolute
+value at most Δ. Whether integer programs for fixed Δ are solvable in polynomial time has been
+a longstanding open question, which we resolve fully in this paper. Specifically, we prove that
+for every fixed Δ ≥ 1, the integer linear program
+max{<i>c</i><sup>⊤</sup><i>x</i> : <i>Ax</i> ≤ <i>b</i>, <i>x</i> ∈ ℤ<sup><i>n</i></sup>}
+over all Δ-modular matrices <i>A</i> ∈ ℤ<sup><i>m</i>×<i>n</i></sup> and integral vectors
+<i>b</i> ∈ ℤ<sup><i>m</i></sup>, <i>c</i> ∈ ℤ<sup><i>n</i></sup> admits a deterministic
+strongly polynomial time algorithm. Passing to row values <i>y</i> = <i>Ax</i> reduces this
+task to linear optimization over an integer box intersected with a rational affine subspace and
+a congruence constraint in a finite abelian group of bounded order. We solve this problem in
+strongly polynomial time when the underlying space has an integral basis whose maximal minors
+are bounded in absolute value. Our proof establishes the existence of such an algorithm for
+every fixed choice of parameter bounds, but does not give explicit bounds on its running time
+as a function of these parameters.</p>
+
+<p>Our result extends to matrices of arbitrary rank when the minors of order rank <i>A</i>
+satisfy the same bound. We also allow rational objectives and a congruence constraint in a
+finite abelian group of bounded order.</p>
+
+<p>The key structural insight is that reducing the integer vectors in the underlying space
+modulo two gives a binary space that differs from the binary row space of a totally unimodular
+matrix by only a bounded number of dimensions. We use this structure to reduce the optimization
+problem to a collection of totally unimodular blocks coupled through a signed graph, together
+with a bounded number of additional linear equations. We first relax these equations to
+congruences and then find the smallest modulus for which an affine upper bound on the objective
+in terms of the equation residuals certifies the exact optimum or infeasibility.</p>
